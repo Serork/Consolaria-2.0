@@ -9,6 +9,7 @@ using Terraria;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Animations.Actions.Sprites;
 
 namespace Consolaria.Content.Projectiles.Friendly {
     public class TizonaProjectile : ModProjectile {
@@ -48,6 +49,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter) - Projectile.velocity;
             Projectile.scale = scaleAdder + percentageOfLife * scaleMulti;
 
+            Projectile.scale *= Projectile.ai[2];
+
             float offset = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
             Vector2 position = Projectile.Center + offset.ToRotationVector2() * 84f * Projectile.scale;
             Vector2 velocity = (offset + Projectile.ai[0] * ((float)Math.PI / 2f)).ToRotationVector2();
@@ -65,7 +68,30 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] >= Projectile.ai[1])
                 Projectile.Kill();
 
-            Projectile.scale *= Projectile.ai[2];
+            float num = percentageOfLife;
+
+            float num11 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
+            Vector2 vector7 = Projectile.Center + num11.ToRotationVector2() * 85f * Projectile.scale;
+            Vector2 vector8 = (num11 + Projectile.ai[0] * ((float)Math.PI / 2f)).ToRotationVector2();
+            Color value = Color.Purple;
+            Color value2 = Color.MediumPurple;
+            Lighting.AddLight(Projectile.Center, value2.ToVector3());
+            if (Main.rand.NextFloat() * 2f < Projectile.Opacity) {
+                Color value3 = Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f));
+                value3 = Color.Lerp(value3, Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f));
+                Dust dust5 = Dust.NewDustPerfect(Projectile.Center + num11.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), 278, vector8 * 1f, 100, Color.Lerp(value3, Color.White, Main.rand.NextFloat() * 0.3f), 0.4f);
+                dust5.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
+                dust5.noGravity = true;
+            }
+
+            if (Main.rand.NextFloat() < Projectile.Opacity) {
+                Color.Lerp(Color.Lerp(Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f)), Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f)), Color.White, Main.rand.NextFloat() * 0.3f);
+                Dust dust6 = Dust.NewDustPerfect(vector7, 86, vector8 * 3f, 0, default(Color) * Projectile.Opacity, 0.8f * Projectile.Opacity);
+                dust6.velocity += player.velocity * 0.1f;
+                dust6.velocity += new Vector2(player.direction, 0f);
+                dust6.position -= dust6.velocity * 6f;
+                dust6.noGravity = true;
+            }
 
             for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2) {
                 Rectangle rectangle = Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + i).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));

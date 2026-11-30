@@ -1,5 +1,5 @@
 ﻿using Consolaria.Common;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -14,7 +14,10 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Projectiles.Friendly {
     public class TizonaShoot : ModProjectile {
         private Vector2 _extraVelocity = Vector2.Zero;
+        private Vector2 _extraVelocity2 = Vector2.Zero;
         private Vector2 velRem;
+
+        private bool _eternal;
 
         public override void SetStaticDefaults() {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
@@ -76,8 +79,13 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             if (Projectile.velocity.Length() > 4f) {
                 Projectile.velocity += _extraVelocity;
+
                 _extraVelocity = Vector2.Zero;
+                //_extraVelocity2 = Vector2.Zero;
             }
+
+            Projectile.velocity += _extraVelocity2;
+            _extraVelocity2 *= 0f;
         }
 
         private void SwingAI() {
@@ -92,6 +100,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] == 0f) {
                 SoundEngine.PlaySound(SoundID.Item8 with { Volume = 0.75f, PitchVariance = 0.1f }, Projectile.position);
                 velRem = Projectile.velocity;
+
+                _eternal = EternalHorror.CanEternalHorrorExistInAWorld;
+
+                Projectile.rotation = MathHelper.TwoPi * Main.rand.NextFloat();
             }
 
             Projectile.localAI[0] += 1f;
@@ -135,20 +147,35 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.scale = Utils.Remap(Projectile.localAI[0], Projectile.ai[1] + 2f, num4, 1.12f, 1f) * 0.75f;
             float f = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
             Vector2 position3 = Projectile.Center + f.ToRotationVector2() * 50f * Projectile.scale;
-            if (Main.rand.NextBool(10)) {
-                Dust dust = Dust.NewDustPerfect(position3, 14, null, 150, default, 1.1f);
-                dust.noLight = (dust.noLightEmittence = true);
-            }
+            //if (Main.rand.NextBool(10)) {
+            //    Dust dust = Dust.NewDustPerfect(position3, 14, null, 150, default, 1.1f);
+            //    dust.noLight = (dust.noLightEmittence = true);
+            //}
+            {
+                {
+                    float num11 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
+                    Color value = Color.Purple;
+                    Color value2 = Color.MediumPurple;
+                    Lighting.AddLight(Projectile.Center, value2.ToVector3());
+                    if (Main.rand.NextFloat() * 2f < Projectile.Opacity && Main.rand.NextBool(5)) {
+                        Vector2 vector8 = Projectile.velocity;
+                        Color value3 = Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f));
+                        value3 = Color.Lerp(value3, Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f));
+                        Dust dust5 = Dust.NewDustPerfect(Projectile.Center + num11.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), 278, vector8 * 1f, 100, Color.Lerp(value3, Color.White, Main.rand.NextFloat() * 0.3f), 0.4f);
+                        dust5.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
+                        dust5.noGravity = true;
+                    }
+                }
 
-            for (int i = 0; i < 3f * Projectile.Opacity; i++) {
-                if (Main.rand.NextBool(4)) {
-                    Vector2 value = Projectile.velocity.SafeNormalize(Vector2.UnitX);
-                    Dust dust2 = Dust.NewDustPerfect(position3, 27, Projectile.velocity * 0.2f + value * 3f, 100, default, 1.2f);
-                    dust2.noGravity = true;
-                    dust2.customData = Projectile.Opacity * 0.2f;
+                for (int i = 0; i < 3f * Projectile.Opacity; i++) {
+                    if (Main.rand.NextBool(4)) {
+                        Vector2 value = Projectile.velocity.SafeNormalize(Vector2.UnitX);
+                        Dust dust2 = Dust.NewDustPerfect(position3, 27, Projectile.velocity * 0.2f + value * 3f, 100, default, 1.2f);
+                        dust2.noGravity = true;
+                        dust2.customData = Projectile.Opacity * 0.2f;
+                    }
                 }
             }
-
 
             Projectile.ownerHitCheck = (Projectile.localAI[0] <= 6f);
             if (Projectile.localAI[0] >= MathHelper.Lerp(num3, num4, 0.65f))
@@ -176,23 +203,33 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 }
             }
 
-            float num13 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.9f;
-            Vector2 position6 = Projectile.Center + num13.ToRotationVector2() * 50f * Projectile.scale;
-            (num13 + Projectile.ai[0] * ((float)Math.PI / 2f)).ToRotationVector2();
-            Color value2 = new Color(200, 191, 231);
-            Color value3 = new Color(15, 84, 125);
+            {
+                float num13 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.9f;
+                Vector2 position6 = Projectile.Center + num13.ToRotationVector2() * 50f * Projectile.scale;
+                (num13 + Projectile.ai[0] * ((float)Math.PI / 2f)).ToRotationVector2();
+                Color value2 = new Color(200, 191, 231);
+                Color value3 = new Color(15, 84, 125);
 
-            if (Main.rand.NextFloat() < Projectile.Opacity - 0.3f) {
-                Color.Lerp(Color.Lerp(Color.Lerp(value3, value2, Utils.Remap(fromValue, 0f, 0.6f, 0f, 1f)), Color.White, Utils.Remap(fromValue, 0.6f, 0.8f, 0f, 0.5f)), Color.White, Main.rand.NextFloat() * 0.3f);
-                Dust dust3 = Dust.NewDustPerfect(position6, 27, Projectile.velocity * 0.6f, 100, default(Color) * Projectile.Opacity, 0.6f * Projectile.Opacity);
-                dust3.velocity += player.velocity * 0.1f;
-                dust3.position -= dust3.velocity * 6f;
+                if (Main.rand.NextFloat() < Projectile.Opacity - 0.3f) {
+                    Color.Lerp(Color.Lerp(Color.Lerp(value3, value2, Utils.Remap(fromValue, 0f, 0.6f, 0f, 1f)), Color.White, Utils.Remap(fromValue, 0.6f, 0.8f, 0f, 0.5f)), Color.White, Main.rand.NextFloat() * 0.3f);
+                    Dust dust3 = Dust.NewDustPerfect(position6, 27, Projectile.velocity * 0.6f, 100, default(Color) * Projectile.Opacity, 0.6f * Projectile.Opacity);
+                    dust3.velocity += player.velocity * 0.1f;
+                    dust3.position -= dust3.velocity * 6f;
+                }
+
+                for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2) {
+                    Rectangle rectangle = Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + i).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));
+                    Projectile.EmitEnchantmentVisualsAt(rectangle.TopLeft(), rectangle.Width, rectangle.Height);
+                }
             }
 
-            for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2) {
-                Rectangle rectangle = Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + i).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));
-                Projectile.EmitEnchantmentVisualsAt(rectangle.TopLeft(), rectangle.Width, rectangle.Height);
-            }
+            Vector2 destination = player.GetViableMousePosition();
+            float distanceToDestination = Vector2.Distance(Projectile.position, destination);
+            float minDistance = 60f;
+            float inertiaValue = 30, extraInertiaValue = inertiaValue * 5;
+            float extraInertiaFactor = 1f - Helper.Clamp01(distanceToDestination / minDistance);
+            float inertia = inertiaValue + extraInertiaValue * extraInertiaFactor;
+            Helper.InertiaMoveTowards(ref _extraVelocity2, Projectile.position, destination, speed: 5f, inertia: inertia);
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {

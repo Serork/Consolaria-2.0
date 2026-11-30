@@ -9,9 +9,7 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Projectiles.Friendly {
     public class OcramEyeLaser : ModProjectile {
-
         public override void SetStaticDefaults() {
-
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 16;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
         }
