@@ -223,13 +223,15 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 }
             }
 
-            Vector2 destination = player.GetViableMousePosition();
-            float distanceToDestination = Vector2.Distance(Projectile.position, destination);
-            float minDistance = 60f;
-            float inertiaValue = 30, extraInertiaValue = inertiaValue * 5;
-            float extraInertiaFactor = 1f - Helper.Clamp01(distanceToDestination / minDistance);
-            float inertia = inertiaValue + extraInertiaValue * extraInertiaFactor;
-            Helper.InertiaMoveTowards(ref _extraVelocity2, Projectile.position, destination, speed: 5f, inertia: inertia);
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Vector2 destination = player.GetViableMousePosition();
+                float distanceToDestination = Vector2.Distance(Projectile.position, destination);
+                float minDistance = 60f;
+                float inertiaValue = 30, extraInertiaValue = inertiaValue * 5;
+                float extraInertiaFactor = 1f - Helper.Clamp01(distanceToDestination / minDistance);
+                float inertia = inertiaValue + extraInertiaValue * extraInertiaFactor;
+                Helper.InertiaMoveTowards(ref _extraVelocity2, Projectile.position, destination, speed: 5f, inertia: inertia);
+            }
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
