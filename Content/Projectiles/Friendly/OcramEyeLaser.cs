@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using System;
@@ -22,7 +23,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.friendly = true;
             Projectile.hostile = false;
-            Projectile.tileCollide = true;
+            Projectile.tileCollide = EternalHorror.CanEternalHorrorExistInAWorld ? false : true;
 
             Projectile.scale = 1f;
             Projectile.alpha = 255;
@@ -35,14 +36,34 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
+
+            Projectile.SetSizeValues(10);
         }
 
         public override void AI() {
             if (Main.netMode != NetmodeID.Server) {
-                if (Main.rand.NextBool(10) && Projectile.timeLeft <= 895) {
-                    int dust = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.Shadowflame, 0, 0, 100, default, 1.1f);
-                    Main.dust[dust].velocity = -Projectile.velocity * 0.3f;
-                    Main.dust[dust].fadeIn = Main.rand.NextFloat(0.2f, 0.6f);
+                if (Projectile.timeLeft <= 895) {
+                    {
+                        float num = 50f;
+                        float num11 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
+                        Color value = Color.Purple;
+                        Color value2 = Color.MediumPurple;
+                        Lighting.AddLight(Projectile.Center, value2.ToVector3());
+                        if (Main.rand.NextFloat() * 2f < Projectile.Opacity && Main.rand.NextBool(5) && Main.rand.NextBool()) {
+                            Vector2 vector8 = Projectile.velocity;
+                            Color value3 = Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f));
+                            value3 = Color.Lerp(value3, Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f));
+                            Dust dust5 = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2f, 278, vector8 * 1f, 100, Color.Lerp(value3, Color.White, Main.rand.NextFloat() * 0.3f), 0.4f);
+                            dust5.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
+                            dust5.noGravity = true;
+                        }
+                    }
+                    if (Main.rand.NextBool(10) && !Main.rand.NextBool(3)) {
+                        int dust = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.Shadowflame, 0, 0, 100, default, 1.1f);
+                        Main.dust[dust].velocity = -Projectile.velocity * 0.3f * Main.rand.NextFloat();
+                        Main.dust[dust].scale *= Main.rand.NextFloat(0.75f, 1f);
+                        Main.dust[dust].fadeIn = Main.rand.NextFloat(0f, 0.5f);
+                    }
                 }
             }
             if (Projectile.timeLeft <= 890) Projectile.alpha = 50;

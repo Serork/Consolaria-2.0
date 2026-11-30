@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using System.Collections.Generic;
@@ -20,7 +21,7 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
             Item.damage = 36;
             Item.DamageType = DamageClass.Ranged;
 
-            Item.useAnimation = 20;
+            Item.useAnimation = 30;
             Item.useTime = 6;
 
             Item.shoot = ModContent.ProjectileType<Projectiles.Friendly.ShadowflameBreath>();
@@ -37,6 +38,11 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
 
             Item.autoReuse = true;
             Item.noMelee = true;
+
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+                Item.useTime = 5;
+            }
         }
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) {
