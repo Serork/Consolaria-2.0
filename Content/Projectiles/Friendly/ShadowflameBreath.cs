@@ -81,6 +81,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
             num8 *= 0.5f;
             num9 *= 0.5f;
 
+            //Color value = Color.Purple;
+            //Color value2 = Color.MediumPurple;
+            //Lighting.AddLight(Projectile.Center, value2.ToVector3() * 1f);
+
             //if (type == 1106)
             {
                 //num6 = 15;

@@ -158,7 +158,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     float num11 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
                     Color value = Color.Purple;
                     Color value2 = Color.MediumPurple;
-                    Lighting.AddLight(Projectile.Center, value2.ToVector3());
+                    Lighting.AddLight(Projectile.Center, value2.ToVector3() * 1f);
                     if (Main.rand.NextFloat() * 2f < Projectile.Opacity && Main.rand.NextBool(5)) {
                         Vector2 vector8 = Projectile.velocity;
                         Color value3 = Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f));
