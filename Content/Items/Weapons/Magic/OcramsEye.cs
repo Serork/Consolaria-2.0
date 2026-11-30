@@ -48,10 +48,13 @@ namespace Consolaria.Content.Items.Weapons.Magic {
         }
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) {
-            //Vector2 _velocity = Utils.SafeNormalize(new Vector2(velocity.X, velocity.Y), Vector2.Zero);
-            //position += new Vector2(-_velocity.Y, _velocity.X) * (3f * player.direction);
-
-            velocity = position.DirectionTo(player.GetViableMousePosition()) * velocity.Length();
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                velocity = position.DirectionTo(player.GetViableMousePosition()) * velocity.Length();
+            }
+            else {
+                Vector2 _velocity = Utils.SafeNormalize(new Vector2(velocity.X, velocity.Y), Vector2.Zero);
+                position += new Vector2(-_velocity.Y, _velocity.X) * (3f * player.direction);
+            }
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
