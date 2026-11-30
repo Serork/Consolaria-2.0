@@ -100,15 +100,15 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.NightsEdge,
-            new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) }, Projectile.owner);
+            TizonaShoot.Spawn_NightsEdge(new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) });
+
             hit.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
             target.AddBuff(BuffID.ShadowFlame, 180);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.NightsEdge,
-            new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) }, Projectile.owner);
+            TizonaShoot.Spawn_NightsEdge(new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) });
+
             info.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
             if (info.PvP) target.AddBuff(BuffID.ShadowFlame, 180);
         }
@@ -124,6 +124,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float lerpTime = Utils.Remap(percentageOfLife, 0f, 0.5f, 0f, 1f) * Utils.Remap(percentageOfLife, 0.5f, 1f, 1f, 0f);
             float lightningValue = Lighting.GetColor(Projectile.Center.ToTileCoordinates()).ToVector3().Length() / (float)Math.Sqrt(3.0);
             lightningValue = Utils.Remap(lightningValue, 0.2f, 1f, 0f, 1f);
+
+            lightningValue = 1f;
+
             Color value = Color.Lerp(new Color(80, 70, 210, 220), new Color(180, 60, 140, 220), lerpTime); //last part
             spriteBatch.Draw(texture, position, sourceRectangle, value * lightningValue * lerpTime, Projectile.rotation + Projectile.ai[0] * ((float)Math.PI / 4f) * -1f * (1f - percentageOfLife), origin, projectileScale, effects, 0f);
             Color value2 = Color.Lerp(new Color(210, 60, 80, 220), new Color(70, 30, 240, 220), lerpTime) * 1.25f; //central part
