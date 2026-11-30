@@ -144,7 +144,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float num6 = Utils.Remap(Projectile.localAI[1], Projectile.ai[1] * 0.4f, num4, 0f, 1.6f);
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter) - Projectile.velocity + Projectile.velocity * num6 * num6 * num5 + velRem * 8f;
             Projectile.rotation += Projectile.ai[0] * ((float)Math.PI * 2f) * (4f + Projectile.Opacity * 4f) / 90f;
-            Projectile.scale = Utils.Remap(Projectile.localAI[0], Projectile.ai[1] + 2f, num4, 1.12f, 1f) * 0.75f;
+            Projectile.scale = Utils.Remap(Projectile.localAI[0], Projectile.ai[1] + 2f, num4, 1.12f, 1f) * 0.875f;
             float f = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
             Vector2 position3 = Projectile.Center + f.ToRotationVector2() * 50f * Projectile.scale;
             //if (Main.rand.NextBool(10)) {

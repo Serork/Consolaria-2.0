@@ -43,7 +43,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Player player = Main.player[Projectile.owner];
             Projectile.localAI[0]++;
             float percentageOfLife = Projectile.localAI[0] / Projectile.ai[1];
-            float scaleMulti = 0.8f;
+            float scaleMulti = 1f;
             float scaleAdder = 1f;
 
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter) - Projectile.velocity;
