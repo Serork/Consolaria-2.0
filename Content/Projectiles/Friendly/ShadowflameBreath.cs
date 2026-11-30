@@ -70,11 +70,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] >= (float)num)
                 Projectile.velocity *= 0.95f;
 
-            int num4 = 65;
+            int num4 = 80;
             int num5 = num4;
 
             int num6 = 60;
-            int num7 = 50;
+            int num7 = 15;
             float num8 = 0.25f;
             float num9 = 0.5f;
 
@@ -92,9 +92,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 //}
             }
 
-            if (Projectile.localAI[0] < (float)num5 && Main.rand.NextFloat() < num8) {
+            float scaleFactor = Ease.CubeOut(Projectile.scale);
+            if (Projectile.localAI[0] < (float)num5 && Main.rand.NextFloat() < num8 * scaleFactor) {
                 short num10 = Main.rand.NextBool(3) ? DustID.CorruptTorch : DustID.DemonTorch;
-                Dust dust = Dust.NewDustDirect(Projectile.Center + Main.rand.NextVector2Circular(num6, num6) * Utils.Remap(Projectile.localAI[0], 0f, 72f, 0.5f, 1f), 4, 4, num10, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100);
+                Dust dust = Dust.NewDustDirect(Projectile.Center + Main.rand.NextVector2Circular(num6, num6) * scaleFactor * Utils.Remap(Projectile.localAI[0], 0f, 72f, 0.5f, 1f), 4, 4, num10, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100);
                 if (Main.rand.Next(4) == 0) {
                     dust.noGravity = true;
                     dust.scale *= 3f;
@@ -109,11 +110,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 dust.velocity += Projectile.velocity * 1f * Utils.Remap(Projectile.localAI[0], 0f, (float)num * 0.75f, 1f, 0.1f) * Utils.Remap(Projectile.localAI[0], 0f, (float)num * 0.1f, 0.1f, 1f);
                 dust.customData = 1;
             }
-            if (num4 > 0 && Projectile.localAI[0] >= (float)num4 && Main.rand.NextFloat() < num9) {
+            if (num4 > 0 && Projectile.localAI[0] >= (float)num4 && Main.rand.NextFloat() < num9 * scaleFactor) {
                 Vector2 center = Main.player[Projectile.owner].Center;
                 Vector2 vector = (Projectile.Center - center).SafeNormalize(Vector2.Zero).RotatedByRandom(0.19634954631328583) * 7f;
                 short num11 = 31;
-                Dust dust2 = Dust.NewDustDirect(Projectile.Center + Main.rand.NextVector2Circular(num7, num7) - vector * 2f, 4, 4, num11, 0f, 0f, 150, new Color(80, 80, 80));
+                Dust dust2 = Dust.NewDustDirect(Projectile.Center + Main.rand.NextVector2Circular(num7, num7) * scaleFactor - vector * 2f, 4, 4, num11, 0f, 0f, 150, new Color(80, 80, 80));
                 dust2.noGravity = true;
                 dust2.velocity = vector;
                 dust2.scale *= 1.1f + Main.rand.NextFloat() * 0.2f;
@@ -187,10 +188,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 value1: new Microsoft.Xna.Framework.Color(29, 20, 255, 100),
                 amount: 0.25f);
             Microsoft.Xna.Framework.Color color3 = 
-                new Microsoft.Xna.Framework.Color(80, 80, 80, 100);
+                new Microsoft.Xna.Framework.Color(40, 40, 40, 100);
             float num3 = 0.35f;
-            float num4 = 0.7f;
-            float num5 = 0.85f;
+            float num4 = MathHelper.Lerp(0.85f, 1f, 0.75f);
+            float num5 = 1f;
             float num6 = ((proj.localAI[0] > num - 10f) ? 0.175f : 0.2f);
             num6 *= 0.7f;
             bool flag2 = proj.velocity.Length() > 10f;
@@ -214,9 +215,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (!(num11 < 1f)) {
                 return;
             }
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 2; i++) {
                 for (float num13 = 1f; num13 >= 0f; num13 -= num6) {
-                    transparent = ((num11 < 0.1f) ? Microsoft.Xna.Framework.Color.Lerp(Microsoft.Xna.Framework.Color.Transparent, color, Utils.GetLerpValue(0f, 0.1f, num11, clamped: true)) : ((num11 < 0.2f) ? Microsoft.Xna.Framework.Color.Lerp(color, color4, Utils.GetLerpValue(0.1f, 0.2f, num11, clamped: true)) : ((num11 < num3) ? color4 : ((num11 < num4) ? Microsoft.Xna.Framework.Color.Lerp(color4, color2, Utils.GetLerpValue(num3, num4, num11, clamped: true)) : ((num11 < num5) ? Microsoft.Xna.Framework.Color.Lerp(color2, color3, Utils.GetLerpValue(num4, num5, num11, clamped: true)) : ((!(num11 < 1f)) ? Microsoft.Xna.Framework.Color.Transparent : Microsoft.Xna.Framework.Color.Lerp(color3, Microsoft.Xna.Framework.Color.Transparent, Utils.GetLerpValue(num5, 1f, num11, clamped: true))))))));
+                    transparent = ((num11 < 0.1f) ? Microsoft.Xna.Framework.Color.Lerp(Microsoft.Xna.Framework.Color.Transparent, color, Utils.GetLerpValue(0f, 0.1f, num11, clamped: true)) : ((num11 < 0.2f) ? Microsoft.Xna.Framework.Color.Lerp(color, color4, Utils.GetLerpValue(0.1f, 0.2f, num11, clamped: true)) : ((num11 < num3) ? color4 : ((num11 < num4) ? Microsoft.Xna.Framework.Color.Lerp(color4, color2, Utils.GetLerpValue(num3, num4, num11, clamped: true)) : ((num11 < num5) ? 
+                        Microsoft.Xna.Framework.Color.Lerp(color2, color3, (Utils.GetLerpValue(num4, num5, (num11), clamped: true))) : ((!(num11 < 1f)) ? 
+                        Microsoft.Xna.Framework.Color.Transparent : Microsoft.Xna.Framework.Color.Lerp(color3, Microsoft.Xna.Framework.Color.Transparent, Utils.GetLerpValue(0.85f, 1f, num11, clamped: true))))))));
                     float num14 = (1f - num13) * Utils.Remap(num11, 0f, 0.2f, 0f, 1f);
                     float num15 = proj.Distance(theOwner.Center) / 120f;
                     if (num15 > 1f) {
