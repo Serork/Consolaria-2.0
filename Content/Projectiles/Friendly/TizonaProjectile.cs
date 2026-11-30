@@ -1,5 +1,5 @@
 ﻿using Consolaria.Common;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -43,7 +43,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Player player = Main.player[Projectile.owner];
             Projectile.localAI[0]++;
             float percentageOfLife = Projectile.localAI[0] / Projectile.ai[1];
-            float scaleMulti = 1f;
+            float scaleMulti = EternalHorror.CanEternalHorrorExistInAWorld ? 1f : 0.8f;
             float scaleAdder = 1f;
 
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter) - Projectile.velocity;
