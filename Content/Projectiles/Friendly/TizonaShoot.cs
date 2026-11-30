@@ -168,7 +168,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 }
 
                 for (int i = 0; i < 3f * Projectile.Opacity; i++) {
-                    if (Main.rand.NextBool(4)) {
+                    if (Main.rand.NextBool(4) && Main.rand.NextBool(1)) {
                         Vector2 value = Projectile.velocity.SafeNormalize(Vector2.UnitX);
                         Dust dust2 = Dust.NewDustPerfect(position3, 27, Projectile.velocity * 0.2f + value * 3f, 100, default, 1.2f);
                         dust2.noGravity = true;
@@ -210,7 +210,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 Color value2 = new Color(200, 191, 231);
                 Color value3 = new Color(15, 84, 125);
 
-                if (Main.rand.NextFloat() < Projectile.Opacity - 0.3f) {
+                if (Main.rand.NextFloat() < Projectile.Opacity - 0.3f && Main.rand.NextBool(1)) {
                     Color.Lerp(Color.Lerp(Color.Lerp(value3, value2, Utils.Remap(fromValue, 0f, 0.6f, 0f, 1f)), Color.White, Utils.Remap(fromValue, 0.6f, 0.8f, 0f, 0.5f)), Color.White, Main.rand.NextFloat() * 0.3f);
                     Dust dust3 = Dust.NewDustPerfect(position6, 27, Projectile.velocity * 0.6f, 100, default(Color) * Projectile.Opacity, 0.6f * Projectile.Opacity);
                     dust3.velocity += player.velocity * 0.1f;
