@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -37,6 +38,10 @@ namespace Consolaria.Content.Items.Weapons.Summon {
             Item.buffType = ModContent.BuffType<Buffs.EyeOfEternity>();
 
             Item.autoReuse = true;
+
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
