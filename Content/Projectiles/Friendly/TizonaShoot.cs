@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using System;
-
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
@@ -20,6 +20,16 @@ namespace Consolaria.Content.Projectiles.Friendly {
         private Vector2 velRem;
 
         private bool _eternal;
+
+        private Vector2 _mousePosition;
+
+        public override void SendExtraAI(BinaryWriter writer) {
+            writer.WriteVector2(_mousePosition);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader) {
+            _mousePosition = reader.ReadVector2();
+        }
 
         public override void SetStaticDefaults() {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
@@ -229,7 +239,12 @@ namespace Consolaria.Content.Projectiles.Friendly {
             }
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                Vector2 destination = player.GetViableMousePosition();
+                if (Projectile.IsOwnerLocal()) {
+                    _mousePosition = player.GetViableMousePosition();
+                    Projectile.netUpdate = true;
+                }
+
+                Vector2 destination = _mousePosition;
                 float distanceToDestination = Vector2.Distance(Projectile.position, destination);
                 float minDistance = 60f;
                 float inertiaValue = 30, extraInertiaValue = inertiaValue * 5;
