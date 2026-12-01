@@ -70,7 +70,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] >= (float)num)
                 Projectile.velocity *= 0.95f;
 
-            int num4 = 80;
+            int num4 = 90;
             int num5 = num4;
 
             int num6 = 60;
@@ -194,7 +194,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Microsoft.Xna.Framework.Color color3 = 
                 new Microsoft.Xna.Framework.Color(40, 40, 40, 100);
             float num3 = 0.35f;
-            float num4 = MathHelper.Lerp(0.85f, 1f, 0.75f);
+            float num4 = MathHelper.Lerp(0.85f, 1f, 0.875f);
             float num5 = 1f;
             float num6 = ((proj.localAI[0] > num - 10f) ? 0.175f : 0.2f);
             num6 *= 0.7f;

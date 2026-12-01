@@ -166,6 +166,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                         Dust dust5 = Dust.NewDustPerfect(Projectile.Center + num11.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), 278, vector8 * 1f, 100, Color.Lerp(value3, Color.White, Main.rand.NextFloat() * 0.3f), 0.4f);
                         dust5.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
                         dust5.noGravity = true;
+                        dust5.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
                     }
                 }
 
@@ -175,6 +176,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                         Dust dust2 = Dust.NewDustPerfect(position3, 27, Projectile.velocity * 0.2f + value * 3f, 100, default, 1.2f);
                         dust2.noGravity = true;
                         dust2.customData = Projectile.Opacity * 0.2f;
+                        dust2.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
                     }
                 }
             }
@@ -217,6 +219,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     Dust dust3 = Dust.NewDustPerfect(position6, 27, Projectile.velocity * 0.6f, 100, default(Color) * Projectile.Opacity, 0.6f * Projectile.Opacity);
                     dust3.velocity += player.velocity * 0.1f;
                     dust3.position -= dust3.velocity * 6f;
+                    dust3.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
                 }
 
                 for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2) {
@@ -337,7 +340,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float fromValue = Lighting.GetColor(Projectile.Center.ToTileCoordinates()).ToVector3().Length() / (float)Math.Sqrt(3.0);
             fromValue = Utils.Remap(fromValue, 0.2f, 1f, 0f, 1f);
 
-            fromValue = 1f;
+            //fromValue = 1f;
 
             float colorLerp = MathHelper.Min(0.15f + fromValue * 0.85f, Utils.Remap(Projectile.localAI[0], 30f, 96f, 1f, 0f));
             for (float i = 2; i >= 0f; i -= 1f) {
@@ -384,6 +387,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] == 0)
                 return false;
             SpriteBatch spriteBatch = Main.spriteBatch;
+            DrawLikeTrueNightsEdge(spriteBatch);
             DrawLikeTrueNightsEdge(spriteBatch);
             return false;
         }

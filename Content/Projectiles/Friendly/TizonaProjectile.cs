@@ -81,6 +81,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 value3 = Color.Lerp(value3, Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f));
                 Dust dust5 = Dust.NewDustPerfect(Projectile.Center + num11.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), 278, vector8 * 1f, 100, Color.Lerp(value3, Color.White, Main.rand.NextFloat() * 0.3f), 0.4f);
                 dust5.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
+                dust5.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
                 dust5.noGravity = true;
             }
 
@@ -90,6 +91,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 dust6.velocity += player.velocity * 0.1f;
                 dust6.velocity += new Vector2(player.direction, 0f);
                 dust6.position -= dust6.velocity * 6f;
+                dust6.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
                 dust6.noGravity = true;
             }
 
@@ -125,7 +127,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float lightningValue = Lighting.GetColor(Projectile.Center.ToTileCoordinates()).ToVector3().Length() / (float)Math.Sqrt(3.0);
             lightningValue = Utils.Remap(lightningValue, 0.2f, 1f, 0f, 1f);
 
-            lightningValue = 1f;
+            //lightningValue = 1f;
 
             Color value = Color.Lerp(new Color(80, 70, 210, 220), new Color(180, 60, 140, 220), lerpTime); //last part
             spriteBatch.Draw(texture, position, sourceRectangle, value * lightningValue * lerpTime, Projectile.rotation + Projectile.ai[0] * ((float)Math.PI / 4f) * -1f * (1f - percentageOfLife), origin, projectileScale, effects, 0f);
@@ -155,6 +157,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         public override bool PreDraw(ref Color lightColor) {
             SpriteBatch spriteBatch = Main.spriteBatch;
+            DrawLikeExcalibur(spriteBatch);
             DrawLikeExcalibur(spriteBatch);
             return false;
         }
