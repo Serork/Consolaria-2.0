@@ -239,7 +239,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             }
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                if (Projectile.IsOwnerLocal()) {
+                if (Projectile.IsOwnerLocal() && _mousePosition.Distance(player.GetViableMousePosition()) > 5f) {
                     _mousePosition = player.GetViableMousePosition();
                     Projectile.netUpdate = true;
                 }
