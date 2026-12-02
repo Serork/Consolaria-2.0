@@ -12,6 +12,8 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Projectiles.Friendly {
     public class EternalLaser_Remade : ModProjectile {
+        public override string Texture => Helper.GetProjectileTexturePath<EternalLaser>();
+
         public override void SetStaticDefaults() {
             Projectile.SetTrail(2, 8);
         }
