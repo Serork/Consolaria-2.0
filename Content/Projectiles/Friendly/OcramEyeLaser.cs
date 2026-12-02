@@ -42,7 +42,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void AI() {
-            Projectile.SetTrail(0, EternalHorror.CanEternalHorrorExistInAWorld ? 18 : 16);
+            Projectile.SetTrail(0, 16);
 
             if (Main.netMode != NetmodeID.Server) {
                 if (Projectile.timeLeft <= 895) {

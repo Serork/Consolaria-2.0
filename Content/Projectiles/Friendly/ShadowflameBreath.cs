@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Projectiles.Friendly {
     public class ShadowflameBreath : ModProjectile {
-        private float GETMAXTIME() => !EternalHorror.CanEternalHorrorExistInAWorld ? 90 : 150f;
+        private float GETMAXTIME() => !EternalHorror.CanEternalHorrorExistInAWorld ? 125f : 175f;
         private float GETINTIME() => 12f;
 
         public override string Texture
@@ -34,7 +34,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.penetrate = 4;
             Projectile.timeLeft = (int)GETMAXTIME();
 
-            Projectile.extraUpdates = 3;
+            Projectile.extraUpdates = EternalHorror.CanEternalHorrorExistInAWorld ? 4 : 3;
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
@@ -54,10 +54,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void AI() {
-            Projectile.scale = Helper.Approach(Projectile.scale, 1f, 0.05f);
+            Projectile.scale = Helper.Approach(Projectile.scale, 1f, EternalHorror.CanEternalHorrorExistInAWorld ? 0.1f : 0.0375f);
 
             if (Projectile.localAI[0] == 0f) {
-                Projectile.scale = 0f;
+                Projectile.scale = 0.25f;
             }
 
             Projectile.localAI[0] += 1f;
@@ -70,7 +70,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] >= (float)num)
                 Projectile.velocity *= 0.95f;
 
-            int num4 = 90;
+            int num4 = (int)GETMAXTIME() - 60;
             int num5 = num4;
 
             int num6 = 60;

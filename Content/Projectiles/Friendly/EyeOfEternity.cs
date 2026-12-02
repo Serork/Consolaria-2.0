@@ -98,7 +98,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 Projectile.spriteDirection = Projectile.direction = MathF.Sign(Projectile.velocity.X);
             }
 
-            Lighting.AddLight(Projectile.Center, new Color(175, 85, 255).ToVector3() * (0.5f + Projectile.localAI[2] * 0.375f));
+            Lighting.AddLight(Projectile.Center, new Color(100, 85, 200).ToVector3() * (0.5f + Projectile.localAI[2] * 0.375f));
             Player owner = Main.player[Projectile.owner];
             if (!CheckActive(owner)) return;
 
@@ -218,7 +218,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 scytheAttack = false;
             }
             if (laserAttack) {
-                if (Projectile.localAI[0] % (EternalHorror.CanEternalHorrorExistInAWorld ? 12 : 6) == 0) {
+                if (Projectile.localAI[0] % (EternalHorror.CanEternalHorrorExistInAWorld ? 6 : 6) == 0) {
                     _shootGlow = 1.5f;
 
                     if (Projectile.IsOwnerLocal()) {
@@ -226,7 +226,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                             EternalHorror.CanEternalHorrorExistInAWorld ? (ushort)ModContent.ProjectileType<EternalLaser_Remade>() : (ushort)ModContent.ProjectileType<EternalLaser>(), (int)(Projectile.damage * 1.3f), Projectile.knockBack * 0.25f, Projectile.owner);
                     }
                     SoundEngine.PlaySound(SoundID.Item33 with { Volume = 0.2f, Pitch = 0.5f }, Projectile.Center);
-                    if (laserCount++ > 3) {
+                    if (++laserCount >= 3) {
                         laserCount = 0;
                         laserAttack = false;
                     }
@@ -262,7 +262,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float starOpacity = Helper.Clamp01(Projectile.localAI[2]);
             for (int i = 0; i < 2; i++) {
                 DrawPrettyStarSparkle(starOpacity, SpriteEffects.None, Projectile.Center - Main.screenPosition + new Vector2(proj.spriteDirection * 2, 0f).RotatedBy(proj.rotation),
-                    Microsoft.Xna.Framework.Color.White, new Color(175, 85, 255), starOpacity, 0f, 1f, 1f, 1.2f, _starRotation, Vector2.One, Vector2.One);
+                    Microsoft.Xna.Framework.Color.White, new Color(100, 85, 200), starOpacity, 0f, 1f, 1f, 1.2f, _starRotation, Vector2.One, Vector2.One);
             }
         }
 

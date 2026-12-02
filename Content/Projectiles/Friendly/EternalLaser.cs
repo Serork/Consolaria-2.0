@@ -111,7 +111,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 return;
             }
 
-            Color colorTint = new Color(175, 85, 255);
+            Color colorTint = new Color(100, 85, 200);
 
             Vector2 position = Projectile.Center;
             Vector2 velocity = -Projectile.velocity;
@@ -150,7 +150,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Microsoft.Xna.Framework.Color trailColor2 = Microsoft.Xna.Framework.Color.White;
             float intensity = 1f;
 
-            Color color = new Color(175, 85, 255);
+            Color color = new Color(100, 85, 200);
             color4 = color;
             trailColor = color;
             trailColor = color4;
