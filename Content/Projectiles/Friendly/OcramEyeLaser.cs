@@ -7,6 +7,7 @@ using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using ThoriumMod.Projectiles;
 
 namespace Consolaria.Content.Projectiles.Friendly {
     public class OcramEyeLaser : ModProjectile {
@@ -41,6 +42,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void AI() {
+            Projectile.SetTrail(0, EternalHorror.CanEternalHorrorExistInAWorld ? 18 : 16);
+
             if (Main.netMode != NetmodeID.Server) {
                 if (Projectile.timeLeft <= 895) {
                     {
@@ -56,13 +59,21 @@ namespace Consolaria.Content.Projectiles.Friendly {
                             Dust dust5 = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2f, 278, vector8 * 1f, 100, Color.Lerp(value3, Color.White, Main.rand.NextFloat() * 0.3f), 0.4f);
                             dust5.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
                             dust5.noGravity = true;
+
+                            dust5.scale *= 1.25f;
                         }
                     }
                     if (Main.rand.NextBool(10) && !Main.rand.NextBool(3)) {
-                        int dust = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.Shadowflame, 0, 0, 100, default, 1.1f);
+                        int dust = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, Main.rand.NextBool(3) ? DustID.Shadowflame : DustID.CorruptTorch, 0, 0, 100, default, 1.1f);
                         Main.dust[dust].velocity = -Projectile.velocity * 0.3f * Main.rand.NextFloat();
                         Main.dust[dust].scale *= Main.rand.NextFloat(0.75f, 1f);
                         Main.dust[dust].fadeIn = Main.rand.NextFloat(0f, 0.5f);
+
+                        Main.dust[dust].noGravity = true;
+
+                        if (Main.dust[dust].type != DustID.CorruptTorch) {
+                            Main.dust[dust].scale *= 1.25f;
+                        }
                     }
                 }
             }
@@ -84,8 +95,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 Vector2 drawPos = Projectile.oldPos[k] + new Vector2(Projectile.width, Projectile.height) / 2f + Vector2.UnitY * Projectile.gfxOffY - Main.screenPosition;
                 Color color = new Color(100 - k * 5, 30, 80 + k * 4, 40 + k * 4);
                 float rotation = (float)Math.Atan2(Projectile.oldPos[k].Y - Projectile.oldPos[k + 1].Y, Projectile.oldPos[k].X - Projectile.oldPos[k + 1].X);
-                spriteBatch.Draw(texture, drawPos, null, color, rotation, drawOrigin, (Projectile.scale - k / (float)Projectile.oldPos.Length) * 0.75f, effects, 0f);
-                spriteBatch.Draw(texture, drawPos - Projectile.oldPos[k] * 0.5f + Projectile.oldPos[k + 1] * 0.5f, null, color, rotation, drawOrigin, (Projectile.scale - k / (float)Projectile.oldPos.Length) * 0.75f, effects, 0f);
+                float colorFactor = EternalHorror.CanEternalHorrorExistInAWorld ? MathHelper.Lerp(0.75f, 0.875f, 0.5f) : 0.75f;
+                spriteBatch.Draw(texture, drawPos, null, color, rotation, drawOrigin, (Projectile.scale - k / (float)Projectile.oldPos.Length) * colorFactor, effects, 0f);
+                spriteBatch.Draw(texture, drawPos - Projectile.oldPos[k] * 0.5f + Projectile.oldPos[k + 1] * 0.5f, null, color, rotation, drawOrigin, (Projectile.scale - k / (float)Projectile.oldPos.Length) * colorFactor, effects, 0f);
             }
             return true;
         }
