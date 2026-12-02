@@ -81,7 +81,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         public override void AI() {
             if (!_init) {
-                Projectile.localAI[2] = _shootGlow = 1f;
+                Projectile.localAI[2] = _shootGlow = 1.5f;
 
                 _init = true;
             }
@@ -127,6 +127,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         private void Shoot() {
             Projectile.localAI[0]++;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.localAI[0] -= 0.5f;
+            }
+
             float NearestNPCDist = 600;
             int NearestNPC = -1;
             foreach (NPC npc in Main.npc) {
@@ -140,6 +145,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (NearestNPC == -1) {
                 scytheAttack = false;
                 laserAttack = false;
+
+                Projectile.localAI[0] = 0f;
+
                 return;
             }
 
@@ -164,7 +172,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 Projectile.localAI[0] = 0f;
             }
             if (scytheAttack) {
-                _shootGlow = 1f;
+                _shootGlow = 1.5f;
 
                 if (Projectile.IsOwnerLocal()) {
                     for (int i = 0; i < 5; i++)
@@ -176,7 +184,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             }
             if (laserAttack) {
                 if (Projectile.localAI[0] % 6 == 0) {
-                    _shootGlow = 1f;
+                    _shootGlow = 1.5f;
 
                     if (Projectile.IsOwnerLocal()) {
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity, Velocity.RotatedByRandom(Math.PI * 0.05f),
@@ -216,9 +224,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
             //if (proj.ai[0] < (float)(num450 - num451)) {
             //    num452 = Utils.Remap(proj.ai[0], num450 - num451, num450 - num451 - 10, 1f, 0f);
             //}
+            float starOpacity = Helper.Clamp01(Projectile.localAI[2]);
             for (int i = 0; i < 2; i++) {
-                DrawPrettyStarSparkle(Projectile.localAI[2], SpriteEffects.None, Projectile.Center - Main.screenPosition + new Vector2(proj.spriteDirection * 2, 0f).RotatedBy(proj.rotation),
-                    Microsoft.Xna.Framework.Color.White, new Color(175, 85, 255), Projectile.localAI[2], 0f, 1f, 1f, 1.2f, _starRotation, Vector2.One, Vector2.One);
+                DrawPrettyStarSparkle(starOpacity, SpriteEffects.None, Projectile.Center - Main.screenPosition + new Vector2(proj.spriteDirection * 2, 0f).RotatedBy(proj.rotation),
+                    Microsoft.Xna.Framework.Color.White, new Color(175, 85, 255), starOpacity, 0f, 1f, 1f, 1.2f, _starRotation, Vector2.One, Vector2.One);
             }
         }
 
