@@ -65,7 +65,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 Gore.NewGore(Projectile.GetSource_Death(), new Vector2(Projectile.position.X + (Projectile.width / 2), Projectile.position.Y + (Projectile.height / 2)), default, Main.rand.Next(61, 64), 1f);
                 Gore.NewGore(Projectile.GetSource_Death(), new Vector2(Projectile.position.X + (Projectile.width / 2), Projectile.position.Y + (Projectile.height / 2)), default, Main.rand.Next(61, 64), 1f);
             }
-            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<VulcanBlast>(), (int)(Projectile.damage * 0.5f), Projectile.knockBack, player.whoAmI);
+            if (Projectile.IsOwnerLocal()) {
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<VulcanBlast>(), (int)(Projectile.damage * 0.5f), Projectile.knockBack, player.whoAmI);
+            }
             SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.75f, MaxInstances = 3 }, Projectile.Center);
         }
 

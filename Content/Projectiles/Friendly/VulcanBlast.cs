@@ -2,9 +2,10 @@
 using Microsoft.Xna.Framework.Graphics;
 
 using System;
-
+using System.IO;
 using Terraria;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace Consolaria.Content.Projectiles.Friendly {
     public class VulcanBlast : ModProjectile {
@@ -32,13 +33,34 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.idStaticNPCHitCooldown = 3;
         }
 
+        public override void SendExtraAI(BinaryWriter writer) {
+            writer.WriteVector2(direction);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader) {
+            direction = reader.ReadVector2();
+        }
+
         public override void AI() {
             Player player = Main.player[Projectile.owner];
-            if (Projectile.timeLeft == 30) direction = new Vector2(0, -5).RotatedByRandom(Math.PI * 0.5f);
-            if (Projectile.timeLeft % 7 == 0) {
-                int fire = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - direction * 2f, direction, 85, Projectile.damage * 2, Projectile.knockBack, player.whoAmI);
-                Main.projectile[fire].tileCollide = false;
+            if (Projectile.timeLeft == 30) {
+                if (Projectile.IsOwnerLocal()) {
+                    direction = new Vector2(0, -5).RotatedByRandom(Math.PI * 0.5f);
+                    Projectile.netUpdate = true;
+                }
             }
+            if (Projectile.timeLeft % 7 == 0) {
+                if (Projectile.IsOwnerLocal()) {
+                    int fire = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - direction * 2f, direction, 85, Projectile.damage * 2, Projectile.knockBack, player.whoAmI);
+                    Main.projectile[fire].tileCollide = false;
+                }
+            }
+
+            glowRotation += 0.1f;
+            if (glowRotation > Math.PI * 2f) glowRotation -= (float)Math.PI * 2f;
+
+            if (Projectile.timeLeft > 20) glowAlpha += 0.1f;
+            if (Projectile.timeLeft < 10) glowAlpha -= 0.1f;
         }
 
         public override bool PreDraw(ref Color lightColor) {
@@ -47,12 +69,6 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Texture2D glow = (Texture2D)ModContent.Request<Texture2D>("Consolaria/Assets/Textures/Projectiles/LightTrail_1");
             Vector2 position = Projectile.Center + Vector2.UnitY * Projectile.gfxOffY - Main.screenPosition; // + new Vector2(glow.Width, glow.Height) / 2f
             Vector2 glowOrigin = new Vector2(glow.Width / 2, glow.Height / 2);
-
-            glowRotation += 0.1f;
-            if (glowRotation > Math.PI * 2f) glowRotation -= (float)Math.PI * 2f;
-
-            if (Projectile.timeLeft > 20) glowAlpha += 0.1f;
-            if (Projectile.timeLeft < 10) glowAlpha -= 0.1f;
 
             Color glowColor = Color.Orange * 1.8f;
             glowColor.A = 0;
