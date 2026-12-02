@@ -21,6 +21,27 @@ using static Consolaria.Helper;
 namespace Consolaria;
 
 public static class Helper {
+    public static void ChangeItemType(Item item, int to) {
+        bool flag = item.favorited;
+        int prefixWeWant = item.prefix;
+        int num = item.stack;
+        item.SetDefaults(to);
+        item.Prefix(prefixWeWant);
+        item.favorited = flag;
+        item.stack = num;
+    }
+
+    public static void AfterItemSwap(int oldType, int newType) {
+        if (newType == 5324 || newType == 5329 || newType == 5330 || newType == 4346 || newType == 5391 || newType == 5358 || newType == 5361 || newType == 5360 || newType == 5359 || newType == 2611 || newType == 5526 || newType == 6168 || newType == 6169 || newType == 6193 || newType == 6194) {
+            SoundEngine.PlaySound(SoundID.Unlock);
+        }
+        else {
+            SoundEngine.PlaySound(SoundID.Grab);
+        }
+        Main.stackSplit = 30;
+        Main.mouseRightRelease = false;
+    }
+
     public static Rectangle CenteredSquare(Vector2 position, int size) => new() { X = (int)position.X - size / 2, Y = (int)position.Y - size / 2, Width = size, Height = size };
     public static Rectangle CenteredSquare(Vector2 position, int sizeX, int sizeY) => new() { X = (int)position.X - sizeX / 2, Y = (int)position.Y - sizeY / 2, Width = sizeX, Height = sizeY };
     public static Rectangle CenteredSquare(Vector2 position, Vector2 size) => CenteredSquare(position, (int)size.X, (int)size.Y);

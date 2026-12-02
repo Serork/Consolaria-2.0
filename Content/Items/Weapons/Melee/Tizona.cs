@@ -56,6 +56,15 @@ namespace Consolaria.Content.Items.Weapons.Melee {
             }
         }
 
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<Tizona>());
+            Helper.AfterItemSwap(type, Item.type);
+        }
+
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
             float adjustedItemScale = player.GetAdjustedItemScale(Item);
             Projectile.NewProjectile(source, player.MountedCenter, new Vector2(player.direction, 0f), type, damage, knockback, player.whoAmI, player.direction * player.gravDir, player.itemAnimationMax * 1.75f, adjustedItemScale);

@@ -50,6 +50,15 @@ namespace Consolaria.Content.Items.Weapons.Melee {
             }
         }
 
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<Tonbogiri>());
+            Helper.AfterItemSwap(type, Item.type);
+        }
+
         public override bool CanUseItem(Player player)
             => player.ownedProjectileCounts[Item.shoot] < 1;
 

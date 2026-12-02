@@ -1,3 +1,4 @@
+using Consolaria.Content.Items.Weapons.Melee;
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.Projectiles.Friendly;
 
@@ -45,6 +46,15 @@ namespace Consolaria.Content.Items.Weapons.Magic {
 
                 Item.mana = 32;
             }
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<OcramsEye>());
+            Helper.AfterItemSwap(type, Item.type);
         }
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) {
