@@ -106,7 +106,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             if (Projectile.numUpdates == 1 || !EternalHorror.CanEternalHorrorExistInAWorld) {
                 glowRotation += 0.05f * Projectile.spriteDirection;
-                _starRotation += -0.05f * Projectile.spriteDirection;
+                _starRotation += 0.05f * Projectile.spriteDirection;
             }
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
