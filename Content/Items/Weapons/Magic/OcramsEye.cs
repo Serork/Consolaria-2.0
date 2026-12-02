@@ -75,7 +75,7 @@ namespace Consolaria.Content.Items.Weapons.Magic {
                 float rotation = MathHelper.ToRadians(7);
                 for (int i = 0; i < projectilesCount; i++) {
                     Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (float)projectilesCount) * 2f * animationProgress) * 1.25f;
-                    Projectile.NewProjectile(source, position + player.velocity, perturbedSpeed, ModContent.ProjectileType<OcramEyeLaser>(), damage, knockback, player.whoAmI);
+                    Projectile.NewProjectile(source, position, perturbedSpeed, ModContent.ProjectileType<OcramEyeLaser>(), damage, knockback, player.whoAmI);
                 }
                 return false;
             }
@@ -84,7 +84,7 @@ namespace Consolaria.Content.Items.Weapons.Magic {
                 float rotation = MathHelper.ToRadians(7);
                 for (int i = 0; i < projectilesCount; i++) {
                     Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (projectilesCount - 1))) * 1.25f;
-                    Projectile.NewProjectile(source, position + player.velocity, perturbedSpeed, ModContent.ProjectileType<OcramEyeLaser>(), damage, knockback, player.whoAmI);
+                    Projectile.NewProjectile(source, position, perturbedSpeed, ModContent.ProjectileType<OcramEyeLaser>(), damage, knockback, player.whoAmI);
                 }
                 return true;
             }

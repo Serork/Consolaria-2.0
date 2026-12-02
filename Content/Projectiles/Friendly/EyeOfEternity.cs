@@ -261,7 +261,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             //}
             float starOpacity = Helper.Clamp01(Projectile.localAI[2]);
             for (int i = 0; i < 2; i++) {
-                DrawPrettyStarSparkle(starOpacity, SpriteEffects.None, Projectile.Center - Main.screenPosition + new Vector2(proj.spriteDirection * 2, 0f).RotatedBy(proj.rotation),
+                Helper.DrawPrettyStarSparkle(starOpacity, SpriteEffects.None, Projectile.Center - Main.screenPosition + new Vector2(proj.spriteDirection * 2, 0f).RotatedBy(proj.rotation),
                     Microsoft.Xna.Framework.Color.White, new Color(100, 85, 200), starOpacity, 0f, 1f, 1f, 1.2f, _starRotation, Vector2.One, Vector2.One);
             }
         }

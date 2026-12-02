@@ -1,8 +1,10 @@
 using Consolaria.Content.Items.Weapons.Magic;
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Consolaria.Content.Projectiles.Friendly;
 using Microsoft.Xna.Framework;
 
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -57,8 +59,23 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
             type = ModContent.ProjectileType<Projectiles.Friendly.VulcanBolt>();
 
             Vector2 _velocity = Utils.SafeNormalize(new Vector2(velocity.X, velocity.Y), Vector2.Zero);
-            position += _velocity * 50;
+            position += _velocity * 30;
             position += new Vector2(-_velocity.Y, _velocity.X) * (-2f * player.direction);
+        }
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                return true;
+            }
+
+            float projectilesCount = 3;
+            float rotation = MathHelper.ToRadians(5);
+            for (int i = 0; i < projectilesCount; i++) {
+                Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (projectilesCount - 1))) * 1f;
+                Projectile.NewProjectile(source, position, perturbedSpeed, type, damage, knockback, player.whoAmI);
+            }
+
+            return false;
         }
 
         public override Vector2? HoldoutOffset()

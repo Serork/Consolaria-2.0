@@ -37,6 +37,20 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void AI() {
+            if (Projectile.localAI[2] == 0f) {
+                Projectile.localAI[2] = 1f;
+
+                Projectile.velocity *= 1.5f;
+
+                for (float num4 = 0f; num4 < (float)Math.PI * 4f; num4 += (float)Math.PI / 2f) {
+                    int num5 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 170, Projectile.velocity.X, Projectile.velocity.Y, 50, default(Color), 1.2f);
+                    Main.dust[num5].noGravity = true;
+                    Main.dust[num5].velocity = ((float)Math.PI / 4f + num4).ToRotationVector2() * Main.rand.NextFloat() * 3f + Projectile.velocity * 0.3f * Main.rand.NextFloat();
+
+                    Main.dust[num5].velocity *= Main.rand.NextFloat(1f, 5f);
+                }
+            }
+
             if (Main.netMode != NetmodeID.Server) {
                 if (Main.rand.NextBool(3)) {
                     int dust = Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Torch, Projectile.velocity.X * 0.4f, Projectile.velocity.Y * 0.4f, 0, default, Main.rand.NextFloat(1f, 1.6f));
