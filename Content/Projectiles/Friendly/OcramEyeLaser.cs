@@ -67,7 +67,12 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 }
             }
             if (Projectile.timeLeft <= 890) Projectile.alpha = 50;
-            Lighting.AddLight(Projectile.Center, 0.4f, 0.1f, 0.5f);
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                Lighting.AddLight(Projectile.Center, new Vector3(0.4f, 0.1f, 0.5f) * 1f);
+            }
+            else {
+                Lighting.AddLight(Projectile.Center, new Color(175, 85, 255).ToVector3() * 1f);
+            }
         }
 
         public override bool PreDraw(ref Color lightColor) {
@@ -96,6 +101,6 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override Color? GetAlpha(Color lightColor)
-            => new Color(255, 255, 255, 200);
+            => !EternalHorror.CanEternalHorrorExistInAWorld ? new Color(255, 255, 255, 200) : (Color.Lerp(new Color(255, 255, 255, 0), new Color(175, 85, 255, 0), Helper.Wave(0f, 1f, 30f, Projectile.identity)) * Helper.Wave(0.75f, 1.25f, 30f, Projectile.identity + 1f));
     }
 }

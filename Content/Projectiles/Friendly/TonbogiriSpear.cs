@@ -301,7 +301,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 //}
                 color = Color.Lerp(new Microsoft.Xna.Framework.Color(175, 85, 255, 0), new Color(225, 85, 85, 0), Helper.Wave(0f, 1f, 30f, player.whoAmI));
 
-                color *= 0.75f;
+                //color *= Helper.Wave(0.5f, 0.75f, 30f, Projectile.identity + 1);
+                color *= 0.5f;
 
                 float num6 = num - (float)Math.PI / 4f * (float)proj.spriteDirection;
                 if (player.gravDir < 0f)
