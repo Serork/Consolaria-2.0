@@ -9,6 +9,12 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Projectiles.Friendly {
     public class EternalScythe : ModProjectile {
         private float rotationTimer = (float)Math.PI;
+
+        public override void SetStaticDefaults() {
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 16;
+            ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
+        }
+
         public override void SetDefaults() {
             int width = 32; int height = width;
             Projectile.Size = new Vector2(width, height);
@@ -49,5 +55,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         public override Color? GetAlpha(Color lightColor)
             => Color.White;
+
+        public override bool PreDraw(ref Color lightColor) {
+            return true;
+        }
     }
 }

@@ -1,10 +1,13 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -17,6 +20,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         private int laserCount;
         private Vector2 Velocity;
+
+        private bool _init;
+
+        private float _shootGlow, _starRotation;
 
         public override void SendExtraAI(BinaryWriter writer) {
             writer.Write(laserAttack);
@@ -36,6 +43,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
             ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
         }
 
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI) {
+            //behindNPCs.Add(index);
+        }
+
         public override void SetDefaults() {
             Projectile.CloneDefaults(317);
             Projectile.aiStyle = 62;
@@ -43,29 +54,64 @@ namespace Consolaria.Content.Projectiles.Friendly {
             int width = 36; int height = 32;
             Projectile.Size = new Vector2(width, height);
 
-            Projectile.penetrate = -1;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.penetrate = -1;
+            }
+            else {
+                Projectile.penetrate = -1;
+            }
             Projectile.minion = true;
             Projectile.DamageType = DamageClass.Summon;
 
             Projectile.friendly = true;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.tileCollide = false;
+            }
+            Projectile.ignoreWater = true;  
             Projectile.minionSlots = 1;
 
             Projectile.manualDirectionChange = true;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.extraUpdates = 2;
+            }
+
+            //Projectile.hide = true;
         }
 
         public override void AI() {
+            if (!_init) {
+                Projectile.localAI[2] = _shootGlow = 1f;
+
+                _init = true;
+            }
+
+            _shootGlow = Helper.Approach(_shootGlow, 0f, 1 / 60f * 1f);
+            Projectile.localAI[2] = Helper.Approach(Projectile.localAI[2], _shootGlow, 0.125f);
+
             Projectile.spriteDirection = -1;
-            Lighting.AddLight(Projectile.Center, 0.3f, 0.1f, 0.3f);
-            Player owner = Main.player[Projectile.owner];
-            if (!CheckActive(owner)) return;
-            Shoot();
-            glowRotation += 0.05f;
 
             if (Projectile.velocity.X != 0f) {
                 Projectile.spriteDirection = Projectile.direction = MathF.Sign(Projectile.velocity.X);
             }
+
+            Lighting.AddLight(Projectile.Center, new Color(175, 85, 255).ToVector3() * (0.5f + Projectile.localAI[2] * 0.5f));
+            Player owner = Main.player[Projectile.owner];
+            if (!CheckActive(owner)) return;
+
+            Shoot();
+
+            if (Projectile.numUpdates == 1) {
+                glowRotation += 0.05f * Projectile.spriteDirection;
+            }
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.velocity *= 0.95f;
+            }
+
+            Projectile.Center += Vector2.UnitY.RotatedBy((Main.GlobalTimeWrappedHourly + Projectile.identity) * 5f) * 0.1f;
+
+            Projectile.rotation = Projectile.velocity.X * 0.125f;
         }
 
         private bool CheckActive(Player owner) {
@@ -94,19 +140,33 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 laserAttack = false;
                 return;
             }
+
+            Projectile.spriteDirection = Projectile.direction = -MathF.Sign(Projectile.Center.X - Main.npc[NearestNPC].Center.X);
+
             float shootSpeed = 8f;
             if (!scytheAttack && !laserAttack && Projectile.localAI[0] % 90 == 0) {
                 Velocity = Helper.VelocityToPoint(new Vector2(Projectile.Center.X, Projectile.Center.Y + 12), Main.npc[NearestNPC].Center, shootSpeed);
                 if (Projectile.IsOwnerLocal()) {
-                    if (Main.rand.NextBool(4)) scytheAttack = true;
-                    else laserAttack = true;
+                    if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                        //else laserAttack = true;
+                        laserAttack = true;
+                    }
+                    else {
+                        if (Main.rand.NextBool(4)) scytheAttack = true;
+                        else laserAttack = true;
+                    }
                     Projectile.netUpdate = true;
                 }
+
+                _starRotation = Utils.AngleLerp(_starRotation, MathHelper.TwoPi * Main.rand.NextFloat(), 0.25f);
+                Projectile.localAI[0] = 0f;
             }
             if (scytheAttack) {
+                _shootGlow = 1f;
+
                 if (Projectile.IsOwnerLocal()) {
                     for (int i = 0; i < 5; i++)
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f, (ushort)ModContent.ProjectileType<EternalScythe>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f, (ushort)ModContent.ProjectileType<EternalScythe>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                 }
                 SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
                 Projectile.velocity -= Velocity * 0.5f;
@@ -114,8 +174,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
             }
             if (laserAttack) {
                 if (Projectile.localAI[0] % 6 == 0) {
+                    _shootGlow = 1f;
+
                     if (Projectile.IsOwnerLocal()) {
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Velocity.RotatedByRandom(Math.PI * 0.05f), (ushort)ModContent.ProjectileType<EternalLaser>(), (int)(Projectile.damage * 1.3f), Projectile.knockBack * 0.25f, Projectile.owner);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity, Velocity.RotatedByRandom(Math.PI * 0.05f),
+                            EternalHorror.CanEternalHorrorExistInAWorld ? (ushort)ModContent.ProjectileType<EternalLaser_Remade>() : (ushort)ModContent.ProjectileType<EternalLaser>(), (int)(Projectile.damage * 1.3f), Projectile.knockBack * 0.25f, Projectile.owner);
                     }
                     SoundEngine.PlaySound(SoundID.Item33 with { Volume = 0.2f, Pitch = 0.5f }, Projectile.Center);
                     if (laserCount++ > 3) {
@@ -143,6 +206,18 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Texture2D texture = (Texture2D)ModContent.Request<Texture2D>("Consolaria/Assets/Textures/Projectiles/EyeOfEternity_Glow");
             Vector2 origin = new Vector2(Projectile.width * 0.5f, Projectile.height * 0.5f);
             spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, lightColor, glowRotation, origin, 1f, SpriteEffects.FlipHorizontally, 0f);
+
+            Projectile proj = Projectile;
+            //int num450 = 150;
+            //int num451 = 30;
+            //float num452 = Utils.Remap(proj.ai[0], num450, num450 - num451, 0f, 1f);
+            //if (proj.ai[0] < (float)(num450 - num451)) {
+            //    num452 = Utils.Remap(proj.ai[0], num450 - num451, num450 - num451 - 10, 1f, 0f);
+            //}
+            for (int i = 0; i < 2; i++) {
+                DrawPrettyStarSparkle(Projectile.localAI[2], SpriteEffects.None, Projectile.Center - Main.screenPosition + new Vector2(proj.spriteDirection * 2, 0f).RotatedBy(proj.rotation),
+                    Microsoft.Xna.Framework.Color.White, new Color(175, 85, 255), Projectile.localAI[2], 0f, 1f, 1f, 1.2f, _starRotation, Vector2.One, Vector2.One);
+            }
         }
 
         public override bool PreDraw(ref Color lightColor) {
@@ -153,8 +228,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             effects = Projectile.spriteDirection.ToSpriteEffects();
 
-            Color color2 = new Color(Color.BlueViolet.R, Color.BlueViolet.G, Color.BlueViolet.B, 0);
-            Vector2 pulseOffset = new Vector2(3, 0).RotatedBy(Math.PI * 2f * (Math.Sin(Projectile.localAI[0] / 16) / 2 + 0.5));
+            Color color2 = new Color(175, 85, 255, 0);
+            //color2 *= 1f + Projectile.localAI[2];
+            Vector2 pulseOffset = new Vector2(3, 0).RotatedBy(Math.PI * 2f * (Projectile.localAI[0] * 0.25f / 16 / 2 + 0.5) * Projectile.spriteDirection) * (1f + Projectile.localAI[2] * 1f);
             Vector2 drawPos = Projectile.position - Main.screenPosition + drawOrigin;
 
             Main.spriteBatch.Draw(texture, drawPos + pulseOffset, null, color2, Projectile.rotation, drawOrigin, Projectile.scale, effects, 0f);
@@ -164,6 +240,23 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Main.spriteBatch.Draw(texture, drawPos - pulseOffset, null, color2, Projectile.rotation, drawOrigin, Projectile.scale, effects, 0f);
 
             return true;
+        }
+
+        private static void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Microsoft.Xna.Framework.Color drawColor, Microsoft.Xna.Framework.Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness) {
+            Texture2D value = TextureAssets.Extra[98].Value;
+            Microsoft.Xna.Framework.Color color = shineColor * opacity * 0.5f;
+            color.A = 0;
+            Vector2 origin = value.Size() / 2f;
+            Microsoft.Xna.Framework.Color color2 = drawColor * 0.5f;
+            float num = Utils.GetLerpValue(fadeInStart, fadeInEnd, flareCounter, clamped: true) * Utils.GetLerpValue(fadeOutEnd, fadeOutStart, flareCounter, clamped: true);
+            Vector2 vector = new Vector2(fatness.X * 0.5f, scale.X) * num;
+            Vector2 vector2 = new Vector2(fatness.Y * 0.5f, scale.Y) * num;
+            color *= num;
+            color2 *= num;
+            Main.EntitySpriteDraw(value, drawpos, null, color, (float)Math.PI / 2f + rotation, origin, vector, dir);
+            Main.EntitySpriteDraw(value, drawpos, null, color, 0f + rotation, origin, vector2, dir);
+            Main.EntitySpriteDraw(value, drawpos, null, color2, (float)Math.PI / 2f + rotation, origin, vector * 0.6f, dir);
+            Main.EntitySpriteDraw(value, drawpos, null, color2, 0f + rotation, origin, vector2 * 0.6f, dir);
         }
     }
 }

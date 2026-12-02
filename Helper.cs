@@ -21,6 +21,34 @@ using static Consolaria.Helper;
 namespace Consolaria;
 
 public static class Helper {
+    //public static void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Microsoft.Xna.Framework.Color drawColor, Microsoft.Xna.Framework.Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness) {
+    //    Texture2D value = TextureAssets.Extra[98].Value;
+    //    Microsoft.Xna.Framework.Color color = shineColor * opacity * 0.5f;
+    //    color.A = 0;
+    //    Vector2 origin = value.Size() / 2f;
+    //    Microsoft.Xna.Framework.Color color2 = drawColor * 0.5f;
+    //    float num = Utils.GetLerpValue(fadeInStart, fadeInEnd, flareCounter, clamped: true) * Utils.GetLerpValue(fadeOutEnd, fadeOutStart, flareCounter, clamped: true);
+    //    Vector2 vector = new Vector2(fatness.X * 0.5f, scale.X) * num;
+    //    Vector2 vector2 = new Vector2(fatness.Y * 0.5f, scale.Y) * num;
+    //    color *= num;
+    //    color2 *= num;
+    //    Main.EntitySpriteDraw(value, drawpos, null, color, (float)Math.PI / 2f + rotation, origin, vector, dir);
+    //    Main.EntitySpriteDraw(value, drawpos, null, color, 0f + rotation, origin, vector2, dir);
+    //    Main.EntitySpriteDraw(value, drawpos, null, color2, (float)Math.PI / 2f + rotation, origin, vector * 0.6f, dir);
+    //    Main.EntitySpriteDraw(value, drawpos, null, color2, 0f + rotation, origin, vector2 * 0.6f, dir);
+    //}
+
+    public static void ApplyTrailingMode2(this Projectile Projectile) {
+        for (int num24 = Projectile.oldPos.Length - 1; num24 > 0; num24--) {
+            Projectile.oldPos[num24] = Projectile.oldPos[num24 - 1];
+            Projectile.oldRot[num24] = Projectile.oldRot[num24 - 1];
+            Projectile.oldSpriteDirection[num24] = Projectile.oldSpriteDirection[num24 - 1];
+        }
+        Projectile.oldPos[0] = Projectile.position;
+        Projectile.oldRot[0] = Projectile.velocity.ToRotation();
+        Projectile.oldSpriteDirection[0] = Projectile.spriteDirection;
+    }
+
     public static void ChangeItemType(Item item, int to) {
         bool flag = item.favorited;
         int prefixWeWant = item.prefix;
