@@ -35,7 +35,7 @@ namespace Consolaria.Content.Items.Weapons.Magic {
             Item.shoot = ModContent.ProjectileType<OcramEyeGlow>();
             Item.shootSpeed = 10f;
 
-            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
                 Item.useTime = 5;
                 Item.reuseDelay = 20;

@@ -45,7 +45,7 @@ namespace Consolaria.Content.Items.Weapons.Melee {
             Item.shoot = ModContent.ProjectileType<Projectiles.Friendly.TizonaProjectile>();
             Item.shootSpeed = 14f;
 
-            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
                 Item.useTime = Item.useAnimation = 20;
 

@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.Projectiles.Friendly;
 
 using Microsoft.Xna.Framework;
@@ -41,6 +42,12 @@ namespace Consolaria.Content.Items.Weapons.Melee {
             Item.autoReuse = true;
             Item.noMelee = true;
             Item.channel = true;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+
+                Item.useTime = Item.useAnimation = 20;
+            }
         }
 
         public override bool CanUseItem(Player player)

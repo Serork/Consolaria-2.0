@@ -39,7 +39,7 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
             Item.autoReuse = true;
             Item.noMelee = true;
 
-            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
                 Item.useTime = 5;
             }
