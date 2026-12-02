@@ -1945,6 +1945,7 @@ Mods: {
 			// EternalHorrorLaser_Big.DisplayName: Lethal Laser
 			// EternalHorrorLaser_Holdout.DisplayName: ""
 			// ConfettiGun_UI_Shot.DisplayName: Confetti Gun
+			// EternalLaser_Remade.DisplayName: Eternal Laser_ Remade
 		}
 
 		Tiles: {

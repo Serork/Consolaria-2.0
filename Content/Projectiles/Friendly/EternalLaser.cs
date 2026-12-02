@@ -1,4 +1,5 @@
 using Consolaria.Common.Particles;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -43,8 +44,15 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void AI() {
-            Projectile.SetTrail(0, 32);
-            Projectile.ApplyTrailingMode2();
+            Lighting.AddLight(Projectile.Center, new Vector3(0.4f, 0.1f, 0.5f) * 1f);
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.SetTrail(0, 32);
+                Projectile.ApplyTrailingMode2();
+            }
+            else {
+                Projectile.SetTrail(2, 8);
+            }
 
             //if (Projectile.timeLeft <= 870) Projectile.alpha = 0;
             //if (Main.netMode != NetmodeID.Server) {
@@ -219,6 +227,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void AI() {
+            Lighting.AddLight(Projectile.Center, new Vector3(0.4f, 0.1f, 0.5f) * 1f);
+
             if (Projectile.timeLeft <= 870) Projectile.alpha = 0;
             if (Main.netMode != NetmodeID.Server) {
                 if (Main.rand.NextBool(8))

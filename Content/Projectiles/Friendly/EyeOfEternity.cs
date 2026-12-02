@@ -101,7 +101,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Shoot();
 
-            if (Projectile.numUpdates == 1) {
+            if (Projectile.numUpdates == 1 || !EternalHorror.CanEternalHorrorExistInAWorld) {
                 glowRotation += 0.05f * Projectile.spriteDirection;
             }
 
@@ -111,7 +111,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.Center += Vector2.UnitY.RotatedBy((Main.GlobalTimeWrappedHourly + Projectile.identity) * 5f) * 0.1f;
 
-            Projectile.rotation = Projectile.velocity.X * 0.125f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.rotation = Projectile.velocity.X * 0.125f;
+            }
         }
 
         private bool CheckActive(Player owner) {
