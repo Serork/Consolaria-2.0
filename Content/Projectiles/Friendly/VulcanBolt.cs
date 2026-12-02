@@ -33,8 +33,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             => target.AddBuff(BuffID.OnFire3, 300);
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-            if (info.PvP)
-                target.AddBuff(BuffID.OnFire3, 300);
+            target.AddBuff(BuffID.OnFire3, 300);
         }
 
         public override void AI() {

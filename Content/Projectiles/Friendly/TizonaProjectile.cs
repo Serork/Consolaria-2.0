@@ -112,7 +112,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
             TizonaShoot.Spawn_NightsEdge(new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) });
 
             info.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
-            if (info.PvP) target.AddBuff(BuffID.ShadowFlame, 180);
+            //if (info.PvP) 
+                target.AddBuff(BuffID.ShadowFlame, 180);
         }
 
         private void DrawLikeExcalibur(SpriteBatch spriteBatch) {

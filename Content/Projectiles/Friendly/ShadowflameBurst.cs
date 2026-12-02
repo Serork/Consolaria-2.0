@@ -85,7 +85,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-            if (info.PvP) {
+            //if (info.PvP)
+            {
                 target.AddBuff(BuffID.ShadowFlame, 300);
                 Projectile.damage = (int)(Projectile.damage * 0.5f);
             }
