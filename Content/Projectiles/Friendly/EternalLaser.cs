@@ -155,9 +155,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
             trailColor = color;
             trailColor = color4;
             trailColor2 = color4;
-            trailColor2.A /= 2;
-            trailColor.A /= 2;
-            color4.A /= 2;
+            //trailColor2.A /= 2;
+            //trailColor.A /= 2;
+            //color4.A /= 2;
             intensity = 3f;
             //trailColor2 = Microsoft.Xna.Framework.Color.Orange;
 
