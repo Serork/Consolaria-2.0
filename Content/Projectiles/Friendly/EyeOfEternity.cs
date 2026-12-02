@@ -98,7 +98,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 Projectile.spriteDirection = Projectile.direction = MathF.Sign(Projectile.velocity.X);
             }
 
-            Lighting.AddLight(Projectile.Center, new Color(175, 85, 255).ToVector3() * (0.5f + Projectile.localAI[2] * 0.5f));
+            Lighting.AddLight(Projectile.Center, new Color(175, 85, 255).ToVector3() * (0.5f + Projectile.localAI[2] * 0.375f));
             Player owner = Main.player[Projectile.owner];
             if (!CheckActive(owner)) return;
 
@@ -218,7 +218,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 scytheAttack = false;
             }
             if (laserAttack) {
-                if (Projectile.localAI[0] % 6 == 0) {
+                if (Projectile.localAI[0] % (EternalHorror.CanEternalHorrorExistInAWorld ? 12 : 6) == 0) {
                     _shootGlow = 1.5f;
 
                     if (Projectile.IsOwnerLocal()) {
