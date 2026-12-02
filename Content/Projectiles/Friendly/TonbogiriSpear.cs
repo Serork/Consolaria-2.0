@@ -136,7 +136,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
                 Color value = new Microsoft.Xna.Framework.Color(175, 85, 255, 0);
                 Color value2 = new Color(225, 85, 85, 0);
-                Lighting.AddLight(Projectile.Center, value2.ToVector3());
+
+                Lighting.AddLight(Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * 75f * Projectile.scale, value2.ToVector3() * 1.25f);
+
                 if (Main.rand.NextFloat() * 2f < Projectile.Opacity) {
                     Color value3 = Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f));
                     value3 = Color.Lerp(value3, Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f));
@@ -180,10 +182,13 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (AI_019_Spears_GetExtensionHitbox(out var extensionBox)) {
                 Vector2 vector10 = extensionBox.Center.ToVector2();
 
-                vector10 -= f5.ToRotationVector2() * scaleFactor * 2.5f;
+                vector10 -= f5.ToRotationVector2() * scaleFactor * MathHelper.Lerp(2.75f, 2.875f, 0.5f);
 
                 float num17 = Vector2.Distance(vector10, center);
                 Vector2 size = extensionBox.Size();
+
+                size *= 0.125f;
+
                 float num18 = MathHelper.Max(extensionBox.Width, extensionBox.Height);
                 if (num18 < 12f)
                     num18 = 12f;

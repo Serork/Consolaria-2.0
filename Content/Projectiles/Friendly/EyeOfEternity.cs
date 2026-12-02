@@ -2,7 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using System;
-
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -17,6 +17,16 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         private int laserCount;
         private Vector2 Velocity;
+
+        public override void SendExtraAI(BinaryWriter writer) {
+            writer.Write(laserAttack);
+            writer.Write(scytheAttack);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader) {
+            laserAttack = reader.ReadBoolean();
+            scytheAttack = reader.ReadBoolean();
+        }
 
         public override void SetStaticDefaults() {
             Main.projPet[Projectile.type] = true;
@@ -41,6 +51,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.minionSlots = 1;
+
+            Projectile.manualDirectionChange = true;
         }
 
         public override void AI() {
@@ -50,6 +62,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (!CheckActive(owner)) return;
             Shoot();
             glowRotation += 0.05f;
+
+            if (Projectile.velocity.X != 0f) {
+                Projectile.spriteDirection = Projectile.direction = MathF.Sign(Projectile.velocity.X);
+            }
         }
 
         private bool CheckActive(Player owner) {
@@ -81,18 +97,26 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float shootSpeed = 8f;
             if (!scytheAttack && !laserAttack && Projectile.localAI[0] % 90 == 0) {
                 Velocity = Helper.VelocityToPoint(new Vector2(Projectile.Center.X, Projectile.Center.Y + 12), Main.npc[NearestNPC].Center, shootSpeed);
-                if (Main.rand.NextBool(4)) scytheAttack = true;
-                else laserAttack = true;
+                if (Projectile.IsOwnerLocal()) {
+                    if (Main.rand.NextBool(4)) scytheAttack = true;
+                    else laserAttack = true;
+                    Projectile.netUpdate = true;
+                }
             }
             if (scytheAttack) {
-                for (int i = 0; i < 5; i++) Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f, (ushort)ModContent.ProjectileType<EternalScythe>(), Projectile.damage, 4, Projectile.owner);
+                if (Projectile.IsOwnerLocal()) {
+                    for (int i = 0; i < 5; i++)
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f, (ushort)ModContent.ProjectileType<EternalScythe>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                }
                 SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
                 Projectile.velocity -= Velocity * 0.5f;
                 scytheAttack = false;
             }
             if (laserAttack) {
                 if (Projectile.localAI[0] % 6 == 0) {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Velocity.RotatedByRandom(Math.PI * 0.05f), (ushort)ModContent.ProjectileType<EternalLaser>(), (int)(Projectile.damage * 1.3f), 1, Projectile.owner);
+                    if (Projectile.IsOwnerLocal()) {
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Velocity.RotatedByRandom(Math.PI * 0.05f), (ushort)ModContent.ProjectileType<EternalLaser>(), (int)(Projectile.damage * 1.3f), Projectile.knockBack * 0.25f, Projectile.owner);
+                    }
                     SoundEngine.PlaySound(SoundID.Item33 with { Volume = 0.2f, Pitch = 0.5f }, Projectile.Center);
                     if (laserCount++ > 3) {
                         laserCount = 0;
@@ -126,6 +150,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Vector2 drawOrigin = new Vector2(texture.Width * 0.5f, Projectile.height * 0.5f);
             SpriteEffects effects = SpriteEffects.None;
+
+            effects = Projectile.spriteDirection.ToSpriteEffects();
+
             Color color2 = new Color(Color.BlueViolet.R, Color.BlueViolet.G, Color.BlueViolet.B, 0);
             Vector2 pulseOffset = new Vector2(3, 0).RotatedBy(Math.PI * 2f * (Math.Sin(Projectile.localAI[0] / 16) / 2 + 0.5));
             Vector2 drawPos = Projectile.position - Main.screenPosition + drawOrigin;

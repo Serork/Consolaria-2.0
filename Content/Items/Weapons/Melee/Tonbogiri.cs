@@ -47,6 +47,8 @@ namespace Consolaria.Content.Items.Weapons.Melee {
                 Item.rare = ItemRarityID.Red;
 
                 Item.useTime = Item.useAnimation = 20;
+
+                Item.crit = 24;
             }
         }
 
@@ -56,7 +58,7 @@ namespace Consolaria.Content.Items.Weapons.Melee {
             }
             int type = Item.type;
             Helper.ChangeItemType(Item, ModContent.ItemType<Tonbogiri>());
-            Helper.AfterItemSwap(type, Item.type);
+            //Helper.AfterItemSwap(type, Item.type);
         }
 
         public override bool CanUseItem(Player player)

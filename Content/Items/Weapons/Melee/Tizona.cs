@@ -62,7 +62,7 @@ namespace Consolaria.Content.Items.Weapons.Melee {
             }
             int type = Item.type;
             Helper.ChangeItemType(Item, ModContent.ItemType<Tizona>());
-            Helper.AfterItemSwap(type, Item.type);
+            //Helper.AfterItemSwap(type, Item.type);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
