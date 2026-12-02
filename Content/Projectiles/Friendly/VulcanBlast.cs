@@ -173,10 +173,12 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Color glowRed = Color.Red * 1.8f;
             glowRed.A = 0;
 
-            spriteBatch.Draw(glow, position, null, glowRed * 0.5f * glowAlpha * 0.75f, randRotation, glowOrigin, (Projectile.scale + glowAlpha) * 1f, default, 0f);
-            spriteBatch.Draw(glow, position, null, glowRed * 0.5f * glowAlpha * 0.75f, randRotation + (float)Math.PI * 0.5f, glowOrigin, (Projectile.scale + glowAlpha) * 1f, default, 0f);
-            spriteBatch.Draw(glow, position, null, glowColor * glowAlpha * 0.75f, glowRotation, glowOrigin, (Projectile.scale * 0.6f + glowAlpha) * 1f, default, 0f);
-            spriteBatch.Draw(glow, position, null, glowColor * glowAlpha * 0.75f, glowRotation + (float)Math.PI * 0.5f, glowOrigin, (Projectile.scale * 0.6f + glowAlpha) * 1f, default, 0f);
+            float opacity = 0.75f;
+
+            spriteBatch.Draw(glow, position, null, glowRed * 0.5f * glowAlpha * opacity, randRotation, glowOrigin, (Projectile.scale + glowAlpha) * 1f * opacity, default, 0f);
+            spriteBatch.Draw(glow, position, null, glowRed * 0.5f * glowAlpha * opacity, randRotation + (float)Math.PI * 0.5f, glowOrigin, (Projectile.scale + glowAlpha) * 1f * opacity, default, 0f);
+            spriteBatch.Draw(glow, position, null, glowColor * glowAlpha * opacity, glowRotation, glowOrigin, (Projectile.scale * 0.6f + glowAlpha) * 1f * opacity, default, 0f);
+            spriteBatch.Draw(glow, position, null, glowColor * glowAlpha * opacity, glowRotation + (float)Math.PI * 0.5f, glowOrigin, (Projectile.scale * 0.6f + glowAlpha) * 1f * opacity, default, 0f);
 
             for (int i = 0; i < 1; i++) {
                 Helper.DrawPrettyStarSparkle(glowAlpha, SpriteEffects.None, Projectile.Center - Main.screenPosition + new Vector2(Projectile.spriteDirection * 2, 0f).RotatedBy(Projectile.rotation),
