@@ -87,6 +87,9 @@ namespace Consolaria.Content.Items.Armor.Summon {
                 self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientWarlockRobe), EquipType.Body)) {
                 byte b10 = (byte)(62.5f * (float)(1 + num4));
                 self.colorArmorBody = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+
+                b10 = (byte)(62.5f * (float)(1 + num4));
+                self.colorArmorLegs = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
             }
 
             if (self.drawPlayer.legs == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(WarlockLeggings), EquipType.Legs) ||
