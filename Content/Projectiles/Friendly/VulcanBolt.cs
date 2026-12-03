@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -40,14 +41,16 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[2] == 0f) {
                 Projectile.localAI[2] = 1f;
 
-                Projectile.velocity *= 1.5f;
+                if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    Projectile.velocity *= 1.5f;
 
-                for (float num4 = 0f; num4 < (float)Math.PI * 4f; num4 += (float)Math.PI / 2f) {
-                    int num5 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 170, Projectile.velocity.X, Projectile.velocity.Y, 50, default(Color), 1.2f);
-                    Main.dust[num5].noGravity = true;
-                    Main.dust[num5].velocity = ((float)Math.PI / 4f + num4).ToRotationVector2() * Main.rand.NextFloat() * 3f + Projectile.velocity * 0.3f * Main.rand.NextFloat();
+                    for (float num4 = 0f; num4 < (float)Math.PI * 4f; num4 += (float)Math.PI / 2f) {
+                        int num5 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 170, Projectile.velocity.X, Projectile.velocity.Y, 50, default(Color), 1.2f);
+                        Main.dust[num5].noGravity = true;
+                        Main.dust[num5].velocity = ((float)Math.PI / 4f + num4).ToRotationVector2() * Main.rand.NextFloat() * 3f + Projectile.velocity * 0.3f * Main.rand.NextFloat();
 
-                    Main.dust[num5].velocity *= Main.rand.NextFloat(1f, 5f);
+                        Main.dust[num5].velocity *= Main.rand.NextFloat(1f, 5f);
+                    }
                 }
             }
 
