@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -20,11 +21,24 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 13;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
             player.moveSpeed += 0.18f;
             player.GetDamage(DamageClass.Ranged) += 0.1f;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<AncientTitanLeggings>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

@@ -1,13 +1,11 @@
+using Consolaria.Content.Items.Armor.Magic;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.Projectiles.Friendly;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-
 using ReLogic.Content;
-
 using System;
 using System.IO;
-
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -49,6 +47,10 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 14;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
@@ -60,12 +62,150 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             => (body.type == ModContent.ItemType<TitanMail>() || body.type == ModContent.ItemType<AncientTitanMail>())
             && (legs.type == ModContent.ItemType<TitanLeggings>() || legs.type == ModContent.ItemType<AncientTitanLeggings>());
 
-        public override void ArmorSetShadows(Player player)
-            => player.armorEffectDrawOutlinesForbidden = true;
+        public override void ArmorSetShadows(Player player) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.armorEffectDrawShadow = true;
+                player.armorEffectDrawOutlinesForbidden = true;
+            }
+            else {
+                player.armorEffectDrawOutlinesForbidden = true;
+            }
+        }
 
         public override void UpdateArmorSet(Player player) {
             player.setBonus = Language.GetText("Mods.Consolaria.Items.TitanHelmet.SetBonus").WithFormatArgs(Helper.ArmorSetBonusKey).Value;
             player.GetModPlayer<TitanPlayer>().titanPower = true;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<TitanHelmet>());
+            //Helper.AfterItemSwap(type, Item.type);
+        }
+
+        public override void Load() {
+            On_Player.UpdateArmorLights += On_Player_UpdateArmorLights;
+            On_PlayerDrawSet.BoringSetup_End += On_PlayerDrawSet_BoringSetup_End;
+        }
+
+        private void On_PlayerDrawSet_BoringSetup_End(On_PlayerDrawSet.orig_BoringSetup_End orig, ref PlayerDrawSet self) {
+            int num4 = 3;
+
+            if (self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanHelmet), EquipType.Head) ||
+                self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanHelmet), EquipType.Head)) {
+                byte b10 = (byte)(62.5f * (float)(1 + num4));
+                self.colorArmorHead = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+            }
+
+            if (self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanMail), EquipType.Body) ||
+                self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanMail), EquipType.Body)) {
+                byte b10 = (byte)(62.5f * (float)(1 + num4));
+                self.colorArmorBody = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+            }
+
+            if (self.drawPlayer.legs == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanLeggings), EquipType.Legs) ||
+                self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanLeggings), EquipType.Legs)) {
+                byte b10 = (byte)(62.5f * (float)(1 + num4));
+                self.colorArmorLegs = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+            }
+
+            orig(ref self);
+        }
+
+        private void On_Player_UpdateArmorLights(On_Player.orig_UpdateArmorLights orig, Player self) {
+            orig(self);
+
+            if (self.vortexStealthActive)
+                return;
+
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+
+            Vector3 color = new Color(185, 227, 236).ToVector3() * MathHelper.Lerp(0.333f, 0.5f, 0.5f * 0.625f);
+            float num = 0f;
+            float num2 = 0f;
+            float num3 = 0f;
+            if (self.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanHelmet), EquipType.Head) ||
+                self.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanHelmet), EquipType.Head)) {
+                num = color.X;
+                num2 = color.Y;
+                num3 = color.Z;
+            }
+
+            float num4 = 0f;
+            float num5 = 0f;
+            float num6 = 0f;
+            if (self.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanMail), EquipType.Body) ||
+                self.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanMail), EquipType.Body)) {
+                num4 = color.X;
+                num5 = color.Y;
+                num6 = color.Z;
+            }
+
+            float num7 = 0f;
+            float num8 = 0f;
+            float num9 = 0f;
+            if (self.legs == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanLeggings), EquipType.Legs) ||
+                self.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanLeggings), EquipType.Legs)) {
+                num7 = color.X;
+                num8 = color.Y;
+                num9 = color.Z;
+            }
+
+            if (num != 0f || num2 != 0f || num3 != 0f) {
+                float num10 = 1f;
+                if (num == num4 && num2 == num5 && num3 == num6)
+                    num10 += 0.5f;
+
+                if (num == num7 && num2 == num8 && num3 == num9)
+                    num10 += 0.5f;
+
+                Vector2 spinningpoint = new Vector2(self.width / 2 + 8 * self.direction, 2f);
+                if (self.fullRotation != 0f)
+                    spinningpoint = spinningpoint.RotatedBy(self.fullRotation, self.fullRotationOrigin);
+
+                int i = (int)(self.position.X + spinningpoint.X) / 16;
+                int j = (int)(self.position.Y + spinningpoint.Y) / 16;
+                Lighting.AddLight(i, j, num * num10, num2 * num10, num3 * num10);
+            }
+
+            if (num4 != 0f || num5 != 0f || num6 != 0f) {
+                float num11 = 1f;
+                if (num4 == num && num5 == num2 && num6 == num3)
+                    num11 += 0.5f;
+
+                if (num4 == num7 && num5 == num8 && num6 == num9)
+                    num11 += 0.5f;
+
+                Vector2 spinningpoint2 = new Vector2(self.width / 2 + 8, self.height / 2);
+                if (self.fullRotation != 0f)
+                    spinningpoint2 = spinningpoint2.RotatedBy(self.fullRotation, self.fullRotationOrigin);
+
+                int i2 = (int)(self.position.X + spinningpoint2.X) / 16;
+                int j2 = (int)(self.position.Y + spinningpoint2.Y) / 16;
+                Lighting.AddLight(i2, j2, num4 * num11, num5 * num11, num6 * num11);
+            }
+
+            if (num7 != 0f || num8 != 0f || num9 != 0f) {
+                float num12 = 1f;
+                if (num7 == num4 && num8 == num5 && num9 == num6)
+                    num12 += 0.5f;
+
+                if (num7 == num && num8 == num2 && num9 == num3)
+                    num12 += 0.5f;
+
+                Vector2 spinningpoint3 = new Vector2(self.width / 2 + 8 * self.direction, (float)self.height * 0.75f);
+                if (self.fullRotation != 0f)
+                    spinningpoint3 = spinningpoint3.RotatedBy(self.fullRotation, self.fullRotationOrigin);
+
+                int i3 = (int)(self.position.X + spinningpoint3.X) / 16;
+                int j3 = (int)(self.position.Y + spinningpoint3.Y) / 16;
+                Lighting.AddLight(i3, j3, num7 * num12, num8 * num12, num9 * num12);
+            }
         }
     }
 
@@ -146,151 +286,6 @@ namespace Consolaria.Content.Items.Armor.Ranged {
            => titanPower = false;
 
         public override void PostUpdateEquips() {
-            //{
-            //    if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.F1)) {
-            //        Vector2 pos = Player.Center;
-            //        Point16 pos2 = pos.ToTileCoordinates16();
-            //        int size = 100;
-            //        for (int i = -size / 2; i < size / 2; i++) {
-            //            for (int j = -size / 2; j < size / 2; j++) {
-            //                Tile tile = Framing.GetTileSafely(pos2.X + i, pos2.Y + j);
-            //                tile.TileType = TileID.StardustBrick;
-            //                WorldGen.SquareTileFrame(pos2.X + i, pos2.Y + j);
-            //            }
-            //        }
-            //    }
-            //}
-            //{
-            //    if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.F1)) {
-            //        //Vector2 pos = Player.Center;
-            //        //Point16 pos2 = pos.ToTileCoordinates16();
-            //        //int size = 100;
-            //        //for (int i = -size / 2; i < size / 2; i++) {
-            //        //    for (int j = -size / 2; j < size / 2; j++) {
-            //        //        Tile tile = Framing.GetTileSafely(pos2.X + i, pos2.Y + j);
-            //        //        //tile.WallType = WallID.None;
-            //        //        WorldGen.SquareTileFrame(pos2.X + i, pos2.Y + j);
-            //        //    }
-            //        //}
-
-            //        for (int num583 = 20; num583 < Main.maxTilesX - 20; num583++) {
-            //            double value11 = (double)num583 / (double)Main.maxTilesX;
-            //            //progress.Set(value11);
-            //            for (int num584 = 20; num584 < Main.maxTilesY - 20; num584++) {
-            //                if (Main.tile[num583, num584].TileType != 48 && Main.tile[num583, num584].TileType != 137 && Main.tile[num583, num584].TileType != 232 && Main.tile[num583, num584].TileType != 191 && Main.tile[num583, num584].TileType != 151 && Main.tile[num583, num584].TileType != 274) {
-            //                    if (!Main.tile[num583, num584 - 1].HasTile && Main.tile[num583 - 1, num584].TileType != 136 && Main.tile[num583 + 1, num584].TileType != 136) {
-            //                        if (WorldGen.SolidTile(num583, num584) && TileID.Sets.CanBeClearedDuringGeneration[Main.tile[num583, num584].TileType]) {
-            //                            if (!Main.tile[num583 - 1, num584].IsHalfBlock && !Main.tile[num583 + 1, num584].IsHalfBlock && Main.tile[num583 - 1, num584].Slope == 0 && Main.tile[num583 + 1, num584].Slope == 0) {
-            //                                if (WorldGen.SolidTile(num583, num584 + 1)) {
-            //                                    if (!WorldGen.SolidTile(num583 - 1, num584) && !Main.tile[num583 - 1, num584 + 1].IsHalfBlock && WorldGen.SolidTile(num583 - 1, num584 + 1) && WorldGen.SolidTile(num583 + 1, num584) && !Main.tile[num583 + 1, num584 - 1].HasTile) {
-            //                                        if (WorldGen.genRand.Next(2) == 0)
-            //                                            WorldGen.SlopeTile(num583, num584, 2);
-            //                                        else
-            //                                            WorldGen.PoundTile(num583, num584);
-            //                                    }
-            //                                    else if (!WorldGen.SolidTile(num583 + 1, num584) && !Main.tile[num583 + 1, num584 + 1].IsHalfBlock && WorldGen.SolidTile(num583 + 1, num584 + 1) && WorldGen.SolidTile(num583 - 1, num584) && !Main.tile[num583 - 1, num584 - 1].HasTile) {
-            //                                        if (WorldGen.genRand.Next(2) == 0)
-            //                                            WorldGen.SlopeTile(num583, num584, 1);
-            //                                        else
-            //                                            WorldGen.PoundTile(num583, num584);
-            //                                    }
-            //                                    else if (WorldGen.SolidTile(num583 + 1, num584 + 1) && WorldGen.SolidTile(num583 - 1, num584 + 1) && !Main.tile[num583 + 1, num584].HasTile && !Main.tile[num583 - 1, num584].HasTile) {
-            //                                        WorldGen.PoundTile(num583, num584);
-            //                                    }
-
-            //                                    if (WorldGen.SolidTile(num583, num584)) {
-            //                                        if (WorldGen.SolidTile(num583 - 1, num584) && WorldGen.SolidTile(num583 + 1, num584 + 2) && !Main.tile[num583 + 1, num584].HasTile && !Main.tile[num583 + 1, num584 + 1].HasTile && !Main.tile[num583 - 1, num584 - 1].HasTile) {
-            //                                            WorldGen.KillTile(num583, num584);
-            //                                        }
-            //                                        else if (WorldGen.SolidTile(num583 + 1, num584) && WorldGen.SolidTile(num583 - 1, num584 + 2) && !Main.tile[num583 - 1, num584].HasTile && !Main.tile[num583 - 1, num584 + 1].HasTile && !Main.tile[num583 + 1, num584 - 1].HasTile) {
-            //                                            WorldGen.KillTile(num583, num584);
-            //                                        }
-            //                                        else if (!Main.tile[num583 - 1, num584 + 1].HasTile && !Main.tile[num583 - 1, num584].HasTile && WorldGen.SolidTile(num583 + 1, num584) && WorldGen.SolidTile(num583, num584 + 2)) {
-            //                                            if (WorldGen.genRand.Next(5) == 0)
-            //                                                WorldGen.KillTile(num583, num584);
-            //                                            else if (WorldGen.genRand.Next(5) == 0)
-            //                                                WorldGen.PoundTile(num583, num584);
-            //                                            else
-            //                                                WorldGen.SlopeTile(num583, num584, 2);
-            //                                        }
-            //                                        else if (!Main.tile[num583 + 1, num584 + 1].HasTile && !Main.tile[num583 + 1, num584].HasTile && WorldGen.SolidTile(num583 - 1, num584) && WorldGen.SolidTile(num583, num584 + 2)) {
-            //                                            if (WorldGen.genRand.Next(5) == 0)
-            //                                                WorldGen.KillTile(num583, num584);
-            //                                            else if (WorldGen.genRand.Next(5) == 0)
-            //                                                WorldGen.PoundTile(num583, num584);
-            //                                            else
-            //                                                WorldGen.SlopeTile(num583, num584, 1);
-            //                                        }
-            //                                    }
-            //                                }
-
-            //                                if (WorldGen.SolidTile(num583, num584) && !Main.tile[num583 - 1, num584].HasTile && !Main.tile[num583 + 1, num584].HasTile)
-            //                                    WorldGen.KillTile(num583, num584);
-            //                            }
-            //                        }
-            //                        else if (!Main.tile[num583, num584].HasTile && Main.tile[num583, num584 + 1].TileType != 151 && Main.tile[num583, num584 + 1].TileType != 274) {
-            //                            if (Main.tile[num583 + 1, num584].TileType != 190 && Main.tile[num583 + 1, num584].TileType != 48 && Main.tile[num583 + 1, num584].TileType != 232 && WorldGen.SolidTile(num583 - 1, num584 + 1) && WorldGen.SolidTile(num583 + 1, num584) && !Main.tile[num583 - 1, num584].HasTile && !Main.tile[num583 + 1, num584 - 1].HasTile) {
-            //                                if (Main.tile[num583 + 1, num584].TileType == 495)
-            //                                    WorldGen.PlaceTile(num583, num584, Main.tile[num583 + 1, num584].TileType);
-            //                                else
-            //                                    WorldGen.PlaceTile(num583, num584, Main.tile[num583, num584 + 1].TileType);
-
-            //                                if (WorldGen.genRand.Next(2) == 0)
-            //                                    WorldGen.SlopeTile(num583, num584, 2);
-            //                                else
-            //                                    WorldGen.PoundTile(num583, num584);
-            //                            }
-
-            //                            if (Main.tile[num583 - 1, num584].TileType != 190 && Main.tile[num583 - 1, num584].TileType != 48 && Main.tile[num583 - 1, num584].TileType != 232 && WorldGen.SolidTile(num583 + 1, num584 + 1) && WorldGen.SolidTile(num583 - 1, num584) && !Main.tile[num583 + 1, num584].HasTile && !Main.tile[num583 - 1, num584 - 1].HasTile) {
-            //                                if (Main.tile[num583 - 1, num584].TileType == 495)
-            //                                    WorldGen.PlaceTile(num583, num584, Main.tile[num583 - 1, num584].TileType);
-            //                                else
-            //                                    WorldGen.PlaceTile(num583, num584, Main.tile[num583, num584 + 1].TileType);
-
-            //                                if (WorldGen.genRand.Next(2) == 0)
-            //                                    WorldGen.SlopeTile(num583, num584, 1);
-            //                                else
-            //                                    WorldGen.PoundTile(num583, num584);
-            //                            }
-            //                        }
-            //                    }
-            //                    else if (!Main.tile[num583, num584 + 1].HasTile && WorldGen.genRand.Next(2) == 0 && WorldGen.SolidTile(num583, num584) && !Main.tile[num583 - 1, num584].IsHalfBlock && !Main.tile[num583 + 1, num584].IsHalfBlock && Main.tile[num583 - 1, num584].Slope == 0 && Main.tile[num583 + 1, num584].Slope == 0 && WorldGen.SolidTile(num583, num584 - 1)) {
-            //                        if (WorldGen.SolidTile(num583 - 1, num584) && !WorldGen.SolidTile(num583 + 1, num584) && WorldGen.SolidTile(num583 - 1, num584 - 1))
-            //                            WorldGen.SlopeTile(num583, num584, 3);
-            //                        else if (WorldGen.SolidTile(num583 + 1, num584) && !WorldGen.SolidTile(num583 - 1, num584) && WorldGen.SolidTile(num583 + 1, num584 - 1))
-            //                            WorldGen.SlopeTile(num583, num584, 4);
-            //                    }
-
-            //                    if (TileID.Sets.Conversion.Sand[Main.tile[num583, num584].TileType])
-            //                        Tile.SmoothSlope(num583, num584, applyToNeighbors: false);
-            //                }
-            //            }
-            //        }
-
-            //        for (int num585 = 20; num585 < Main.maxTilesX - 20; num585++) {
-            //            for (int num586 = 20; num586 < Main.maxTilesY - 20; num586++) {
-            //                if (WorldGen.genRand.Next(2) == 0 && !Main.tile[num585, num586 - 1].HasTile && Main.tile[num585, num586].TileType != 137 && Main.tile[num585, num586].TileType != 48 && Main.tile[num585, num586].TileType != 232 && Main.tile[num585, num586].TileType != 191 && Main.tile[num585, num586].TileType != 151 && Main.tile[num585, num586].TileType != 274 && Main.tile[num585, num586].TileType != 75 && Main.tile[num585, num586].TileType != 76 && WorldGen.SolidTile(num585, num586) && Main.tile[num585 - 1, num586].TileType != 137 && Main.tile[num585 + 1, num586].TileType != 137) {
-            //                    if (WorldGen.SolidTile(num585, num586 + 1) && WorldGen.SolidTile(num585 + 1, num586) && !Main.tile[num585 - 1, num586].HasTile)
-            //                        WorldGen.SlopeTile(num585, num586, 2);
-
-            //                    if (WorldGen.SolidTile(num585, num586 + 1) && WorldGen.SolidTile(num585 - 1, num586) && !Main.tile[num585 + 1, num586].HasTile)
-            //                        WorldGen.SlopeTile(num585, num586, 1);
-            //                }
-
-            //                if (Main.tile[num585, num586].Slope == (SlopeType)1 && !WorldGen.SolidTile(num585 - 1, num586)) {
-            //                    WorldGen.SlopeTile(num585, num586);
-            //                    WorldGen.PoundTile(num585, num586);
-            //                }
-
-            //                if (Main.tile[num585, num586].Slope == (SlopeType)2 && !WorldGen.SolidTile(num585 + 1, num586)) {
-            //                    WorldGen.SlopeTile(num585, num586);
-            //                    WorldGen.PoundTile(num585, num586);
-            //                }
-            //            }
-            //        }
-            //    }
-            //}
-
             if (titanPower2 && !titanPower) {
                 titanPower2 = false;
             }

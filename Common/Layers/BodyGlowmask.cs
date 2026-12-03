@@ -32,8 +32,8 @@ namespace Consolaria {
                 drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
                 color = () => { return Color.Transparent; };
             }
-            drawInfo.bodyGlowColor = color();
-            drawInfo.armGlowColor = color();
+            drawInfo.bodyGlowColor = drawInfo.drawPlayer.GetImmuneAlphaPure(color(), drawInfo.shadow);
+            drawInfo.armGlowColor = drawInfo.drawPlayer.GetImmuneAlphaPure(color(), drawInfo.shadow);
         }
     }
 }

@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -18,6 +19,10 @@ namespace Consolaria.Content.Items.Armor.Summon {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 6;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
@@ -29,12 +34,28 @@ namespace Consolaria.Content.Items.Armor.Summon {
             => (body.type == ModContent.ItemType<WarlockRobe>() || body.type == ModContent.ItemType<AncientWarlockRobe>())
             && (legs.type == ModContent.ItemType<WarlockLeggings>() || legs.type == ModContent.ItemType<AncientWarlockLeggings>());
 
-        public override void ArmorSetShadows(Player player)
-            => player.armorEffectDrawShadow = true;
+        public override void ArmorSetShadows(Player player) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.armorEffectDrawOutlines = true;
+                player.armorEffectDrawShadow = true;
+            }
+            else {
+                player.armorEffectDrawShadow = true;
+            }
+        }
 
         public override void UpdateArmorSet(Player player) {
             player.setBonus = WarlockHood.SetBonusText.ToString();
             player.GetModPlayer<WarlockPlayer>().necroHealing = true;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<AncientWarlockHood>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

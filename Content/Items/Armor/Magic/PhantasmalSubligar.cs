@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -8,7 +9,6 @@ namespace Consolaria.Content.Items.Armor.Magic {
     [AutoloadEquip(EquipType.Legs)]
     public class PhantasmalSubligar : ModItem {
         public override void SetStaticDefaults() {
-
             ArmorIDs.Legs.Sets.HidesBottomSkin[Item.legSlot] = true;
             Item.ResearchUnlockCount = 1;
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<AncientPhantasmalSubligar>();
@@ -22,6 +22,10 @@ namespace Consolaria.Content.Items.Armor.Magic {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 12;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
@@ -29,6 +33,15 @@ namespace Consolaria.Content.Items.Armor.Magic {
             player.statManaMax2 += 30;
 
             player.GetDamage(DamageClass.Magic) += 0.05f;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<PhantasmalSubligar>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

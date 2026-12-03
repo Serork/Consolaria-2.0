@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -18,6 +19,10 @@ namespace Consolaria.Content.Items.Armor.Magic {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 12;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
@@ -31,12 +36,28 @@ namespace Consolaria.Content.Items.Armor.Magic {
             => (body.type == ModContent.ItemType<PhantasmalRobe>() || body.type == ModContent.ItemType<AncientPhantasmalRobe>())
             && (legs.type == ModContent.ItemType<PhantasmalSubligar>() || legs.type == ModContent.ItemType<AncientPhantasmalSubligar>());
 
-        public override void ArmorSetShadows(Player player)
-            => player.armorEffectDrawOutlines = true;
+        public override void ArmorSetShadows(Player player) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.armorEffectDrawShadowLokis = true;
+                player.armorEffectDrawOutlines = true;
+            }
+            else {
+                player.armorEffectDrawOutlines = true;
+            }
+        }
 
         public override void UpdateArmorSet(Player player) {
             player.setBonus = PhantasmalHeadgear.SetBonusText.ToString();
             player.GetModPlayer<SpectralPlayer>().spectralGuard = true;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<AncientPhantasmalHeadgear>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

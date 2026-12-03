@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -20,12 +21,25 @@ namespace Consolaria.Content.Items.Armor.Melee {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 14;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
             player.GetCritChance(DamageClass.Melee) += 5;
             player.GetDamage(DamageClass.Melee) += 0.05f;
             player.moveSpeed += 0.2f;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<DragonGreaves>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

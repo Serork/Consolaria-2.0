@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -26,6 +27,10 @@ namespace Consolaria.Content.Items.Armor.Magic {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 16;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void SetMatch(bool male, ref int equipSlot, ref bool robes) {
@@ -36,6 +41,15 @@ namespace Consolaria.Content.Items.Armor.Magic {
         public override void UpdateEquip(Player player) {
             player.statManaMax2 += 70;
             player.GetDamage(DamageClass.Magic) += 0.15f;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<AncientPhantasmalRobe>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

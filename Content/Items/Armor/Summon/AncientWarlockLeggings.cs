@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -20,6 +21,10 @@ namespace Consolaria.Content.Items.Armor.Summon {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 8;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
@@ -27,6 +32,15 @@ namespace Consolaria.Content.Items.Armor.Summon {
             player.maxMinions += 1;
 
             player.GetDamage(DamageClass.Summon) += 0.2f;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<AncientWarlockLeggings>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

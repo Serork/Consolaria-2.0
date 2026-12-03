@@ -61,6 +61,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 }
             }
             else Projectile.ai[0] += 1f;
+
+            drawRotation += 0.1f;
+            if (drawRotation >= Math.PI * 2) drawRotation -= (float)Math.PI * 2;
+            if (scal < 3f) scal += 0.1f;
+
             return;
         }
 
@@ -72,9 +77,6 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Vector2 drawPos = Projectile.position + new Vector2(Projectile.width, Projectile.height) / 2f + Vector2.UnitY * Projectile.gfxOffY - Main.screenPosition;
             Rectangle frameRect = new Rectangle(0, Projectile.frame * frameHeight, texture.Width, frameHeight);
             Color color = new Color(60 + Projectile.timeLeft * 4, 40 + Projectile.timeLeft * 4, 90 + Projectile.timeLeft * 4, 50);
-            drawRotation += 0.1f;
-            if (drawRotation >= Math.PI * 2) drawRotation -= (float)Math.PI * 2;
-            if (scal < 3f) scal += 0.1f;
             if (Projectile.ai[1] == 2) spriteBatch.Draw(texture, drawPos, frameRect, color, drawRotation, drawOrigin, scal, SpriteEffects.None, 0f);
             return false;
         }

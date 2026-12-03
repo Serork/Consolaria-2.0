@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -18,6 +19,10 @@ namespace Consolaria.Content.Items.Armor.Melee {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 18;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
@@ -29,12 +34,27 @@ namespace Consolaria.Content.Items.Armor.Melee {
             => (body.type == ModContent.ItemType<DragonBreastplate>() || body.type == ModContent.ItemType<AncientDragonBreastplate>())
             && (legs.type == ModContent.ItemType<DragonGreaves>() || legs.type == ModContent.ItemType<AncientDragonGreaves>());
 
-        public override void ArmorSetShadows(Player player)
-            => player.armorEffectDrawShadow = true;
+        public override void ArmorSetShadows(Player player) {
+            player.armorEffectDrawShadow = true;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.armorEffectDrawShadow = true;
+                player.armorEffectDrawOutlines = true;
+            }
+        }
 
         public override void UpdateArmorSet(Player player) {
             player.setBonus = DragonMask.SetBonusText.ToString();
             player.GetModPlayer<DragonPlayer>().dragonBurst = true;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<AncientDragonMask>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

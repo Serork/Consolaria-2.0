@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -18,6 +19,10 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 14;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+            }
         }
 
         public override void UpdateEquip(Player player) {
@@ -29,12 +34,28 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             => (body.type == ModContent.ItemType<TitanMail>() || body.type == ModContent.ItemType<AncientTitanMail>())
             && (legs.type == ModContent.ItemType<TitanLeggings>() || legs.type == ModContent.ItemType<AncientTitanLeggings>());
 
-        public override void ArmorSetShadows(Player player)
-            => player.armorEffectDrawOutlinesForbidden = true;
+        public override void ArmorSetShadows(Player player) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.armorEffectDrawShadow = true;
+                player.armorEffectDrawOutlinesForbidden = true;
+            }
+            else {
+                player.armorEffectDrawOutlinesForbidden = true;
+            }
+        }
 
         public override void UpdateArmorSet(Player player) {
             player.setBonus = TitanHelmet.SetBonusText.ToString();
             player.GetModPlayer<TitanPlayer>().titanPower = true;
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<AncientTitanHelmet>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }
