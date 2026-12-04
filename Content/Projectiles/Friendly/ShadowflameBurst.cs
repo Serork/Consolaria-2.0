@@ -51,7 +51,6 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void AI() {
-            Lighting.AddLight(Projectile.Center, ((255 - Projectile.alpha) * 0.15f) / 255f, ((255 - Projectile.alpha) * 0.45f) / 255f, ((255 - Projectile.alpha) * 0.05f) / 255f);
             if (Projectile.timeLeft > lifeLimit)
                 Projectile.timeLeft = lifeLimit;
 
@@ -60,6 +59,15 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
                 scal = 1f;
             }
+
+            Projectile.rotation = Projectile.velocity.ToRotation();
+
+            float num3 = 0f;
+            float num2 = 0.125f;
+            DelegateMethods.v3_1 = new Color(100, 85, 255).ToVector3() * 1.75f * scal * Projectile.Opacity / 3f;
+            Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2() * 400f * num3, Projectile.Center + Projectile.rotation.ToRotationVector2() * 400f * num2, 16f, DelegateMethods.CastLight);
+            //Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(0.19634954631328583) * 400f * num3, Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(0.19634954631328583) * 400f * num2, 16f, DelegateMethods.CastLight);
+            //Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(-0.19634954631328583) * 400f * num3, Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(-0.19634954631328583) * 400f * num2, 16f, DelegateMethods.CastLight);
 
             float to = 3f;
             for (int i = 0; i < (EternalHorror.CanEternalHorrorExistInAWorld ? 1 : 2); i++) {
@@ -114,7 +122,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 dust19.velocity += Main.rand.NextVector2Circular(1f, 1f) * 6f;
                 dust19.scale = 1.6f;
                 dust19.fadeIn = 1.3f + Main.rand.NextFloat() * 1f;
-                //dust19.noLightEmittence = (dust19.noLight = true);
+                if (!Main.rand.NextBool(chance))
+                    dust19.noLightEmittence = (dust19.noLight = true);
                 dust19.velocity += Projectile.velocity * 1.5f;
                 dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f * scaleFactor;
                 if (!Main.rand.NextBool(chance)) {
@@ -125,14 +134,17 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 dust19 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, Main.rand.NextBool(6) ? 27 : DustID.DemonTorch, (Projectile.velocity.X) * 1f, (Projectile.velocity.Y) * 1f, 100);
                 dust2 = dust19;
                 dust2.velocity *= 2f;
-                //dust19.noLightEmittence = (dust19.noLight = true);
-                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f * scaleFactor;
+                if (!Main.rand.NextBool(chance))
+                    dust2.noLightEmittence = (dust2.noLight = true);
+                dust2.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f * scaleFactor;
                 if (!Main.rand.NextBool(chance)) {
                     dust2.active = false;
                 }
                 dust2 = dust19;
                 dust2.velocity += Projectile.velocity * 0.5f;
-                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f * scaleFactor;
+                if (!Main.rand.NextBool(chance))
+                    dust2.noLightEmittence = (dust2.noLight = true);
+                dust2.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f * scaleFactor;
                 if (!Main.rand.NextBool(chance)) {
                     dust2.active = false;
                 }
