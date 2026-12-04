@@ -112,7 +112,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.localAI[0] = 50f;
 
-            int chance = EternalHorror.CanEternalHorrorExistInAWorld ? 7 : 10;
+            int chance = EternalHorror.CanEternalHorrorExistInAWorld ? 7 : 12;
             for (int num51 = 0; num51 < 1; num51++) {
                 float scaleFactor = scal * Projectile.Opacity;
                 scaleFactor *= 0.75f;
