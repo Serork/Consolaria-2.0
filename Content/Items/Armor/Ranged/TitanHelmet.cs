@@ -98,22 +98,24 @@ namespace Consolaria.Content.Items.Armor.Ranged {
         private void On_PlayerDrawSet_BoringSetup_End(On_PlayerDrawSet.orig_BoringSetup_End orig, ref PlayerDrawSet self) {
             int num4 = 3;
 
-            if (self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanHelmet), EquipType.Head) ||
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                if (self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanHelmet), EquipType.Head) ||
                 self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanHelmet), EquipType.Head)) {
-                byte b10 = (byte)(62.5f * (float)(1 + num4));
-                self.colorArmorHead = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
-            }
+                    byte b10 = (byte)(62.5f * (float)(1 + num4));
+                    self.colorArmorHead = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+                }
 
-            if (self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanMail), EquipType.Body) ||
-                self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanMail), EquipType.Body)) {
-                byte b10 = (byte)(62.5f * (float)(1 + num4));
-                self.colorArmorBody = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
-            }
+                if (self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanMail), EquipType.Body) ||
+                    self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanMail), EquipType.Body)) {
+                    byte b10 = (byte)(62.5f * (float)(1 + num4));
+                    self.colorArmorBody = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+                }
 
-            if (self.drawPlayer.legs == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanLeggings), EquipType.Legs) ||
-                self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanLeggings), EquipType.Legs)) {
-                byte b10 = (byte)(62.5f * (float)(1 + num4));
-                self.colorArmorLegs = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+                if (self.drawPlayer.legs == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(TitanLeggings), EquipType.Legs) ||
+                    self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientTitanLeggings), EquipType.Legs)) {
+                    byte b10 = (byte)(62.5f * (float)(1 + num4));
+                    self.colorArmorLegs = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+                }
             }
 
             orig(ref self);

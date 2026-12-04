@@ -82,22 +82,24 @@ namespace Consolaria.Content.Items.Armor.Melee {
         private void On_PlayerDrawSet_BoringSetup_End(On_PlayerDrawSet.orig_BoringSetup_End orig, ref PlayerDrawSet self) {
             int num4 = 3;
 
-            if (self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(DragonMask), EquipType.Head) ||
-                self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientDragonMask), EquipType.Head)) {
-                byte b10 = (byte)(62.5f * (float)(1 + num4));
-                self.colorArmorHead = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
-            }
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                if (self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(DragonMask), EquipType.Head) ||
+                    self.drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientDragonMask), EquipType.Head)) {
+                    byte b10 = (byte)(62.5f * (float)(1 + num4));
+                    self.colorArmorHead = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+                }
 
-            if (self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(DragonBreastplate), EquipType.Body) ||
-                self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientDragonBreastplate), EquipType.Body)) {
-                byte b10 = (byte)(62.5f * (float)(1 + num4));
-                self.colorArmorBody = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
-            }
+                if (self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(DragonBreastplate), EquipType.Body) ||
+                    self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientDragonBreastplate), EquipType.Body)) {
+                    byte b10 = (byte)(62.5f * (float)(1 + num4));
+                    self.colorArmorBody = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+                }
 
-            if (self.drawPlayer.legs == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(DragonGreaves), EquipType.Legs) ||
-                self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientDragonGreaves), EquipType.Legs)) {
-                byte b10 = (byte)(62.5f * (float)(1 + num4));
-                self.colorArmorLegs = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+                if (self.drawPlayer.legs == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(DragonGreaves), EquipType.Legs) ||
+                    self.drawPlayer.body == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(AncientDragonGreaves), EquipType.Legs)) {
+                    byte b10 = (byte)(62.5f * (float)(1 + num4));
+                    self.colorArmorLegs = self.drawPlayer.GetImmuneAlphaPure(new Color(b10, b10, b10, 255), self.shadow);
+                }
             }
 
             orig(ref self);
