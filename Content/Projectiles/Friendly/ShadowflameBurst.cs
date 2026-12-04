@@ -61,11 +61,15 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 scal = 1f;
             }
 
-            Projectile.frameCounter++;
-            if (Projectile.frameCounter > 10) {
-                Projectile.frame++;
-                Projectile.frameCounter = 0;
+            float to = 3f;
+            for (int i = 0; i < (EternalHorror.CanEternalHorrorExistInAWorld ? 1 : 2); i++) {
+                Projectile.frameCounter++;
+                if (Projectile.frameCounter > 10) {
+                    Projectile.frame++;
+                    Projectile.frameCounter = 0;
+                }
             }
+
             if (Projectile.frame >= Main.projFrames[Projectile.type])
                 Projectile.Kill();
 
@@ -86,10 +90,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 Projectile.timeLeft = 2;
             }
 
+            if (scal < to) scal += 0.05f;
+
             drawRotation += 0.1f * -Projectile.direction;
 
-            float to = 3f;
-            if (scal < to) scal += 0.05f;
             if (scal >= to || Projectile.frame >= Projectile.GetFrameCount() - 3) {
                 Projectile.velocity *= 0.975f;
                 Projectile.Opacity = Helper.Approach(Projectile.Opacity, 0f, 0.125f * 0.25f);
@@ -100,8 +104,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.localAI[0] = 50f;
 
-            int chance = 7;
+            int chance = EternalHorror.CanEternalHorrorExistInAWorld ? 7 : 10;
             for (int num51 = 0; num51 < 1; num51++) {
+                float scaleFactor = scal * Projectile.Opacity;
+                scaleFactor *= 0.75f;
+
                 Dust dust19 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, Main.rand.NextBool(6) ? 27 : DustID.DemonTorch, (Projectile.velocity.X) * 1f, (Projectile.velocity.Y) * 1f, 100);
                 dust19.noGravity = true;
                 dust19.velocity += Main.rand.NextVector2Circular(1f, 1f) * 6f;
@@ -109,7 +116,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 dust19.fadeIn = 1.3f + Main.rand.NextFloat() * 1f;
                 //dust19.noLightEmittence = (dust19.noLight = true);
                 dust19.velocity += Projectile.velocity * 1.5f;
-                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f;
+                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f * scaleFactor;
                 if (!Main.rand.NextBool(chance)) {
                     dust19.active = false;
                 }
@@ -119,19 +126,25 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 dust2 = dust19;
                 dust2.velocity *= 2f;
                 //dust19.noLightEmittence = (dust19.noLight = true);
-                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f;
+                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f * scaleFactor;
                 if (!Main.rand.NextBool(chance)) {
                     dust2.active = false;
                 }
                 dust2 = dust19;
                 dust2.velocity += Projectile.velocity * 0.5f;
-                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f;
+                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f * scaleFactor;
                 if (!Main.rand.NextBool(chance)) {
                     dust2.active = false;
                 }
             }
 
             return;
+        }
+
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac) {
+            width = height = 6;
+
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
 
         public override bool PreDraw(ref Color lightColor) {
@@ -242,7 +255,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 return base.OnTileCollide(oldVelocity);
             }
 
-            Projectile.timeLeft = 10;
+            Projectile.velocity = oldVelocity * 0.95f;
+            Projectile.position -= Projectile.velocity;
+
             return false;
         }
     }
