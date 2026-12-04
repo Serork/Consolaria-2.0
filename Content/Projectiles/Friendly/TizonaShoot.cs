@@ -367,7 +367,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     float changeOpacity = 1f - i / 2;
                     float scale = Projectile.Opacity * changeOpacity * changeOpacity * 0.85f;
                     float amount = Projectile.timeLeft / 360;
-                    Color value2 = Color.Lerp(new Color(65, 30, 135, 160), new Color(135, 40, 165, 120), amount); //further big part
+                    Color value2 = Color.Lerp(Color.Lerp(new Color(175, 85, 255, 160), new Color(65, 30, 135, 160), 0.5f), new Color(135, 40, 165, 120), amount); //further big part
                     spriteBatch.Draw(texture, position, rectangle, value2 * colorLerp * scale, projectileRotation + Projectile.ai[0] * ((float)Math.PI / 4f) * -1f, origin, projectileScale * projectileUnscale, effects, 0f);
                     Color value3 = Color.Lerp(new Color(145, 40, 115, 120), new Color(125, 90, 140, 120), amount); //closer big part
                     Color value4 = Color.White * scale * 0.5f;
