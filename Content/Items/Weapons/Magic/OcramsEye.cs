@@ -11,6 +11,10 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Items.Weapons.Magic {
     public class OcramsEye : ModItem {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override void SetDefaults() {
             int width = 36; int height = width;
             Item.Size = new Vector2(width, height);

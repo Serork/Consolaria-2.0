@@ -10,6 +10,10 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Items.Weapons.Melee {
     public class Tonbogiri : ModItem {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override void SetStaticDefaults() {
             ItemID.Sets.SkipsInitialUseSound[Item.type] = true;
             ItemID.Sets.Spears[Item.type] = true;

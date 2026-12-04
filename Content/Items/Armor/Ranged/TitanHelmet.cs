@@ -17,6 +17,10 @@ using Terraria.ModLoader.IO;
 namespace Consolaria.Content.Items.Armor.Ranged {
     [AutoloadEquip(EquipType.Head)]
     public class TitanHelmet : ModItem {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public static Lazy<Asset<Texture2D>> helmetGlowmask;
         public override void Unload() => helmetGlowmask = null;
 

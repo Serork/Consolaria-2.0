@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -35,6 +36,6 @@ namespace Consolaria.Content.Items.Materials {
             => Lighting.AddLight(Item.Center, Color.Yellow.ToVector3() * 0.45f * Main.essScale);
 
         public override Color? GetAlpha(Color lightColor)
-            => Color.White;
+            => new Color(255, 255, 255, 200);
     }
 }

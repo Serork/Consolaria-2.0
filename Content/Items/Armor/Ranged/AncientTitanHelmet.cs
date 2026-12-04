@@ -8,6 +8,10 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Items.Armor.Ranged {
     [AutoloadEquip(EquipType.Head)]
     public class AncientTitanHelmet : ModItem {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override void SetStaticDefaults()
             => ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<TitanHelmet>();
 

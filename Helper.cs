@@ -21,6 +21,21 @@ using static Consolaria.Helper;
 namespace Consolaria;
 
 public static class Helper {
+    public static Color GetDefaultAlpha(this Item item, Color lightColor) {
+        float num = (float)(255 - item.alpha) / 255f;
+        int r = (int)((float)(int)lightColor.R * num);
+        int g = (int)((float)(int)lightColor.G * num);
+        int b = (int)((float)(int)lightColor.B * num);
+        int num2 = lightColor.A - item.alpha;
+        if (num2 < 0)
+            num2 = 0;
+
+        if (num2 > 255)
+            num2 = 255;
+
+        return new Color(r, g, b, num2);
+    }
+
     //public static void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Microsoft.Xna.Framework.Color drawColor, Microsoft.Xna.Framework.Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness) {
     //    Texture2D value = TextureAssets.Extra[98].Value;
     //    Microsoft.Xna.Framework.Color color = shineColor * opacity * 0.5f;
