@@ -148,7 +148,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void ModifyDamageHitbox(ref Rectangle hitbox) {
-            hitbox = Utils.CenteredRectangle(Projectile.Center, Vector2.One * (Projectile.width * scal * Projectile.Opacity));
+            hitbox = Utils.CenteredRectangle(Projectile.Center, Vector2.One * (Projectile.width * scal * Projectile.Opacity / 3f));
         }
 
         public override bool PreDraw(ref Color lightColor) {
