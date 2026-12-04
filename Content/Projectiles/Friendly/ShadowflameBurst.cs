@@ -147,6 +147,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
             return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
 
+        public override void ModifyDamageHitbox(ref Rectangle hitbox) {
+            hitbox = Utils.CenteredRectangle(Projectile.Center, Vector2.One * (Projectile.width * scal * Projectile.Opacity));
+        }
+
         public override bool PreDraw(ref Color lightColor) {
             if (Projectile.ai[1] != 2) {
                 return false;
