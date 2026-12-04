@@ -109,6 +109,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 dust19.fadeIn = 1.3f + Main.rand.NextFloat() * 1f;
                 //dust19.noLightEmittence = (dust19.noLight = true);
                 dust19.velocity += Projectile.velocity * 1.5f;
+                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f;
                 if (!Main.rand.NextBool(chance)) {
                     dust19.active = false;
                 }
@@ -118,11 +119,13 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 dust2 = dust19;
                 dust2.velocity *= 2f;
                 //dust19.noLightEmittence = (dust19.noLight = true);
+                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f;
                 if (!Main.rand.NextBool(chance)) {
                     dust2.active = false;
                 }
                 dust2 = dust19;
                 dust2.velocity += Projectile.velocity * 0.5f;
+                dust19.position = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f;
                 if (!Main.rand.NextBool(chance)) {
                     dust2.active = false;
                 }
