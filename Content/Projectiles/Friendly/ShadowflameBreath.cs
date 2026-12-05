@@ -31,7 +31,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.ignoreWater = true;
             Projectile.friendly = true;
 
-            Projectile.penetrate = 4;
+            Projectile.penetrate = EternalHorror.CanEternalHorrorExistInAWorld ? -1 : 4;
             Projectile.timeLeft = (int)GETMAXTIME();
 
             Projectile.extraUpdates = EternalHorror.CanEternalHorrorExistInAWorld ? 4 : 3;
@@ -262,15 +262,15 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-            target.AddBuff(BuffID.ShadowFlame, 600);
-            Projectile.damage = (int)(Projectile.damage * 0.75f);
+            target.AddBuff(BuffID.ShadowFlame, (EternalHorror.CanEternalHorrorExistInAWorld ? 1200 : 600));
+            Projectile.damage = (int)(Projectile.damage * (EternalHorror.CanEternalHorrorExistInAWorld ? 0.875f : 0.75f));
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
             //if (info.PvP)
             {
-                target.AddBuff(BuffID.ShadowFlame, 600);
-                Projectile.damage = (int)(Projectile.damage * 0.75f);
+                target.AddBuff(BuffID.ShadowFlame, (EternalHorror.CanEternalHorrorExistInAWorld ? 1200 : 600));
+                Projectile.damage = (int)(Projectile.damage * (EternalHorror.CanEternalHorrorExistInAWorld ? 0.875f : 0.75f));
             }
         }
     }

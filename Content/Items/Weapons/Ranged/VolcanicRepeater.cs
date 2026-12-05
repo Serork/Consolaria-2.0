@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent.Prefixes;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -15,8 +16,9 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
         }
 
         public override void SetStaticDefaults() {
-
             Item.ResearchUnlockCount = 1;
+
+            PrefixLegacy.ItemSets.GunsBows[Type] = true;
         }
 
         public override void SetDefaults() {

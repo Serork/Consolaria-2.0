@@ -6,6 +6,7 @@ using System.Collections.Generic;
 
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent.Prefixes;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -16,8 +17,11 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
             return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
         }
 
-        public override void SetStaticDefaults()
-            => Item.ResearchUnlockCount = 1;
+        public override void SetStaticDefaults() {
+            Item.ResearchUnlockCount = 1;
+
+            PrefixLegacy.ItemSets.GunsBows[Type] = true;
+        }
 
         public override void SetDefaults() {
             int width = 28; int height = 30;
@@ -47,6 +51,9 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
                 Item.useTime = 5;
+
+                Item.damage = 144;
+                Item.crit = 10;
             }
         }
 

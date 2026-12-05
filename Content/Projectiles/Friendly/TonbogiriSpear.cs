@@ -6,6 +6,7 @@ using System;
 
 using Terraria;
 using Terraria.GameContent;
+using Terraria.GameContent.Prefixes;
 using Terraria.ID;
 using Terraria.ModLoader;
 using ThoriumMod.Projectiles;
