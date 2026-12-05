@@ -445,6 +445,20 @@ sealed class EternalServant : ModNPC {
         NPC.OffsetTheSameNPC(0.1f);
     }
 
+    public override void Load() {
+        On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+    }
+
+    private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+        bool result = orig(self);
+
+        if (self.type == ModContent.NPCType<EternalServant>() && !EternalHorror.CanEternalHorrorExistInAWorld) {
+            return false;
+        }
+
+        return result;
+    }
+
     public override bool CanHitNPC(NPC target) {
         if (NPC.dontTakeDamage) {
             return false;
@@ -514,7 +528,7 @@ sealed class EternalServant : ModNPC {
 
             float someValue = NPC.localAI[2];
             if (NPC.IsABestiaryIconDummy) {
-                someValue = localAI2();
+                someValue = 1f/*localAI2()*/;
             }
 
             float scale = Helper.Clamp01(someValue) * appearanceFactor;

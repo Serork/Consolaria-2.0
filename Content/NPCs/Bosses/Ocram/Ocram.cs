@@ -11,6 +11,7 @@ using Consolaria.Content.Items.Weapons.Magic;
 using Consolaria.Content.Items.Weapons.Melee;
 using Consolaria.Content.Items.Weapons.Ranged;
 using Consolaria.Content.Items.Weapons.Summon;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.Projectiles.Enemies;
 
 using Microsoft.Xna.Framework;
@@ -94,6 +95,20 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, drawModifiers);
 
             BestiaryText = this.GetLocalization("Bestiary");
+        }
+
+        public override void Load() {
+            On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+        }
+
+        private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+            bool result = orig(self);
+
+            if (self.type == ModContent.NPCType<Ocram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
+                return false;
+            }
+
+            return result;
         }
 
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {

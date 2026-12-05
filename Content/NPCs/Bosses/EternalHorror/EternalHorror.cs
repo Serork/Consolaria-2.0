@@ -120,6 +120,18 @@ sealed partial class EternalHorror : ModNPC {
         Load_BlinkingDrawing();
 
         On_NPC.OnGameEventClearedForTheFirstTime += On_NPC_OnGameEventClearedForTheFirstTime;
+
+        On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+    }
+
+    private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+        bool result = orig(self);
+
+        if (self.type == SelfType && !EternalHorror.CanEternalHorrorExistInAWorld) {
+            return false;
+        }
+
+        return result;
     }
 
     private void On_NPC_OnGameEventClearedForTheFirstTime(On_NPC.orig_OnGameEventClearedForTheFirstTime orig, int gameEventId) {
