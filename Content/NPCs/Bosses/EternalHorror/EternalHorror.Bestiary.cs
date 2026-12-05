@@ -18,7 +18,7 @@ sealed partial class EternalHorror : ModNPC {
         NPCID.Sets.NPCBestiaryDrawModifiers drawModifiers = new NPCID.Sets.NPCBestiaryDrawModifiers() {
             Position = new Vector2(0, -xOffset),
             Scale = scale,
-            PortraitPositionYOverride = -6f,
+            PortraitPositionYOverride = -10f,
             PortraitScale = scale
         };
         NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, drawModifiers);
