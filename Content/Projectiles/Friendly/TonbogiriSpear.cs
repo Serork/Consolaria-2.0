@@ -207,13 +207,13 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
             Projectile.direction = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
-            target.AddBuff(BuffID.Venom, 180);
+            target.AddBuff(BuffID.Venom, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
             //if (info.PvP)
                 Projectile.direction = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
-            target.AddBuff(BuffID.Venom, 180);
+            target.AddBuff(BuffID.Venom, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
 
         }
 

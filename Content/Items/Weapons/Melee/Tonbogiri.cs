@@ -52,7 +52,8 @@ namespace Consolaria.Content.Items.Weapons.Melee {
 
                 Item.useTime = Item.useAnimation = 20;
 
-                Item.crit = 24;
+                Item.damage = 340;
+                Item.crit = 25;
             }
         }
 
