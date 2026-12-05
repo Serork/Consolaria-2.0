@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 
 using System;
 
@@ -36,9 +37,17 @@ namespace Consolaria.Content.Projectiles.Friendly {
             => false;
 
         public override bool? CanCutTiles()
-            => false;
+            => base.CanCutTiles();
 
         public override void AI() {
+            if (Projectile.localAI[2] == 0f) {
+                Projectile.localAI[2] = 1f;
+
+                if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    Projectile.scale *= 2f;
+                }
+            }
+
             Player player = Main.player[Projectile.owner];
             player.heldProj = Projectile.whoAmI;
             if (Main.myPlayer == Projectile.owner) {
@@ -48,8 +57,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     Projectile.velocity = position;
                     Projectile.netUpdate = true;
                 }
-                Projectile.Center = player.MountedCenter + Projectile.velocity * 100f + new Vector2(0f, -4f);
             }
+
+            Projectile.Center = player.GetPlayerCorePoint() + Projectile.velocity * 100f * Projectile.scale + new Vector2(0f, -4f);
+
             Projectile.rotation = Utils.ToRotation(Projectile.velocity) + 1.57f;
             Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
             if (!player.dead && player.active) {
@@ -81,12 +92,33 @@ namespace Consolaria.Content.Projectiles.Friendly {
             }
         }
 
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                modifiers.SetCrit();
+            }
+        }
+
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers) {
-            if (modifiers.PvP)
+            //if (modifiers.PvP)
                 modifiers.SetMaxDamage(350);
+
+            //if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            //    modifiers.SetCrit();
+            //}
         }
 
         public override Color? GetAlpha(Color lightColor)
             => new Color(200, 200, 200, 75);
+
+        public override bool PreDraw(ref Color lightColor) {
+            Color color = Projectile.GetAlpha(lightColor) * Projectile.Opacity;
+
+            Projectile.QuickDrawAnimated(color);
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.QuickDrawAnimated(color, scale: Vector2.One * Projectile.scale * 0.75f);
+            }
+
+            return false;
+        }
     }
 }

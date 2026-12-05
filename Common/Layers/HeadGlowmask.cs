@@ -44,9 +44,21 @@ namespace Consolaria {
                 }
             }
             Color color = drawPlayer.GetImmuneAlphaPure(data.Color(), drawInfo.shadow);
-            if (drawPlayer.head == EquipLoader.GetEquipSlot(Mod, nameof(TitanHelmet), EquipType.Head) &&
-                drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
-                color *= 0f;
+
+            TitanPlayer modPlayer = drawPlayer.GetModPlayer<TitanPlayer>();
+
+            //if (drawPlayer.head == EquipLoader.GetEquipSlot(Mod, nameof(TitanHelmet), EquipType.Head) &&
+            //    drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
+            //    color *= 0f;
+            //}
+            if (drawPlayer.head == EquipLoader.GetEquipSlot(Mod, nameof(TitanHelmet), EquipType.Head)
+                //&&
+                //drawPlayer.GetModPlayer<TitanPlayer>().titanPower2
+            ) {
+                color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Lerp(color, Color.Black, 0.75f), drawInfo.shadow), modPlayer.titanBlastTimer / (float)modPlayer.titanBlastTimerLimit);
+                if (drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
+                    color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Transparent, drawInfo.shadow), 1f);
+                }
             }
             Texture2D texture = data.Texture.Value;
             Vector2 drawPos = drawInfo.Position - Main.screenPosition + new Vector2(drawPlayer.width / 2 - drawPlayer.bodyFrame.Width / 2, drawPlayer.height - drawPlayer.bodyFrame.Height + 4f) + drawPlayer.headPosition;

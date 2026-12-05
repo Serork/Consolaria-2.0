@@ -9,6 +9,7 @@ using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.Graphics;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -216,8 +217,14 @@ namespace Consolaria.Content.Items.Armor.Ranged {
     }
 
     internal class TitanPlayer : ModPlayer {
+        private static float OPACITYTO => 31f;
+
         public bool titanPower, titanPower2;
         public float newMaxFallSpeed;
+
+        public float TitanPlayerCopyOpacityValue;
+
+        public float TitanPlayerCopyOpacity => (TitanPlayerCopyOpacityValue - 1f) / (OPACITYTO - 1f);
 
         public int titanBlastTimer;
         public readonly int titanBlastTimerLimit = 300;
@@ -296,9 +303,16 @@ namespace Consolaria.Content.Items.Armor.Ranged {
                 titanPower2 = false;
             }
 
+            if (TitanPlayerCopyOpacityValue > 0f) {
+                TitanPlayerCopyOpacityValue = Helper.Approach(TitanPlayerCopyOpacityValue, OPACITYTO, 1f);
+            }
+
             if (!titanPower || titanPower2) return;
 
-            if (titanBlastTimer == titanBlastTimerLimit) newMaxFallSpeed = 24;
+            if (titanBlastTimer == titanBlastTimerLimit) {
+                newMaxFallSpeed = 24;
+                TitanPlayerCopyOpacityValue = 0f;
+            }
             if (newMaxFallSpeed > 0) newMaxFallSpeed -= 1;
             Player.maxFallSpeed += newMaxFallSpeed;
 
@@ -308,6 +322,36 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             }
             if (titanBlastTimer > 0)
                 titanBlastTimer--;
+
+            if (titanBlastTimer <= 0 && (TitanPlayerCopyOpacityValue <= 0f)) {
+                TitanPlayerCopyOpacityValue = 1f;
+            }
+        }
+
+        private static bool _isDrawingTitanCopy;
+
+        public override void TransformDrawData(ref PlayerDrawSet drawInfo) {
+            if (_isDrawingTitanCopy) {
+                for (int i = 0; i < drawInfo.DrawDataCache.Count; i++) {
+                    DrawData value = drawInfo.DrawDataCache[i];
+                    value.color = value.color.MultiplyRGBA(new Color(255, 168, 53).MultiplyAlpha(0f));
+                    drawInfo.DrawDataCache[i] = value;
+                }
+            }
+        }
+
+        public override void DrawPlayer(Camera camera) {
+            TitanPlayer modPlayer = Player.GetModPlayer<TitanPlayer>();
+
+            if (modPlayer.TitanPlayerCopyOpacity > 0f) {
+                _isDrawingTitanCopy = true;
+
+                Vector2 vector2 = Player.position;
+                float factor = modPlayer.TitanPlayerCopyOpacity;
+                Main.PlayerRenderer.DrawPlayer(camera, Player, vector2, Player.fullRotation, Player.fullRotationOrigin, factor, 1f + factor * 0.5f);
+            }
+
+            _isDrawingTitanCopy = false;
         }
     }
 

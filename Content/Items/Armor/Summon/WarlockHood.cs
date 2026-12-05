@@ -248,7 +248,7 @@ namespace Consolaria.Content.Items.Armor.Summon {
                         Main.dust[dust2].noLightEmittence = true;
 
                         int dust3 = Dust.NewDust(Player.MountedCenter, 0, 0, DustID.RainbowMk2, 0, 0, 75, Main.rand.NextBool(2) ? new Color(180, 90, 90, 120) : new Color(150, 70, 180, 120), Main.rand.NextFloat(0.9f, 1.8f));
-                        Main.dust[dust3].position = Player.MountedCenter + new Vector2(0, -30).RotatedByRandom(Math.PI * 2f);
+                        Main.dust[dust3].position = Player.GetPlayerCorePoint() + new Vector2(0, -30).RotatedByRandom(Math.PI * 2f);
                         Main.dust[dust3].velocity = Vector2.Normalize(Main.dust[dust3].position - Player.MountedCenter) * -2.5f;
                         Main.dust[dust3].fadeIn = 2f;
                         Main.dust[dust3].noGravity = true;
