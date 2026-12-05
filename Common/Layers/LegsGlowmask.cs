@@ -50,9 +50,13 @@ namespace Consolaria {
                 //&&
                 //drawPlayer.GetModPlayer<TitanPlayer>().titanPower2
                 ) {
-                color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Lerp(color, Color.Black, 0.75f), drawInfo.shadow), modPlayer.titanBlastTimer / (float)modPlayer.titanBlastTimerLimit);
+                float progress = modPlayer.titanBlastTimer / (float)modPlayer.titanBlastTimerLimit;
+                if (!drawPlayer.active) {
+                    progress = 0f;
+                }
+                color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Lerp(color, Color.Black, 0.625f), drawInfo.shadow), progress);
                 if (drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
-                    color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Transparent, drawInfo.shadow), 1f);
+                    color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Transparent, drawInfo.shadow), drawPlayer.active.ToInt());
                 }
             }
 
