@@ -1,7 +1,12 @@
+using Consolaria.Content.Crossmod.Thorium;
+using Consolaria.Content.Crossmod.Thorium.Armor;
+using Consolaria.Content.Crossmod.Thorium.Weapons;
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 
 using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -24,6 +29,25 @@ namespace Consolaria.Content.Items.Summons {
             On_Recipe.CollectGuideRecipes += On_Recipe_CollectGuideRecipes;
         }
 
+        [JITWhenModsEnabled(ThoriumCompat.THORIUMMODNAME)]
+        private bool ShouldTurnOffThoriumItem(int checkType) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                int[] thoriumItems = [ModContent.ItemType<SeraphimHelmet>(), ModContent.ItemType<SeraphimChestplate>(), ModContent.ItemType<SeraphimLegs>(),
+                                          ModContent.ItemType<OldSeraphimHelmet>(), ModContent.ItemType<OldSeraphimChestplate>(), ModContent.ItemType<OldSeraphimLegs>(),
+                                          ModContent.ItemType<ViperHelmet>(), ModContent.ItemType<ViperChestplate>(), ModContent.ItemType<ViperLegs>(),
+                                          ModContent.ItemType<OldViperHelmet>(), ModContent.ItemType<OldViperChestplate>(), ModContent.ItemType<OldViperLegs>(),
+                                          ModContent.ItemType<SirenHelmet>(), ModContent.ItemType<SirenChestplate>(), ModContent.ItemType<SirenLegs>(),
+                                          ModContent.ItemType<OldSirenHelmet>(), ModContent.ItemType<OldSirenChestplate>(), ModContent.ItemType<OldSirenLegs>(),
+
+                                          ModContent.ItemType<JadeSeal>(), ModContent.ItemType<Omunikodo>()];
+                if (thoriumItems.Contains(checkType)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private void On_Recipe_CollectGuideRecipes(On_Recipe.orig_CollectGuideRecipes orig) {
             orig();
 
@@ -39,6 +63,11 @@ namespace Consolaria.Content.Items.Summons {
                     continue;
                 }
                 if (recipe.createItem.type == ModContent.ItemType<SuspiciousLookingSkull>() && EternalHorror.CanEternalHorrorExistInAWorld) {
+                    continue;
+                }
+
+                string thoriumModName = ThoriumCompat.THORIUMMODNAME;
+                if (ModLoader.HasMod(thoriumModName) && ShouldTurnOffThoriumItem(recipe.createItem.type)) {
                     continue;
                 }
 
@@ -59,6 +88,11 @@ namespace Consolaria.Content.Items.Summons {
                 return result && EternalHorror.CanEternalHorrorExistInAWorld;
             }
             if (tempRec.createItem.type == ModContent.ItemType<SuspiciousLookingSkull>()) {
+                return result && !EternalHorror.CanEternalHorrorExistInAWorld;
+            }
+
+            string thoriumModName = ThoriumCompat.THORIUMMODNAME;
+            if (ModLoader.HasMod(thoriumModName) && ShouldTurnOffThoriumItem(tempRec.createItem.type)) {
                 return result && !EternalHorror.CanEternalHorrorExistInAWorld;
             }
 

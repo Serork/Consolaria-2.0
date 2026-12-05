@@ -7,7 +7,7 @@ using Consolaria.Content.Items.Weapons.Magic;
 using Consolaria.Content.Items.Weapons.Melee;
 using Consolaria.Content.Items.Weapons.Ranged;
 using Consolaria.Content.Items.Weapons.Summon;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -40,7 +40,7 @@ namespace Consolaria.Content.Items.Consumables {
             => true;
 
         public override void ModifyItemLoot(ItemLoot itemLoot) {
-            if (ModLoader.HasMod(ThoriumCompat.THORIUMMODNAME)) {
+            if (ModLoader.HasMod(ThoriumCompat.THORIUMMODNAME) && !EternalHorror.CanEternalHorrorExistInAWorld) {
                 AddThoriumLoot(itemLoot);
             }
             else {

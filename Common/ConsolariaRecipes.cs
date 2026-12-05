@@ -14,10 +14,8 @@ using Consolaria.Content.Items.Vanity;
 using Consolaria.Content.Items.Weapons.Melee;
 using Consolaria.Content.Items.Weapons.Ranged;
 using Consolaria.Content.Items.Weapons.Throwing;
-using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Consolaria.Common;
