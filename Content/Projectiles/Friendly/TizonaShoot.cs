@@ -51,7 +51,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.ignoreWater = true;
-            Projectile.localNPCHitCooldown = 10;
+            Projectile.localNPCHitCooldown = EternalHorror.CanEternalHorrorExistInAWorld ? 5 : 10;
 
             Projectile.alpha = 0;
             Projectile.timeLeft = 360;
@@ -244,13 +244,15 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     Projectile.netUpdate = true;
                 }
 
+                float attackSpeedModifier = 1f / (1f / player.GetTotalAttackSpeed(DamageClass.Melee));
+
                 Vector2 destination = _mousePosition;
                 float distanceToDestination = Vector2.Distance(Projectile.position, destination);
                 float minDistance = 60f;
                 float inertiaValue = 30, extraInertiaValue = inertiaValue * 5;
                 float extraInertiaFactor = 1f - Helper.Clamp01(distanceToDestination / minDistance);
                 float inertia = inertiaValue + extraInertiaValue * extraInertiaFactor;
-                Helper.InertiaMoveTowards(ref _extraVelocity2, Projectile.position, destination, speed: 5f, inertia: inertia);
+                Helper.InertiaMoveTowards(ref _extraVelocity2, Projectile.position, destination, speed: 5f * attackSpeedModifier, inertia: inertia);
             }
         }
 

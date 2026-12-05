@@ -44,7 +44,7 @@ namespace Consolaria.Content.Items.Weapons.Summon {
 
             Item.autoReuse = true;
 
-            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
             }
         }
