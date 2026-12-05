@@ -334,7 +334,7 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             if (_isDrawingTitanCopy) {
                 for (int i = 0; i < drawInfo.DrawDataCache.Count; i++) {
                     DrawData value = drawInfo.DrawDataCache[i];
-                    value.color = value.color.MultiplyRGBA(new Color(255, 168, 53).MultiplyAlpha(0f));
+                    value.color = value.color.MultiplyRGBA(new Color(255, 168, 53).MultiplyAlpha(0.375f));
                     drawInfo.DrawDataCache[i] = value;
                 }
             }
@@ -346,9 +346,9 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             if (modPlayer.TitanPlayerCopyOpacity > 0f) {
                 _isDrawingTitanCopy = true;
 
-                Vector2 vector2 = Player.position;
-                float factor = modPlayer.TitanPlayerCopyOpacity;
-                Main.PlayerRenderer.DrawPlayer(camera, Player, vector2, Player.fullRotation, Player.fullRotationOrigin, factor, 1f + factor * 0.5f);
+                //Vector2 vector2 = Player.position;
+                //float factor = modPlayer.TitanPlayerCopyOpacity;
+                //Main.PlayerRenderer.DrawPlayer(camera, Player, vector2, Player.fullRotation, Player.fullRotationOrigin, factor, 1f + factor * 0.5f);
             }
 
             _isDrawingTitanCopy = false;
