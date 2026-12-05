@@ -45,8 +45,8 @@ namespace Consolaria.Content.Items.Weapons.Magic {
                 Item.useTime = 5;
                 Item.reuseDelay = 20;
 
-                Item.damage = 100;
-                Item.crit = 24;
+                Item.damage = 300;
+                Item.crit = 20;
 
                 Item.mana = 32;
             }
