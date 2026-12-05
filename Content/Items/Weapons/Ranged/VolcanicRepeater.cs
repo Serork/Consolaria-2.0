@@ -49,6 +49,9 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.crit = 10;
+                Item.damage = 114;
             }
         }
 
