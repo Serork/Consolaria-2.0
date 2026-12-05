@@ -52,7 +52,7 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
                 Item.rare = ItemRarityID.Red;
                 Item.useTime = 5;
 
-                Item.damage = 144;
+                Item.damage = 108;
                 Item.crit = 10;
             }
         }
