@@ -55,6 +55,13 @@ sealed class EternalServant : ModNPC {
             _glowTexture = ModContent.Request<Texture2D>("Consolaria/Content/NPCs/Bosses/EternalHorror/EternalServant_Glow");
         }
 
+        NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers() {
+            Position = new Vector2(0f, 0f),
+            PortraitPositionXOverride = 0f,
+            PortraitPositionYOverride = 0f
+        };
+        NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
+
         BestiaryText = this.GetLocalization("Bestiary");
     }
 
@@ -243,6 +250,9 @@ sealed class EternalServant : ModNPC {
         return base.DrawHealthBar(hbPosition, ref scale, ref position);
     }
 
+    private float localAI2() => Helper.Wave(0.875f, 1.125f, 5f, NPC.whoAmI);
+    private float localAI1() => MathHelper.Lerp(0.375f, 0.5f, 0.5f);
+
     public override void AI() {
         if (NPC.localAI[0] == 0f) {
             NPC.localAI[0] = 1 / 60f;
@@ -279,9 +289,9 @@ sealed class EternalServant : ModNPC {
 
         Lighting.AddLight(NPC.Center, new Vector3(0.4f, 0.1f, 0.5f) * _appearanceFactor * 0.25f);
 
-        NPC.localAI[1] = Helper.Approach(NPC.localAI[1], MathHelper.Lerp(0.375f, 0.5f, 0.5f), 1 / 60f * 5f);
+        NPC.localAI[1] = Helper.Approach(NPC.localAI[1],localAI1(), 1 / 60f * 5f);
 
-        NPC.localAI[2] = Helper.Approach(NPC.localAI[2], Helper.Wave(0.875f, 1.125f, 5f, NPC.whoAmI), 0.1f);
+        NPC.localAI[2] = Helper.Approach(NPC.localAI[2], localAI2(), 0.1f);
 
         //Player target = NPC.GetTargetPlayer();
 
@@ -454,9 +464,10 @@ sealed class EternalServant : ModNPC {
     }
 
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
-        if (EternalHorror.CanDrawOnTopOfBlinking || !NPC.AnyNPCs(EternalHorror.SelfType)) {
+        if (EternalHorror.CanDrawOnTopOfBlinking || !NPC.AnyNPCs(EternalHorror.SelfType) || NPC.IsABestiaryIconDummy) {
             drawColor = NPC.GetNPCColorTintedByBuffs(npcColor: drawColor);
             drawColor = Color.Lerp(drawColor, Color.White, 0.375f);
+
             //if (EternalHorror.CanDrawOnTopOfBlinking) {
             //    drawColor *= 0.875f;
             //}
@@ -468,11 +479,19 @@ sealed class EternalServant : ModNPC {
 
             float timeLeftProgress = NPC.localAI[1];
 
-            if (_appearanceFactor < 0f) {
+            if (NPC.IsABestiaryIconDummy) {
+                timeLeftProgress = localAI1();
+            }
+
+            if (_appearanceFactor < 0f && !NPC.IsABestiaryIconDummy) {
                 return false;
             }
 
             float appearanceFactor = _appearanceFactor;
+
+            if (NPC.IsABestiaryIconDummy) {
+                appearanceFactor = 1f;
+            }
 
             //float opacity = 1f;
             //opacity *= 1f - Utils.GetLerpValue(0.75f, 1f, timeLeftProgress, true);
@@ -483,13 +502,22 @@ sealed class EternalServant : ModNPC {
             Vector2 targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
             Vector2 targetVelocity = (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
 
+            if (NPC.IsABestiaryIconDummy) {
+                targetPosition.Y += 1 / 100f;
+            }
+
             Vector2 targetCenter = targetPosition;
             targetCenter -= NPC.Size / 2f;
             float targetAngle = NPC.AngleTo(targetCenter) - MathHelper.PiOver2;
 
             //drawColor *= opacity;
 
-            float scale = Helper.Clamp01(NPC.localAI[2]) * appearanceFactor;
+            float someValue = NPC.localAI[2];
+            if (NPC.IsABestiaryIconDummy) {
+                someValue = localAI2();
+            }
+
+            float scale = Helper.Clamp01(someValue) * appearanceFactor;
 
             float waveOffset = Main.GlobalTimeWrappedHourly + NPC.whoAmI;
 
@@ -537,7 +565,7 @@ sealed class EternalServant : ModNPC {
             ShaderLoader.ApplyEffect(ShaderLoader.DistortShader.Effect, spriteBatch, () => {
                 NPC.QuickDraw(spriteBatch, screenPos, drawColor, texture: texture, effect: flip, scale: scale);
                 NPC.QuickDraw(spriteBatch, screenPos, drawColor, rotation: 0f, frameBox: pupilClip, texture: _eyeTexture.Value, effect: flip, scale: scale,
-                    position: NPC.Center + NPC.DirectionTo(targetPosition) * 5f);
+                    position: NPC.Center + NPC.DirectionTo(targetPosition) * (NPC.IsABestiaryIconDummy ? 0f : 5f));
             });
 
             //EternalHorror.DrawContext drawContext = new(spriteBatch, position, texture, NPC.frame, drawColor, 0f, default, screenPos);
@@ -568,7 +596,7 @@ sealed class EternalServant : ModNPC {
                 color2 *= Utils.GetLerpValue(0f, 0.125f, appearanceFactor, true);
                 NPC.QuickDraw(spriteBatch, screenPos, color2, texture: _glowTexture.Value, effect: flip, scale: scale2);
                 NPC.QuickDraw(spriteBatch, screenPos, color2, rotation: 0f, frameBox: pupilClip, texture: _eyeTexture.Value, effect: flip, scale: scale2,
-                    position: NPC.Center + NPC.DirectionTo(targetPosition) * 5f);
+                    position: NPC.Center + NPC.DirectionTo(targetPosition) * (NPC.IsABestiaryIconDummy ? 0f : 5f));
             });
         }
 

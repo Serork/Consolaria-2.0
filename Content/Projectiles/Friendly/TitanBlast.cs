@@ -17,7 +17,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
 
         public override void SetDefaults() {
-            int width = 92; int height = 164;
+            int width = 130; int height = width;
             Projectile.Size = new Vector2(width, height);
 
             Projectile.DamageType = DamageClass.Ranged;
@@ -31,6 +31,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.tileCollide = false;
 
             Projectile.netImportant = true;
+
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = -1;
         }
 
         public override bool ShouldUpdatePosition()
@@ -92,6 +95,14 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     Projectile.frameCounter = 0;
                 }
             }
+        }
+
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
+            if (Utils.CenteredRectangle(Projectile.Center, Vector2.One * (Projectile.width * Projectile.scale)).Intersects(targetHitbox)) {
+                return true;
+            }
+
+            return false;
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) {

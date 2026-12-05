@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.Localization;
@@ -12,6 +13,16 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     private partial void SetBestiaryInfo() {
+        float scale = 1f;
+        float xOffset = 20f;
+        NPCID.Sets.NPCBestiaryDrawModifiers drawModifiers = new NPCID.Sets.NPCBestiaryDrawModifiers() {
+            Position = new Vector2(0, -xOffset),
+            Scale = scale,
+            PortraitPositionYOverride = -xOffset,
+            PortraitScale = scale
+        };
+        NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, drawModifiers);
+
         NPCID.Sets.BossBestiaryPriority.Add(Type);
     }
 
