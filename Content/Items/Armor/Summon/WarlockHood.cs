@@ -289,6 +289,11 @@ namespace Consolaria.Content.Items.Armor.Summon {
             if (healingTimer == 0 && target.life <= 0 &&
                 (proj.minion || proj.sentry || ProjectileID.Sets.MinionShot[proj.type] || ProjectileID.Sets.SentryShot[proj.type] || proj.DamageType == DamageClass.Summon)) {
                 int helLife = Player.statLifeMax / 20;
+
+                if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    helLife *= 2;
+                }
+
                 //if (Main.netMode != NetmodeID.Server) {
                 //    float _dustCountMax = 45;
                 //    int _dustCount = 0;
@@ -325,6 +330,7 @@ namespace Consolaria.Content.Items.Armor.Summon {
 
                 int num7 = 0;
 
+                // TODO: net sync
                 float num11 = target.Hitbox.Size().Length() / 2f;
                 if (num11 > 100f) {
                     num11 = 100f;
