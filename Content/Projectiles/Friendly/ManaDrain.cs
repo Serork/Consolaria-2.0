@@ -1,4 +1,5 @@
 using Consolaria.Content.Dusts;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -55,6 +56,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     if (player.manaRegenBonus > 35) bonusHealMana++;
                     if (player.HasBuff(BuffID.ManaRegeneration)) bonusHealMana++;
                     int healMana = Main.rand.Next(4, 10) + bonusHealMana;
+                    if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                        healMana *= 2;
+                    }
                     player.ManaEffect(healMana);
                     player.statMana += healMana;
                     NetMessage.SendData(MessageID.ManaEffect, -1, -1, null, Projectile.owner, healMana);

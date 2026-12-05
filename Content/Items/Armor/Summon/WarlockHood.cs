@@ -227,6 +227,10 @@ namespace Consolaria.Content.Items.Armor.Summon {
             if (!necroHealing) return;
             if (healingTimer > 0)
                 healingTimer--;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                if (healingTimer > 0)
+                    healingTimer--;
+            }
         }
 
         private static void Spawn_SnappingStone(ParticleOrchestraSettings settings) {
@@ -282,7 +286,7 @@ namespace Consolaria.Content.Items.Armor.Summon {
             if (target.type == NPCID.TargetDummy || Player.moonLeech || !necroHealing)
                 return;
 
-            if (/*healingTimer == 0 && */target.life <= 0 &&
+            if (healingTimer == 0 && target.life <= 0 &&
                 (proj.minion || proj.sentry || ProjectileID.Sets.MinionShot[proj.type] || ProjectileID.Sets.SentryShot[proj.type] || proj.DamageType == DamageClass.Summon)) {
                 int helLife = Player.statLifeMax / 20;
                 //if (Main.netMode != NetmodeID.Server) {
