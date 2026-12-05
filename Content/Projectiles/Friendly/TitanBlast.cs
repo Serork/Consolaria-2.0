@@ -40,24 +40,26 @@ namespace Consolaria.Content.Projectiles.Friendly {
             => base.CanCutTiles();
 
         public override void AI() {
+            Player player = Main.player[Projectile.owner];
+
             if (Projectile.localAI[2] == 0f) {
                 Projectile.localAI[2] = 1f;
+
+                if (Main.myPlayer == Projectile.owner) {
+                    Vector2 position = Vector2.Subtract(Main.MouseWorld, player.RotatedRelativePoint(player.MountedCenter, true));
+                    position.Normalize();
+                    if (!Utils.HasNaNs(position)) {
+                        Projectile.velocity = position;
+                        Projectile.netUpdate = true;
+                    }
+                }
 
                 if (EternalHorror.CanEternalHorrorExistInAWorld) {
                     Projectile.scale *= 2f;
                 }
             }
 
-            Player player = Main.player[Projectile.owner];
-            player.heldProj = Projectile.whoAmI;
-            if (Main.myPlayer == Projectile.owner) {
-                Vector2 position = Vector2.Subtract(Main.MouseWorld, player.RotatedRelativePoint(player.MountedCenter, true));
-                position.Normalize();
-                if (!Utils.HasNaNs(position)) {
-                    Projectile.velocity = position;
-                    Projectile.netUpdate = true;
-                }
-            }
+            //player.heldProj = Projectile.whoAmI;
 
             Projectile.Center = player.GetPlayerCorePoint() + Projectile.velocity * 100f * Projectile.scale + new Vector2(0f, -4f);
 
