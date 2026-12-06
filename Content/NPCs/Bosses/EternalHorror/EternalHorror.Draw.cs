@@ -356,10 +356,8 @@ sealed partial class EternalHorror : ModNPC {
         MakeScreenShake();
     }
 
-    public static Color MainPurpleColor => bloodMoon ? 
-        Color.Lerp(new(175, 85, 255), new Color(255, 85, 85), bloodMoonOpacity) : new(175, 85, 255);
-    public static Color MainPurpleColor_Dynamic => bloodMoon ?
-          Color.Lerp(Color.Lerp(new(175, 85, 255), Color.Lerp(new(198, 123, 173), new(131, 186, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f)), Color.Lerp(new(255, 85, 85), Color.Lerp(new(196, 123, 123), new(183, 64, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f)), bloodMoonOpacity) : Color.Lerp(new(175, 85, 255), Color.Lerp(new(198, 123, 173), new(131, 186, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f));
+    public static Color MainPurpleColor => Color.Lerp(new(175, 85, 255), new Color(255, 85, 85), bloodMoonOpacity);
+    public static Color MainPurpleColor_Dynamic => Color.Lerp(Color.Lerp(new(175, 85, 255), Color.Lerp(new(198, 123, 173), new(131, 186, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f)), Color.Lerp(new(255, 85, 85), Color.Lerp(new(196, 123, 123), new(183, 64, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f)), bloodMoonOpacity);
 
     public static Color MainRedColor_Dynamic => Color.Lerp(new(255, 10, 25), MainPurpleColor_Dynamic, Helper.Wave(0f, 1f, 25f, 0f) * 0.25f);
 

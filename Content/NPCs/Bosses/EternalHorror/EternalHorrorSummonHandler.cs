@@ -282,7 +282,7 @@ sealed class EternalHorrorSummonHandler : ModSystem {
         if (!bossAlive && (EternalHorror.ScreenObstruction <= 0 || EternalHorror.bloodMoonOpacity <= 0f) && (!EternalHorrorSummonStarted || EternalHorrorSummonEnded)) {
             EternalHorror.bloodMoon = false;
         }
-        EternalHorror.bloodMoonOpacity = Helper.Approach(EternalHorror.bloodMoonOpacity, EternalHorror.bloodMoon.ToInt(), 1 / 60f * 1.5f);
+        EternalHorror.bloodMoonOpacity = Helper.Approach(EternalHorror.bloodMoonOpacity, (EternalHorror.bloodMoon || (EternalHorrorSummonStarted && Main.bloodMoon)).ToInt(), 1 / 60f * 1.5f);
 
         //if (!bossAlive) {
         //    _filterPosition = new Vector2(0f, 0f);
