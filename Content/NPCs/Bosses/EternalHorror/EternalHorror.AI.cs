@@ -380,6 +380,10 @@ sealed partial class EternalHorror : ModNPC {
             return;
         }
 
+        if (_bloodMoon_Inner) {
+            EternalHorror.bloodMoonOpacity = 1f;
+        }
+
         IntiAmbientSounds();
 
         PlaySoundOnSpawn();
