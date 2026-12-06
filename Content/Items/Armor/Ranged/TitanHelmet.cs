@@ -336,8 +336,16 @@ namespace Consolaria.Content.Items.Armor.Ranged {
                 SoundStyle style = new($"{nameof(Consolaria)}/Assets/Sounds/TitanBlastReload");
                 SoundEngine.PlaySound(style with { Volume = 0.3f, PitchRange = (-0.25f, 0.25f) }, Player.Center);
             }
-            if (titanBlastTimer > 0)
+            if (titanBlastTimer > 0) {
                 titanBlastTimer--;
+                if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    titanBlastTimer--;
+                    titanBlastTimer--;
+                }
+            }
+            if (titanBlastTimer < 0) {
+                titanBlastTimer = 0;
+            }
 
             if (titanBlastTimer <= 0 && (TitanPlayerCopyOpacityValue <= 0f)) {
                 TitanPlayerCopyOpacityValue = 1f;
