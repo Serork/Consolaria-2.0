@@ -279,6 +279,10 @@ sealed class EternalHorrorSummonHandler : ModSystem {
 
         bool bossAlive = NPC.AnyNPCs(EternalHorror.SelfType);
 
+        if (!bossAlive) {
+            EternalHorror.bloodMoon = false;
+        }
+
         //if (!bossAlive) {
         //    _filterPosition = new Vector2(0f, 0f);
         //    _filterMoveFactor = 0f;

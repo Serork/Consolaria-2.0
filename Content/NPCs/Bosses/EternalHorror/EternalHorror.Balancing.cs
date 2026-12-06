@@ -28,11 +28,11 @@ sealed partial class EternalHorror : ModNPC {
 
     public int HP => 140000;
     public int DEFENSE => 100;
-    public int DAMAGE_BODY => 50;
+    public int DAMAGE_BODY => bloodMoon ? 9999 : 50;
 
     public static int HP_SERVANT => 1000;
     public static int DEFENSE_SERVANT => 50;
-    public static int DAMAGE_BODY_SERVANT => 50;
+    public static int DAMAGE_BODY_SERVANT => bloodMoon ? 9999 : 50;
 
     public static float DAMAGEFACTOR_BODY_ONDASH => 1.5f;
     public static float DAMAGEFACTOR_EXPLOSIONSKULL => 0.75f;
@@ -45,7 +45,7 @@ sealed partial class EternalHorror : ModNPC {
 
         num16 *= _bodyDamageFactor;
 
-        return NPC.GetAttackDamage_ScaledByStrength((float)defDamage * num16);
+        return bloodMoon ? 9999 : NPC.GetAttackDamage_ScaledByStrength((float)defDamage * num16);
     }
 
     public int GetLaserDamage_Phase1() => GetDamage(1f);
@@ -64,7 +64,7 @@ sealed partial class EternalHorror : ModNPC {
     public int GetScytheDamage() => GetDamage(1.25f);
     public float GetScytheKnockback() => 0f;
 
-    public int GetDamage(float modifier = 1f) => NPC.GetAttackDamage_ForProjectiles((int)(50 * modifier * 1.5f), (int)(30 * modifier * 1.5f));
+    public int GetDamage(float modifier = 1f) => bloodMoon ? 9999 : NPC.GetAttackDamage_ForProjectiles((int)(50 * modifier * 1.5f), (int)(30 * modifier * 1.5f));
 
     public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment) {
         NPC.lifeMax = (int)((float)NPC.lifeMax * 0.7f * balance * bossAdjustment);

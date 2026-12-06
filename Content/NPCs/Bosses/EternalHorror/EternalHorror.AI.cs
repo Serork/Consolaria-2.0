@@ -141,6 +141,10 @@ sealed partial class EternalHorror : ModNPC {
 
     private float _ai4, _ai5;
 
+    private bool _bloodMoon_Inner;
+
+    internal static bool bloodMoon;
+
     public override void SendExtraAI(BinaryWriter writer) {
         writer.Write(_ai4);
         writer.Write(_ai5);
@@ -289,6 +293,10 @@ sealed partial class EternalHorror : ModNPC {
             return;
         }
 
+        if (_bloodMoon_Inner) {
+            bloodMoon = true;
+        }
+
         TryToPlayAmbientSounds();
 
         AdjustSoundPositions();
@@ -383,6 +391,8 @@ sealed partial class EternalHorror : ModNPC {
 
         InitializeRays();
         SpawnRays();
+
+        _bloodMoon_Inner = Main.bloodMoon;
     }
 
     private void PlaySpawnRoarSound() {
@@ -693,7 +703,8 @@ sealed partial class EternalHorror : ModNPC {
                     Vector2 cloneEyePosition = cloneInfo.VisualPosition;
                     cloneEyePosition += Vector2.UnitY.RotatedBy(cloneInfo.Rotation) * -45f;
                     _eyeEffectOpacity = 1f;
-                    ShootLaser(shootBasedOnRotation: true, clonePosition: cloneEyePosition, reflectedFromStart: true, targetPosition: target.Center, targetVelocity: target.velocity, playerIndex: cloneInfo.PlayerIndex);
+                    ShootLaser(shootBasedOnRotation: true, clonePosition: cloneEyePosition, 
+                        reflectedFromStart: bloodMoon ? false : true, targetPosition: target.Center, targetVelocity: target.velocity, playerIndex: cloneInfo.PlayerIndex);
 
                     if (Main.rand.NextBool()) {
                         cloneInfo.AddStar(cloneEyePosition);
