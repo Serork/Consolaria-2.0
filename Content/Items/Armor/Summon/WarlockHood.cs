@@ -234,6 +234,10 @@ namespace Consolaria.Content.Items.Armor.Summon {
         }
 
         private static void Spawn_SnappingStone(ParticleOrchestraSettings settings) {
+            if (Main.dedServ) {
+                return;
+            }
+
             //Main.instance.LoadProjectile(1121);
             Asset<Texture2D> val = WarlockHood.AuraTexture;
             //if (!val.IsLoaded) {
