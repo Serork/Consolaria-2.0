@@ -26,6 +26,10 @@ namespace Consolaria.Content.Items.Armor.Melee {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 27;
+
+                Item.value = Item.sellPrice(gold: 19, silver: 20);
             }
         }
 
