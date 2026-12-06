@@ -219,7 +219,7 @@ namespace Consolaria.Content.Items.Armor.Magic {
 
     internal class SpectralPlayer : ModPlayer {
         public bool spectralGuard;
-        public int absorptionRadius = 300;
+        public int absorptionRadius => /*EternalHorror.CanEternalHorrorExistInAWorld ? 600 :*/ 300;
 
         private bool spectralAura;
         private int absorptionDelay;
@@ -230,7 +230,9 @@ namespace Consolaria.Content.Items.Armor.Magic {
         public override void PreUpdate() {
             if (!spectralGuard) return;
 
-            if (Player.ownedProjectileCounts[ModContent.ProjectileType<SpectralSpirit>()] >= 3)
+            int count =/* EternalHorror.CanEternalHorrorExistInAWorld ? 6 : */3;
+
+            if (Player.ownedProjectileCounts[ModContent.ProjectileType<SpectralSpirit>()] >= count)
                 spectralAura = true;
             else spectralAura = false;
 
@@ -238,8 +240,9 @@ namespace Consolaria.Content.Items.Armor.Magic {
             {
                 if (!spectralAura && Player.whoAmI == Main.myPlayer) {
                     int randomPosition = Main.rand.Next(-20, 21);
-                    for (int i = 0; i < 3; i++)
-                        Projectile.NewProjectile(Player.GetSource_Misc("Spectral Armor"), Player.MountedCenter.X + randomPosition, Player.MountedCenter.Y + randomPosition, 0f, 0f, ModContent.ProjectileType<SpectralSpirit>(), 0, 0f, Player.whoAmI, 1 * i, 0);
+                    for (int i = 0; i < count; i++)
+                        Projectile.NewProjectile(Player.GetSource_Misc("Spectral Armor"), Player.MountedCenter.X + randomPosition, Player.MountedCenter.Y + randomPosition, 0f, 0f, ModContent.ProjectileType<SpectralSpirit>(), 0, 0f, 
+                            Player.whoAmI, 1f * i, 0);
                     SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, Player.Center);
                 }
             }

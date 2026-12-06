@@ -35,6 +35,7 @@ namespace Consolaria.Content.Items.Materials {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
 
+                Item.value = Item.sellPrice(gold: 4, silver: 50);
             }
         }
 
