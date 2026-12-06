@@ -114,6 +114,40 @@ sealed partial class EternalHorror : ModNPC {
         _spiralSoundSlot = SoundEngine.PlaySound(SpiralSound(), NPC.Center).ToFloat();
     }
 
+    private void StopAllSounds() {
+        Helper.GetSoundAndAdjust(_breatheSoundSlot, (result) => {
+            result.Stop();
+        });
+        Helper.GetSoundAndAdjust(_roarSoundSlot, (result) => {
+            result.Stop();
+        });
+        Helper.GetSoundAndAdjust(_cloneSoundSlot, (result) => {
+            result.Stop();
+        });
+        Helper.GetSoundAndAdjust(_explosionPreparationSoundSlot, (result) => {
+            result.Stop();
+        });
+        Helper.GetSoundAndAdjust(_scytheAttackPreparationSoundSlot, (result) => {
+            result.Stop();
+        });
+        Helper.GetSoundAndAdjust(_laserDashSoundSlot, (result) => {
+            result.Stop();
+        });
+        Helper.GetSoundAndAdjust(_deathRoarSoundSlot, (result) => {
+            result.Stop();
+        });
+        Helper.GetSoundAndAdjust(_spiralSoundSlot, (result) => {
+            result.Stop();
+        });
+        for (int i = 0; i < _ambientSoundSlots.Length; i++) {
+            if (_ambientSoundSlots[i].Time > 0) {
+                Helper.GetSoundAndAdjust(_ambientSoundSlots[i].SlotID, (result) => {
+                    result.Stop();
+                });
+            }
+        }
+    }
+
     private void AdjustSoundPositions() {
         Helper.GetSoundAndAdjust(_breatheSoundSlot, (result) => {
             result.Position = NPC.Center;
