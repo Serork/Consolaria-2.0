@@ -17,7 +17,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
         private float scal;
 
         public override void SetDefaults() {
-            int width = 100; int height = width;
+            int width = 50; int height = width;
             Projectile.Size = new Vector2(width, height);
 
             Projectile.DamageType = DamageClass.Melee;
@@ -110,7 +110,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 }
             }
 
-            Projectile.localAI[0] = 50f;
+            Projectile.localAI[0] = Helper.Wave(37.5f, 62.5f, 10f, Projectile.whoAmI);
 
             int chance = EternalHorror.CanEternalHorrorExistInAWorld ? 7 : 12;
             for (int num51 = 0; num51 < 1; num51++) {
