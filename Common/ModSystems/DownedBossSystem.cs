@@ -3,6 +3,7 @@ using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.NPCs.Bosses.Lepus;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Cil;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
@@ -24,12 +25,55 @@ namespace Consolaria.Common.ModSystems {
         public static bool downedOcram = false;
         public static bool downedEternalHorror = false;
 
-        private static bool _created;
-
         public override void Load() {
             On_Main.LoadWorlds += On_Main_LoadWorlds;
             On_UIWorldListItem.AddTmlElements += On_UIWorldListItem_AddTmlElements;
+
+            //IL_UIWorldListItem.ctor += IL_UIWorldListItem_ctor;
         }
+
+        //private void IL_UIWorldListItem_ctor(MonoMod.Cil.ILContext il) {
+        //    var c = new ILCursor(il);
+
+        //    c.GotoNext(
+        //        MoveType.After,
+        //        i => i.MatchLdfld<UIWorldListItem>("_worldIcon"),
+        //        i => i.MatchCall<UIElement>(nameof(UIElement.Append))
+        //    );
+
+        //    c.EmitLdarg0();
+        //    c.EmitLdloc0();
+
+        //    c.EmitDelegate(
+        //        (UIWorldListItem elem, float totalWidth) => {
+        //            if (elem.Data.TryGetHeaderData<DownedBossSystem>(out TagCompound tag) && tag.ContainsKey("downedEternalHorror"))
+        //            //if (data.DefeatedMoonlord)
+        //            {
+        //                //if (!_canAppendNewUIElement[data.UniqueId])
+        //                {
+        //                    float topY = 0f;
+        //                    float leftX = 0f;
+        //                    //if (!justAdded) {
+        //                    //    leftX = -30;
+        //                    //    topY = -28;
+        //                    //}
+        //                    StyleDimension top = new StyleDimension(-111f + 100f + 1f + topY, 0f);
+        //                    StyleDimension left = new StyleDimension(-3f + leftX, 0f);
+        //                    UIImage_OcramCrown element = new UIImage_OcramCrown(Main.Assets.Request<Texture2D>("Images/UI/IconCompletion")) {
+        //                        HAlign = 0.5f,
+        //                        VAlign = 0.5f,
+        //                        Top = top,
+        //                        Left = left,
+        //                        IgnoresMouseInteraction = true
+        //                    };
+        //                    var field = typeof(UIWorldListItem).GetField("_worldIcon", BindingFlags.NonPublic | BindingFlags.Instance);
+        //                    (field.GetValue(elem) as UIElement).Append(element);
+        //                    //_canAppendNewUIElement[data.UniqueId] = true;
+        //                }
+        //            }
+        //        }
+        //    );
+        //}
 
         private void On_UIWorldListItem_AddTmlElements(On_UIWorldListItem.orig_AddTmlElements orig, UIWorldListItem self, Terraria.IO.WorldFileData data, ref float offset) {
             orig(self, data, ref offset);
@@ -39,27 +83,15 @@ namespace Consolaria.Common.ModSystems {
             {
                 //if (!_canAppendNewUIElement[data.UniqueId])
                 {
-                    float topY = 0f;
-                    float leftX = 0f;
-                    //if (!justAdded) {
-                    //    leftX = -30;
-                    //    topY = -28;
-                    //}
-                    StyleDimension top = new StyleDimension(-111f + 100f + 1f + topY, 0f);
-                    StyleDimension left = new StyleDimension(-3f + leftX, 0f);
                     UIImage_OcramCrown element = new UIImage_OcramCrown(Main.Assets.Request<Texture2D>("Images/UI/IconCompletion")) {
-                        HAlign = 0.5f,
-                        VAlign = 0.5f,
-                        Top = top,
-                        Left = left,
+                        Top = new StyleDimension(-10f, 0f),
+                        Left = new StyleDimension(-3f, 0f),
                         IgnoresMouseInteraction = true
                     };
                     var field = typeof(UIWorldListItem).GetField("_worldIcon", BindingFlags.NonPublic | BindingFlags.Instance);
                     (field.GetValue(self) as UIElement).Append(element);
                     //_canAppendNewUIElement[data.UniqueId] = true;
                 }
-
-                self.Recalculate();
             }
         }
 
