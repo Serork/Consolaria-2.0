@@ -93,7 +93,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     continue;
                 }
                 Dust dust22 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<GemDiamond>(), 0f, 0f, 100, new Color(240 - cycle * 2, 225 - cycle * 2, cycle * 3, 50), 
-                    0.75f + 0.5f * Main.rand.NextFloat());
+                    0.625f + 0.5f * Main.rand.NextFloat());
                 dust22.noGravity = true;
                 dust22.velocity = Vector2.Zero;
                 dust22.position = Projectile.Center;
