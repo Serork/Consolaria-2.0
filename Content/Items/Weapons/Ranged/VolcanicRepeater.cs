@@ -50,7 +50,7 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
 
-                Item.crit = 10;
+                Item.crit = 20;
                 Item.damage = 114;
 
                 Item.value = Item.sellPrice(gold: 16, silver: 65);
