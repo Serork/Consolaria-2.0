@@ -1,6 +1,7 @@
 ﻿using Consolaria.Common;
 using Consolaria.Common.ModSystems;
 using Microsoft.Xna.Framework;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Events;
@@ -122,6 +123,38 @@ sealed partial class EternalHorror : ModNPC {
         On_NPC.OnGameEventClearedForTheFirstTime += On_NPC_OnGameEventClearedForTheFirstTime;
 
         On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+
+        On_NPC.IsDamageDodgeable += On_NPC_IsDamageDodgeable;
+        On_Projectile.IsDamageDodgable += On_Projectile_IsDamageDodgable;
+    }
+
+    private bool On_Projectile_IsDamageDodgable(On_Projectile.orig_IsDamageDodgable orig, Projectile self) {
+        bool result = orig(self);
+
+        int[] types = [ModContent.ProjectileType<EternalHorrorLaser>(),
+                       ModContent.ProjectileType<EternalHorrorLaser_Big>(),
+                       ModContent.ProjectileType<EternalHorrorScythe>(),
+                       ModContent.ProjectileType<EternalHorrorCloneExplosion>(),
+                       ModContent.ProjectileType<EternalHorrorCloneExplosionSkull>()];
+
+        if (types.Contains(self.type)) {
+            result = false;
+        }
+
+        return result;
+    }
+
+    private bool On_NPC_IsDamageDodgeable(On_NPC.orig_IsDamageDodgeable orig, NPC self) {
+        bool result = orig(self);
+
+        int[] types = [ModContent.NPCType<EternalHorror>(),
+                       ModContent.NPCType<EternalServant>()];
+
+        if (types.Contains(self.type)) {
+            result = false;
+        }
+
+        return result;
     }
 
     private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
