@@ -146,7 +146,7 @@ public static class Helper {
     public static Rectangle Square(Vector2 position, int size) => new() { X = (int)position.X, Y = (int)position.Y, Width = size, Height = size };
 
     public static void GetSoundAndAdjust(float soundSlot_Float, Action<ActiveSound> adjust) {
-        if (SoundEngine.TryGetActiveSound(SlotId.FromFloat(soundSlot_Float), out ActiveSound result)) {
+        if (SoundEngine.TryGetActiveSound(SlotId.FromFloat(soundSlot_Float), out ActiveSound result) && result.IsPlaying) {
             adjust(result);
         }
     }
