@@ -39,7 +39,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
 
-            Projectile.ArmorPenetration = 15;
+            Projectile.ArmorPenetration = EternalHorror.CanEternalHorrorExistInAWorld ? 45 : 15;
 
             Projectile.tileCollide = EternalHorror.CanEternalHorrorExistInAWorld ? false : true;
         }

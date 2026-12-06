@@ -91,7 +91,7 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
             => player.itemAnimation <= player.itemTimeMax && Main.rand.NextChance(0.3);
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            TooltipLine tooltip = new(Mod, "Flamethrower Tooltip", Language.GetTextValue("ItemTooltip.Flamethrower") + "\n" + Language.GetTextValue("ItemTooltip.CandyCornRifle").Replace("33", "70"));
+            TooltipLine tooltip = new(Mod, "Flamethrower Tooltip", Language.GetTextValue("ItemTooltip.Flamethrower").Replace("15", EternalHorror.CanEternalHorrorExistInAWorld ? "45" : "15") + "\n" + Language.GetTextValue("ItemTooltip.CandyCornRifle").Replace("33", "70"));
             int index = tooltips.FindIndex(x => x.Name == "Tooltip0");
             tooltips.Insert(index, tooltip);
         }
