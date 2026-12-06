@@ -19,12 +19,12 @@ using Terraria.UI;
 
 namespace Consolaria.Common.ModSystems {
     public class DownedBossSystem : ModSystem {
-        private static Dictionary<Guid, int> _canAppendNewUIElement;
-
         public static bool downedLepus = false;
         public static bool downedTurkor = false;
         public static bool downedOcram = false;
         public static bool downedEternalHorror = false;
+
+        private static bool _created;
 
         public override void Load() {
             On_Main.LoadWorlds += On_Main_LoadWorlds;
@@ -34,12 +34,13 @@ namespace Consolaria.Common.ModSystems {
         private void On_UIWorldListItem_AddTmlElements(On_UIWorldListItem.orig_AddTmlElements orig, UIWorldListItem self, Terraria.IO.WorldFileData data, ref float offset) {
             orig(self, data, ref offset);
 
-            if (self.Data.TryGetHeaderData<DownedBossSystem>(out TagCompound tag) && tag.ContainsKey("downedEternalHorror") && _canAppendNewUIElement.ContainsKey(data.UniqueId))
+            if (self.Data.TryGetHeaderData<DownedBossSystem>(out TagCompound tag) && tag.ContainsKey("downedEternalHorror"))
             //if (data.DefeatedMoonlord)
             {
                 //if (!_canAppendNewUIElement[data.UniqueId])
                 {
-                    bool justAdded = _canAppendNewUIElement[data.UniqueId] == 0;
+                    Main.NewText(1);
+
                     float topY = 0f;
                     float leftX = 0f;
                     //if (!justAdded) {
@@ -57,21 +58,22 @@ namespace Consolaria.Common.ModSystems {
                     };
                     var field = typeof(UIWorldListItem).GetField("_worldIcon", BindingFlags.NonPublic | BindingFlags.Instance);
                     (field.GetValue(self) as UIElement).Append(element);
-                    _canAppendNewUIElement[data.UniqueId]++;
                     //_canAppendNewUIElement[data.UniqueId] = true;
                 }
+
+                self.Recalculate();
             }
         }
 
         private void On_Main_LoadWorlds(On_Main.orig_LoadWorlds orig) {
             orig();
 
-            _canAppendNewUIElement = new Dictionary<Guid, int>();
-            for (int i = 0; i < Main.WorldList.Count; i++) {
-                if (Main.WorldList[i].ForTheWorthy) {
-                    Main.WorldList[i].DefeatedMoonlord = false;
+            {
+                for (int i = 0; i < Main.WorldList.Count; i++) {
+                    if (Main.WorldList[i].ForTheWorthy) {
+                        Main.WorldList[i].DefeatedMoonlord = false;
+                    }
                 }
-                _canAppendNewUIElement.Add(Main.WorldList[i].UniqueId, 0);
             }
         }
 
