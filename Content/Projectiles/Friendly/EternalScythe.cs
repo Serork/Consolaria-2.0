@@ -13,6 +13,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
         public override void SetStaticDefaults() {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 16;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
+
+            ProjectileID.Sets.MinionShot[Type] = true;
         }
 
         public override void SetDefaults() {

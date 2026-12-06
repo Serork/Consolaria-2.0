@@ -17,6 +17,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         public override void SetStaticDefaults() {
             Projectile.SetTrail(2, 8);
+
+            ProjectileID.Sets.MinionShot[Type] = true;
         }
 
         public override void SetDefaults() {
@@ -209,6 +211,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
     }
 
     public class EternalLaser : ModProjectile {
+        public override void SetStaticDefaults() {
+            ProjectileID.Sets.MinionShot[Type] = true;
+        }
+
         public override void SetDefaults() {
             Projectile.CloneDefaults(ProjectileID.EyeLaser);
             AIType = ProjectileID.PurpleLaser;

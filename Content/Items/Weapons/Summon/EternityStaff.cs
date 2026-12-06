@@ -26,7 +26,7 @@ namespace Consolaria.Content.Items.Weapons.Summon {
             Item.Size = new Vector2(width, height);
 
             Item.useStyle = ItemUseStyleID.Swing;
-            Item.useTime = Item.useAnimation = 20;
+            Item.useTime = Item.useAnimation = 36;
 
             Item.mana = 10;
             Item.noMelee = true;
@@ -44,8 +44,12 @@ namespace Consolaria.Content.Items.Weapons.Summon {
 
             Item.autoReuse = true;
 
+            Item.reuseDelay = 2;
+
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.damage = 108;
             }
         }
 
