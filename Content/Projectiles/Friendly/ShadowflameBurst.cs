@@ -30,8 +30,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.extraUpdates = 1;
 
-            Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = -1;
+            Projectile.usesIDStaticNPCImmunity = true;
+            Projectile.idStaticNPCHitCooldown = 6;
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Projectile.tileCollide = false;
