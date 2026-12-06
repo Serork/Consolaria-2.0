@@ -30,6 +30,8 @@ sealed class EternalServant : ModNPC {
     private float _appearanceFactor;
     private bool _immortal;
 
+    private Vector2 _targetPosition, _targetVelocity;
+
     public ref float AttackSpeed => ref NPC.ai[3];
 
     public override void SetStaticDefaults() {
@@ -296,8 +298,8 @@ sealed class EternalServant : ModNPC {
         //Player target = NPC.GetTargetPlayer();
 
         NPCAimedTarget targetData10 = NPC.GetTargetData();
-        Vector2 targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
-        Vector2 targetVelocity = (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
+        Vector2 targetPosition = _targetPosition;
+        Vector2 targetVelocity = _targetVelocity;
 
         Vector2 targetCenter = targetPosition;
         targetCenter -= NPC.Size / 2f;
@@ -443,6 +445,15 @@ sealed class EternalServant : ModNPC {
         NPC.localAI[0] += 1 / 60f;
 
         NPC.OffsetTheSameNPC(0.1f);
+
+        if (NPC.HasValidTarget) {
+            targetData10 = NPC.GetTargetData();
+            targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
+            targetVelocity = (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
+
+            _targetPosition = Vector2.Lerp(_targetPosition, targetPosition, 1f);
+            _targetVelocity = Vector2.Lerp(_targetPosition, targetVelocity, 1f);
+        }
     }
 
     public override void Load() {
@@ -513,8 +524,8 @@ sealed class EternalServant : ModNPC {
             //Player target = NPC.GetTargetPlayer();
 
             NPCAimedTarget targetData10 = NPC.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
+            Vector2 targetPosition = _targetPosition;
+            Vector2 targetVelocity = _targetVelocity;
 
             if (NPC.IsABestiaryIconDummy) {
                 targetPosition.Y += 1 / 100f;

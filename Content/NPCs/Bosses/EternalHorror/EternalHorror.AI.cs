@@ -139,6 +139,8 @@ sealed partial class EternalHorror : ModNPC {
     private float _shouldDoScytheAttackValue, _shouldDoSpiralAttackValue, _shouldDoBigLaserAttackValue;
     private float _shouldBurstLaserAfter;
 
+    internal Vector2 _targetPosition, _targetVelocity;
+
     private float _ai4, _ai5;
 
     private bool _bloodMoon_Inner;
@@ -292,6 +294,15 @@ sealed partial class EternalHorror : ModNPC {
     public override void PostAI() {
         if (!Init) {
             return;
+        }
+
+        if (NPC.HasValidTarget) {
+            NPCAimedTarget targetData10 = NPC.GetTargetData();
+            Vector2 targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
+            Vector2 targetVelocity = (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
+
+            _targetPosition = Vector2.Lerp(_targetPosition, targetPosition, 1f);
+            _targetVelocity = Vector2.Lerp(_targetPosition, targetVelocity, 1f);
         }
 
         if (_bloodMoon_Inner) {
@@ -834,8 +845,8 @@ sealed partial class EternalHorror : ModNPC {
         const float Speed = 12f;
         //Player target = NPC.GetTargetPlayer();
         NPCAimedTarget targetData10 = NPC.GetTargetData();
-        Vector2 targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
-        Vector2 targetVelocity = (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
+        Vector2 targetPosition = _targetPosition;
+        Vector2 targetVelocity = _targetVelocity;
 
         clonePosition ??= GetEyePosition();
 
@@ -923,8 +934,8 @@ sealed partial class EternalHorror : ModNPC {
         //target ??= NPC.GetTargetPlayer();
 
         NPCAimedTarget targetData10 = NPC.GetTargetData();
-        targetPosition ??= (targetData10.Invalid ? NPC.Center : targetData10.Center);
-        targetVelocity ??= (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
+        targetPosition ??= _targetPosition;
+        targetVelocity ??= _targetVelocity;
 
         //SoundEngine.PlaySound(SoundID.Item33, vector8);
         float rotation = NPC.rotation + MathHelper.PiOver2;
@@ -1138,8 +1149,8 @@ sealed partial class EternalHorror : ModNPC {
         {
             //Player target = NPC.GetTargetPlayer();
             NPCAimedTarget targetData10 = NPC.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
+            Vector2 targetPosition = _targetPosition;
+            Vector2 targetVelocity = _targetVelocity;
             Vector2 targetCenter = targetPosition;
             Lighting.AddLight(targetCenter, lightColor);
         }

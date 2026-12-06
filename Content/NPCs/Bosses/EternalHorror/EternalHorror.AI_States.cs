@@ -159,8 +159,8 @@ sealed partial class EternalHorror : ModNPC {
             //Player target = npc.GetTargetPlayer();
 
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
 
             Vector2 targetCenter = targetPosition,
                     baseTargetCenter = targetCenter;
@@ -258,8 +258,8 @@ sealed partial class EternalHorror : ModNPC {
         void IAIState.OnActiveUpdate(NPC npc, EternalHorror boss) {
             //Player target = npc.GetTargetPlayer();
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             Vector2 targetCenter = targetPosition;
 
             boss._cloneTargetPosition = targetCenter;
@@ -347,8 +347,8 @@ sealed partial class EternalHorror : ModNPC {
                 npc.FaceTarget_New();
 
                 NPCAimedTarget targetData10 = npc.GetTargetData();
-                Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-                Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+                Vector2 targetPosition = boss._targetPosition;
+                Vector2 targetVelocity = boss._targetVelocity;
 
                 boss._ai4 += 3f;
 
@@ -398,8 +398,8 @@ sealed partial class EternalHorror : ModNPC {
 
                     //Player target = npc.GetTargetPlayer();
                     NPCAimedTarget targetData10 = npc.GetTargetData();
-                    Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-                    Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+                    Vector2 targetPosition = boss._targetPosition;
+                    Vector2 targetVelocity = boss._targetVelocity;
                     Vector2 targetCenter = targetPosition;
                     Vector2 dashDirection = npc.DirectionTo(targetCenter);
                     dashDirection *= -1;
@@ -513,8 +513,8 @@ sealed partial class EternalHorror : ModNPC {
         void IAIState.OnActiveUpdate(NPC npc, EternalHorror boss) {
             //Player target = npc.GetTargetPlayer();
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             Vector2 targetCenter = targetPosition;
 
             float dashProgress = boss.AICounter / DASHTIME;
@@ -779,8 +779,8 @@ sealed partial class EternalHorror : ModNPC {
 
             //Player target = npc.GetTargetPlayer();
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             Vector2 targetCenter = targetPosition;
 
             boss._cloneTargetPosition = targetCenter;
@@ -849,8 +849,8 @@ sealed partial class EternalHorror : ModNPC {
         // not writing a ton of code
         void IAIState.OnActiveUpdate(NPC npc, EternalHorror boss) {
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             //Player target = npc.GetTargetPlayer();
             Vector2 targetCenter = targetPosition,
                     baseTargetCenter = targetCenter;
@@ -1076,8 +1076,8 @@ sealed partial class EternalHorror : ModNPC {
 
             //Player target = npc.GetTargetPlayer();
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             Vector2 targetCenter = targetPosition,
                     baseTargetCenter = targetCenter;
             float angleToTarget = npc.AngleTo(baseTargetCenter) - MathHelper.PiOver2;
@@ -1293,8 +1293,8 @@ sealed partial class EternalHorror : ModNPC {
 
             //Player target = npc.GetTargetPlayer();
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             Vector2 targetCenter = targetPosition,
                     baseTargetCenter = targetCenter;
 
@@ -1398,8 +1398,8 @@ sealed partial class EternalHorror : ModNPC {
         void IAIState.OnActiveUpdate(NPC npc, EternalHorror boss) {
             //Player target = npc.GetTargetPlayer();
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             Vector2 targetCenter = targetPosition;
 
             boss._cloneTargetPosition = targetCenter;
@@ -1514,8 +1514,8 @@ sealed partial class EternalHorror : ModNPC {
             HorrorEffectShaderData2.TimeFactor = Helper.Approach(HorrorEffectShaderData2.TimeFactor, 1 / 60f, 1 / 60f * 0.125f);
 
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             //Player target = npc.GetTargetPlayer();
             Vector2 targetCenter = targetPosition;
 
@@ -1838,8 +1838,8 @@ sealed partial class EternalHorror : ModNPC {
             float preparationSlowDown = Utils.Remap(1f - attackProgress_ForSlowDown, 0f, 1f, PPEPARATIONSLOWLASTFACTOR, 1f, true);
 
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             //Player target = npc.GetTargetPlayer();
             Vector2 targetCenter = targetPosition;
 
@@ -1921,8 +1921,8 @@ sealed partial class EternalHorror : ModNPC {
                 boss._ai4 += 3f;
 
                 NPCAimedTarget targetData10 = npc.GetTargetData();
-                Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-                Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+                Vector2 targetPosition = boss._targetPosition;
+                Vector2 targetVelocity = boss._targetVelocity;
 
                 if (npc.Distance(targetPosition) <= 600f + boss._ai4) {
                     boss.AICounter = 1f;
@@ -1968,8 +1968,8 @@ sealed partial class EternalHorror : ModNPC {
                     npc.ResetTrails();
 
                     NPCAimedTarget targetData10 = npc.GetTargetData();
-                    Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-                    Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+                    Vector2 targetPosition = boss._targetPosition;
+                    Vector2 targetVelocity = boss._targetVelocity;
 
                     //Player target = npc.GetTargetPlayer();
                     Vector2 targetCenter = targetPosition;
@@ -2036,8 +2036,8 @@ sealed partial class EternalHorror : ModNPC {
             }
 
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             //Player target = npc.GetTargetPlayer();
             Vector2 targetCenter = targetPosition,
                     baseTargetCenter = targetCenter;
@@ -2205,8 +2205,8 @@ sealed partial class EternalHorror : ModNPC {
             float attackProgress2 = Helper.Clamp01(attackProgress);
 
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             //Player target = npc.GetTargetPlayer();
             Vector2 targetCenter = targetPosition,
                     baseTargetCenter = targetCenter;
@@ -2346,8 +2346,8 @@ sealed partial class EternalHorror : ModNPC {
 
         void IAIState.OnActiveUpdate(NPC npc, EternalHorror boss) {
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
             //Player target = npc.GetTargetPlayer();
             Vector2 targetCenter = targetPosition,
                     baseTargetCenter = targetCenter;

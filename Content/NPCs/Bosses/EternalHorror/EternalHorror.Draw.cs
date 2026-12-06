@@ -849,8 +849,8 @@ sealed partial class EternalHorror : ModNPC {
         int starCount = IsInSecondPhase ? 2 : 3;
         for (int i = 0; i < starCount; i++) {
             NPCAimedTarget targetData10 = NPC.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? NPC.velocity : targetData10.Velocity);
+            Vector2 targetPosition = _targetPosition;
+            Vector2 targetVelocity = _targetVelocity;
 
             Vector2 starPosition = NPC.Center.DirectionTo(targetPosition);
             float starMaxRotation = (float)num153 * ((float)Math.PI * 2f / num149) * 1.5f;

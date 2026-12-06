@@ -184,8 +184,8 @@ sealed class EternalHorrorCloneExplosionSkull : ModProjectile, IEternalHorrorPro
             //Player bossTarget = npc.GetTargetPlayer();
 
             NPCAimedTarget targetData10 = npc.GetTargetData();
-            Vector2 targetPosition = (targetData10.Invalid ? npc.Center : targetData10.Center);
-            Vector2 targetVelocity = (targetData10.Invalid ? npc.velocity : targetData10.Velocity);
+            Vector2 targetPosition = boss._targetPosition;
+            Vector2 targetVelocity = boss._targetVelocity;
 
             Vector2 bossTargetCenter = targetPosition + targetVelocity * Projectile.velocity.Length() / 2f;
             foreach (EternalHorror.CloneInfo cloneInfo in cloneData) {
