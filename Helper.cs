@@ -69,6 +69,9 @@ public static class Helper {
             foreach (TooltipLine lineToHide in linesToHide) {
                 lineToHide.Hide();
             }
+            if (firstTooltipIndex == -1) {
+                return;
+            }
             tooltips.Insert(firstTooltipIndex + 1, new TooltipLine(Consolaria.Instance, "Tooltip_Legendary", Language.GetTextValue($"Mods.Consolaria.Items.{typeof(T).Name}.Tooltip_Legendary")));
         }
     }
