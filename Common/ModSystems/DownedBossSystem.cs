@@ -39,8 +39,6 @@ namespace Consolaria.Common.ModSystems {
             {
                 //if (!_canAppendNewUIElement[data.UniqueId])
                 {
-                    Main.NewText(1);
-
                     float topY = 0f;
                     float leftX = 0f;
                     //if (!justAdded) {
