@@ -1410,11 +1410,11 @@ sealed partial class EternalHorror : ModNPC {
                 float blink = MathF.Sin(boss_modNPC.AICounter / 4) / 2 + 0.5f;
                 eyeEffectColor = new Color(0.875f - blink, 0.5f * blink, 2.5f * blink, 0);
 
-                if (bloodMoon) {
-                    eyeEffectColor = Color.Lerp(eyeEffectColor, Color.Black, 0.75f);
-                }
+                //if (bloodMoon) {
+                //    eyeEffectColor = Color.Lerp(eyeEffectColor, Color.Black, 0.75f);
+                //}
 
-                boss_modNPC._eyeEffectColor = Color.Lerp(boss_modNPC._eyeEffectColor, eyeEffectColor, 0.125f);
+                boss_modNPC._eyeEffectColor = Color.Lerp(boss_modNPC._eyeEffectColor, eyeEffectColor, 1f/*0.125f*/);
 
                 eyeEffectColor = boss_modNPC._eyeEffectColor;
 
