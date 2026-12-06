@@ -654,7 +654,6 @@ Mods: {
 				DisplayName: Shadowbound Exoskeleton
 				Tooltip:
 					'''
-					{0} melee damage
 					Allows the player to rocket jump
 					Double tap {1}
 					'''

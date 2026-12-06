@@ -695,7 +695,6 @@ Mods: {
 				DisplayName: Exoesqueleto Sombrio
 				Tooltip:
 					'''
-					{0} dano corpo a corpo
 					Permite ao jogador saltar com foguete
 					Toque duas vezes {1}
 					'''

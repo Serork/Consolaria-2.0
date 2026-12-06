@@ -710,7 +710,6 @@ Mods: {
 				DisplayName: Exoesqueleto Sombrío Vinculado
 				Tooltip:
 					'''
-					{0} daño cuerpo a cuerpo
 					Permite al jugador hacer un salto cohete
 					Toca dos veces arriba
 					'''

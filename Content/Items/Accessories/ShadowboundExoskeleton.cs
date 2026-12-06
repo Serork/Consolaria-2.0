@@ -2,6 +2,7 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
@@ -9,11 +10,13 @@ using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using ThoriumMod.Empowerments;
 
 namespace Consolaria.Content.Items.Accessories {
     public class ShadowboundExoskeleton : ModItem {
-        public static int ItemMeleeDamage => EternalHorror.CanEternalHorrorExistInAWorld ? 270 : 90;
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(ItemMeleeDamage, Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.DOWN" : "Key.UP"));
+        public static int ItemMeleeDamage => /*EternalHorror.CanEternalHorrorExistInAWorld ? 270 : */90;
+        public override LocalizedText Tooltip 
+            => base.Tooltip.WithFormatArgs(ItemMeleeDamage, Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.DOWN" : "Key.UP"));
 
         public override void SetDefaults() {
             int width = 30; int height = width;
@@ -24,10 +27,41 @@ namespace Consolaria.Content.Items.Accessories {
 
             Item.expert = true;
             Item.accessory = true;
+
+            Item.DamageType = DamageClass.Melee;
+            Item.damage = ItemMeleeDamage;
+            Item.knockBack = 13f;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+
+                Item.damage = 270;
+                Item.knockBack = 18f;
+
+                Item.crit = 14;
+            }
         }
+
+        //public override void ModifyTooltips(List<TooltipLine> tooltips) {
+        //    Player localPlayer = Main.LocalPlayer;
+
+        //    int index = tooltips.FindIndex(x => x.Name == "Tooltip0");
+        //    if (index != -1) {
+        //        tooltips[index].Text = tooltips[index].Text.Replace("90", (90 * player);
+        //    }
+        //}
 
         public override void UpdateAccessory(Player player, bool hideVisual)
             => player.GetModPlayer<RocketJumpPlayer>().ocramJump = true;
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<ShadowboundExoskeleton>());
+            //Helper.AfterItemSwap(type, Item.type);
+        }
     }
 
     internal class RocketJumpPlayer : ModPlayer {
@@ -38,13 +72,73 @@ namespace Consolaria.Content.Items.Accessories {
         private bool rocketJumped;
         private int rocketTimer, rocketCooldown;
 
+        private int _hitCooldown;
+
         public override void ResetEffects()
             => ocramJump = false;
 
         public override void UpdateEquips() {
+            if (_hitCooldown > 0) {
+                _hitCooldown--;
+                if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    _hitCooldown--;
+                }
+            }
+
             if (ocramJump) {
                 if (rocketTimer > 0/* && ((Player.gravDir == 1f && Player.velocity.Y < 0f) || (Player.gravDir == -1f && Player.velocity.Y > 0f))*/) {
                     Player.noFallDmg = true;
+
+                    if (_hitCooldown <= 0) {
+                        Rectangle rectangle = new Rectangle((int)((double)Player.position.X + (double)Player.velocity.X * 0.5 - 4.0), (int)((double)Player.position.Y + (double)Player.velocity.Y * 0.5 - 4.0), Player.width + 8, Player.height + 8);
+                        for (int i = 0; i < 200; i++) {
+                            NPC nPC = Main.npc[i];
+                            if (!nPC.active || nPC.dontTakeDamage || nPC.friendly || (nPC.aiStyle == 112 && !(nPC.ai[2] <= 1f)) || !Player.CanNPCBeHitByPlayerOrPlayerProjectile(nPC))
+                                continue;
+
+                            Rectangle rect = nPC.getRect();
+                            if (rectangle.Intersects(rect) && (nPC.noTileCollide || Player.CanHit(nPC))) {
+                                /*
+                                float num = 30f * meleeDamage;
+                                float num2 = 9f;
+                                */
+                                float num = Player.GetTotalDamage(DamageClass.Melee).ApplyTo(EternalHorror.CanEternalHorrorExistInAWorld ? 270 : 90);
+                                float num2 = Player.GetTotalKnockback(DamageClass.Melee).ApplyTo(EternalHorror.CanEternalHorrorExistInAWorld ? 18f : 13f);
+                                bool crit = false;
+
+                                // Knockback glove and buff moved to UpdateEquips and Update
+                                /*
+                                if (kbGlove)
+                                    num2 *= 2f;
+
+                                if (kbBuff)
+                                    num2 *= 1.5f;
+                                */
+
+                                if (Main.rand.Next(100) < (Player.GetTotalCritChance(DamageClass.Melee) + (EternalHorror.CanEternalHorrorExistInAWorld ? 14 : 0)))
+                                    crit = true;
+
+                                int num3 = Player.direction;
+                                if (Player.velocity.X < 0f)
+                                    num3 = -1;
+
+                                if (Player.velocity.X > 0f)
+                                    num3 = 1;
+
+                                if (Player.whoAmI == Main.myPlayer)
+                                    Player.ApplyDamageToNPC(nPC, (int)num, num2, num3, crit, DamageClass.Melee);
+
+                                //eocDash = 10;
+                                //dashDelay = 30;
+                                Player.velocity.X = -num3 * 9;
+                                Player.velocity.Y = -4f;
+                                Player.GiveImmuneTimeForCollisionAttack(Player.longInvince ? 60 : 30);
+                                //eocHit = i;
+                                _hitCooldown = 10;
+                            }
+                        }
+                    }
+
                     if (Player.gravDir == -1f) Player.height = -6;
                     if (Main.netMode != NetmodeID.Server) {
                         float size = (Player.jump / 50f + 1f) / 2f;
@@ -80,10 +174,8 @@ namespace Consolaria.Content.Items.Accessories {
                     if (EternalHorror.CanEternalHorrorExistInAWorld) {
                         rocketTimer++;
                         rocketCooldown++;
-                        if (rocketTimer % 2 == 0) {
-                            rocketTimer++;
-                            rocketCooldown++;
-                        }
+                        rocketTimer++;
+                        rocketCooldown++;
                     }
                 }
                 else rocketTimer = 0;
@@ -129,13 +221,14 @@ namespace Consolaria.Content.Items.Accessories {
                 }
             }
 
-            for (int _npc = 0; _npc < Main.maxNPCs; _npc++) {
-                NPC npc = Main.npc[_npc];
-                if (npc.CanBeChasedBy() && npc.Distance(Player.position) <= 120) {
-                    npc.SimpleStrikeNPC(ShadowboundExoskeleton.ItemMeleeDamage, Player.direction, false, rocketJumpKnockBack, DamageClass.Melee, false, 0, false);
-                    npc.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
-                }
-            }
+            //for (int _npc = 0; _npc < Main.maxNPCs; _npc++) {
+            //    NPC npc = Main.npc[_npc];
+            //    if (npc.CanBeChasedBy() && npc.Distance(Player.position) <= 120) {
+            //        npc.SimpleStrikeNPC(ShadowboundExoskeleton.ItemMeleeDamage, Player.direction, false, rocketJumpKnockBack, DamageClass.Melee, false, 0, false);
+            //        npc.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
+            //    }
+            //}
+
             SoundEngine.PlaySound(SoundID.Item14 with { Pitch = 0.1f, Volume = 0.7f }, Player.position);
             rocketJumped = true;
         }
