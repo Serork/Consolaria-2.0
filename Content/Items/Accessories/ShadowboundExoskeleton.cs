@@ -38,7 +38,7 @@ namespace Consolaria.Content.Items.Accessories {
                 Item.damage = 270;
                 Item.knockBack = 18f;
 
-                Item.crit = 14;
+                Item.crit = 25;
             }
         }
 
@@ -51,8 +51,15 @@ namespace Consolaria.Content.Items.Accessories {
         //    }
         //}
 
-        public override void UpdateAccessory(Player player, bool hideVisual)
-            => player.GetModPlayer<RocketJumpPlayer>().ocramJump = true;
+        public override void UpdateAccessory(Player player, bool hideVisual) {
+            player.GetModPlayer<RocketJumpPlayer>().ocramJump = true;
+
+            UpdateInventory(player);
+        }
+
+        public override void UpdateVanity(Player player) {
+            UpdateInventory(player);
+        }
 
         public override void UpdateInventory(Player player) {
             if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
@@ -115,7 +122,7 @@ namespace Consolaria.Content.Items.Accessories {
                                     num2 *= 1.5f;
                                 */
 
-                                if (Main.rand.Next(100) < (Player.GetTotalCritChance(DamageClass.Melee) + (EternalHorror.CanEternalHorrorExistInAWorld ? 14 : 0)))
+                                if (Main.rand.Next(100) < (Player.GetTotalCritChance(DamageClass.Melee) + (EternalHorror.CanEternalHorrorExistInAWorld ? 25 : 0)))
                                     crit = true;
 
                                 int num3 = Player.direction;
@@ -130,11 +137,11 @@ namespace Consolaria.Content.Items.Accessories {
 
                                 //eocDash = 10;
                                 //dashDelay = 30;
-                                Player.velocity.X = -num3 * 9;
-                                Player.velocity.Y = -4f;
+                                //Player.velocity.X = -num3 * 9;
+                                //Player.velocity.Y = -4f;
                                 Player.GiveImmuneTimeForCollisionAttack(Player.longInvince ? 60 : 30);
                                 //eocHit = i;
-                                _hitCooldown = 10;
+                                _hitCooldown = 5;
                             }
                         }
                     }
