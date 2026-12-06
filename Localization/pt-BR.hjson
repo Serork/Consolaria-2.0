@@ -332,6 +332,7 @@ Mods: {
 					Dano físico chance de acerto crítico físico aumentado em 10%
 					Velocidade de ataque físico aumentada em 15%
 					'''
+				// Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
 			}
 
 			AncientDragonGreaves: {
@@ -341,11 +342,13 @@ Mods: {
 					Dano físico e chance de acerto crítico físico aumentado em 5%
 					Velocidade de movimento aumentada em 20%
 					'''
+				// Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
 			}
 
 			AncientDragonMask: {
 				DisplayName: Máscara de Dragão Antigo
 				Tooltip: Dano físico e velocidade de ataque físico aumentado em 15%
+				// Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
 			}
 
 			DragonBreastplate: {

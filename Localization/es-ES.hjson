@@ -335,6 +335,7 @@ Mods: {
 					Aumenta un 10% la probabilidad de ataque crítico en el cuerpo a cuerpo
 					Aumenta un 15% la velocidad del cuerpo a cuerpo
 					'''
+				// Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
 			}
 
 			AncientDragonGreaves: {
@@ -345,6 +346,7 @@ Mods: {
 					Aumenta un 5% la probabilidad de ataque crítico en el cuerpo a cuerpo
 					Aumenta un 20% la velocidad del cuerpo a cuerpo
 					'''
+				// Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
 			}
 
 			AncientDragonMask: {
@@ -354,6 +356,7 @@ Mods: {
 					Aumenta un 15% el daño cuerpo a cuerpo
 					Aumenta un 15% la velocidad del cuerpo a cuerpo
 					'''
+				// Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
 			}
 
 			DragonBreastplate: {
