@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -28,21 +28,36 @@ namespace Consolaria.Content.Items.Armor.Ranged {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 20;
+
+                Item.value = Item.sellPrice(gold: 12);
             }
+        }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientTitanLeggings>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
-            player.moveSpeed += 0.18f;
-            player.GetDamage(DamageClass.Ranged) += 0.1f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.moveSpeed += 0.18f;
+                player.GetDamage(DamageClass.Ranged) += 0.15f;
+            }
+            else {
+                player.moveSpeed += 0.18f;
+                player.GetDamage(DamageClass.Ranged) += 0.1f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanLeggings>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanLeggings>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<AncientTitanLeggings>());
-            //Helper.AfterItemSwap(type, Item.type);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanLeggings>(Item);
         }
     }
 }

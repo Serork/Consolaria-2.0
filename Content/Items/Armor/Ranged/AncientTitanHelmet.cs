@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -26,12 +26,36 @@ namespace Consolaria.Content.Items.Armor.Ranged {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 21;
+
+                Item.value = Item.sellPrice(gold: 19, silver: 20);
             }
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientTitanHelmet>(tooltips);
+        }
+
         public override void UpdateEquip(Player player) {
-            player.GetCritChance(DamageClass.Ranged) += 10;
-            player.GetDamage(DamageClass.Ranged) += 0.1f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.GetCritChance(DamageClass.Ranged) += 15;
+                player.GetDamage(DamageClass.Ranged) += 0.15f;
+            }
+            else {
+                player.GetCritChance(DamageClass.Ranged) += 10;
+                player.GetDamage(DamageClass.Ranged) += 0.1f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanHelmet>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanHelmet>(Item);
+        }
+
+        public override void UpdateInventory(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanHelmet>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -51,15 +75,6 @@ namespace Consolaria.Content.Items.Armor.Ranged {
         public override void UpdateArmorSet(Player player) {
             player.setBonus = TitanHelmet.SetBonusText.ToString();
             player.GetModPlayer<TitanPlayer>().titanPower = true;
-        }
-
-        public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<AncientTitanHelmet>());
-            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

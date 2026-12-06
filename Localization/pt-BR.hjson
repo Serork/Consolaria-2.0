@@ -435,6 +435,7 @@ Mods: {
 					Dano e chance de acerto crítico à distância aumentada em 10%
 					Chance de 25% de não consumir munição
 					'''
+				// Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
 			}
 
 			AncientTitanLeggings: {
@@ -445,6 +446,7 @@ Mods: {
 					Velocidade de movimento aumentada em 18%
 					Chance de 15% de não consumir munição
 					'''
+				// Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
 			}
 
 			AncientTitanMail: {
@@ -455,6 +457,7 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 20% de não consumir munição
 					'''
+				// Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
 			}
 
 			TitanHelmet: {
@@ -465,6 +468,12 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 25% de não consumir munição
 					'''
+				/* Tooltip_Legendary:
+					'''
+					15% increased ranged damage
+					15% increased ranged critical strike chance
+					38% chance to not consume ammo
+					''' */
 				SetBonus:
 					'''
 					Usar armas de longo alcance desencadeia um recuo explosivo
@@ -480,6 +489,12 @@ Mods: {
 					Velocidade de movimento aumentada em 18%
 					Chance de 15% de não consumir munição
 					'''
+				/* Tooltip_Legendary:
+					'''
+					15% increased ranged damage
+					18% increased movement speed
+					23% chance to not consume ammo
+					''' */
 			}
 
 			TitanMail: {
@@ -490,6 +505,12 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 20% de não consumir munição
 					'''
+				/* Tooltip_Legendary:
+					'''
+					23% increased ranged damage
+					15% increased ranged critical strike chance
+					30% chance to not consume ammo
+					''' */
 			}
 
 			AncientWarlockHood: {

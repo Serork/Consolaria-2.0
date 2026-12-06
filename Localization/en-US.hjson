@@ -417,16 +417,19 @@ Mods: {
 			AncientTitanHelmet: {
 				DisplayName: Ancient Titan Helmet
 				Tooltip: "{$Items.TitanHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
 			}
 
 			AncientTitanLeggings: {
 				DisplayName: Ancient Titan Leggings
 				Tooltip: "{$Items.TitanLeggings.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
 			}
 
 			AncientTitanMail: {
 				DisplayName: Ancient Titan Mail
 				Tooltip: "{$Items.TitanMail.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
 			}
 
 			TitanHelmet: {
@@ -436,6 +439,12 @@ Mods: {
 					10% increased ranged damage
 					10% increased ranged critical strike chance
 					25% chance to not consume ammo
+					'''
+				Tooltip_Legendary:
+					'''
+					15% increased ranged damage
+					15% increased ranged critical strike chance
+					38% chance to not consume ammo
 					'''
 				SetBonus:
 					'''
@@ -452,6 +461,12 @@ Mods: {
 					18% increased movement speed
 					15% chance to not consume ammo
 					'''
+				Tooltip_Legendary:
+					'''
+					15% increased ranged damage
+					18% increased movement speed
+					23% chance to not consume ammo
+					'''
 			}
 
 			TitanMail: {
@@ -461,6 +476,12 @@ Mods: {
 					15% increased ranged damage
 					10% increased ranged critical strike chance
 					20% chance to not consume ammo
+					'''
+				Tooltip_Legendary:
+					'''
+					23% increased ranged damage
+					15% increased ranged critical strike chance
+					30% chance to not consume ammo
 					'''
 			}
 

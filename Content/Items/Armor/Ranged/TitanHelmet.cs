@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -55,12 +56,36 @@ namespace Consolaria.Content.Items.Armor.Ranged {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 21;
+
+                Item.value = Item.sellPrice(gold: 19, silver: 20);
             }
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<TitanHelmet>(tooltips);
+        }
+
         public override void UpdateEquip(Player player) {
-            player.GetCritChance(DamageClass.Ranged) += 10;
-            player.GetDamage(DamageClass.Ranged) += 0.1f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.GetCritChance(DamageClass.Ranged) += 15;
+                player.GetDamage(DamageClass.Ranged) += 0.15f;
+            }
+            else {
+                player.GetCritChance(DamageClass.Ranged) += 10;
+                player.GetDamage(DamageClass.Ranged) += 0.1f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<TitanHelmet>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<TitanHelmet>(Item);
+        }
+
+        public override void UpdateInventory(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<TitanHelmet>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -80,15 +105,6 @@ namespace Consolaria.Content.Items.Armor.Ranged {
         public override void UpdateArmorSet(Player player) {
             player.setBonus = Language.GetText("Mods.Consolaria.Items.TitanHelmet.SetBonus").WithFormatArgs(Helper.ArmorSetBonusKey).Value;
             player.GetModPlayer<TitanPlayer>().titanPower = true;
-        }
-
-        public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<TitanHelmet>());
-            //Helper.AfterItemSwap(type, Item.type);
         }
 
         public override void Load() {
@@ -367,8 +383,10 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             if (modPlayer.titanPower && player.ownedProjectileCounts[type2] < 1 && item.DamageType == DamageClass.Ranged &&
                 modPlayer.titanBlastTimer == 0) {
                 SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, player.Center);
-                int blastDamage = damage * 2;
-                if (blastDamage > 500) blastDamage -= (blastDamage - 500) / 2;
+                int blastDamage = damage * (EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 2);
+                if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                    if (blastDamage > 500) blastDamage -= (blastDamage - 500) / 2;
+                }
                 int proj = Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, velocity, type2, blastDamage, 7.5f, player.whoAmI);
                 if (Main.netMode == NetmodeID.Server)
                     NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, proj);
@@ -407,11 +425,11 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             float dontConsumeAmmoChance = 0f;
             if (weapon.useAmmo >= 0) {
                 if (player.armor[0].type == ModContent.ItemType<TitanHelmet>() || player.armor[0].type == ModContent.ItemType<AncientTitanHelmet>())
-                    dontConsumeAmmoChance += 0.25f;
+                    dontConsumeAmmoChance += EternalHorror.CanEternalHorrorExistInAWorld ? 0.38f : 0.25f;
                 if (player.armor[1].type == ModContent.ItemType<TitanMail>() || player.armor[1].type == ModContent.ItemType<AncientTitanMail>())
-                    dontConsumeAmmoChance += 0.2f;
+                    dontConsumeAmmoChance += EternalHorror.CanEternalHorrorExistInAWorld ? 0.30f : 0.2f;
                 if (player.armor[2].type == ModContent.ItemType<TitanLeggings>() || player.armor[2].type == ModContent.ItemType<AncientTitanLeggings>())
-                    dontConsumeAmmoChance += 0.15f;
+                    dontConsumeAmmoChance += EternalHorror.CanEternalHorrorExistInAWorld ? 0.23f : 0.15f;
                 return Main.rand.NextFloat() >= dontConsumeAmmoChance;
             }
             return true;

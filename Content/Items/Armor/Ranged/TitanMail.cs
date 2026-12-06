@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 
 using System;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -44,21 +44,36 @@ namespace Consolaria.Content.Items.Armor.Ranged {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 27;
+
+                Item.value = Item.sellPrice(gold: 15);
             }
+        }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<TitanMail>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
-            player.GetCritChance(DamageClass.Ranged) += 10;
-            player.GetDamage(DamageClass.Ranged) += 0.15f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.GetCritChance(DamageClass.Ranged) += 15;
+                player.GetDamage(DamageClass.Ranged) += 0.23f;
+            }
+            else {
+                player.GetCritChance(DamageClass.Ranged) += 10;
+                player.GetDamage(DamageClass.Ranged) += 0.15f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<TitanMail>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<TitanMail>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<TitanMail>());
-            //Helper.AfterItemSwap(type, Item.type);
+            Helper.ReplaceWithLegendaryOcramVariant<TitanMail>(Item);
         }
     }
 }

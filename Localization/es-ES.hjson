@@ -450,6 +450,7 @@ Mods: {
 					Aumenta un 10% la probabilidad de ataque crítico a distancia
 					Probabilidad del 25% de ahorrar munición
 					'''
+				// Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
 			}
 
 			AncientTitanLeggings: {
@@ -460,6 +461,7 @@ Mods: {
 					Aumenta un 18% la velocidad de movimiento
 					Probabilidad del 15% de ahorrar munición
 					'''
+				// Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
 			}
 
 			AncientTitanMail: {
@@ -470,6 +472,7 @@ Mods: {
 					Aumenta un 10% la probabilidad de ataque crítico a distancia
 					Probabilidad del 20% de ahorrar munición
 					'''
+				// Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
 			}
 
 			TitanHelmet: {
@@ -480,6 +483,12 @@ Mods: {
 					Aumenta un 10% la probabilidad de ataque crítico a distancia
 					Probabilidad del 25% de ahorrar munición
 					'''
+				/* Tooltip_Legendary:
+					'''
+					15% increased ranged damage
+					15% increased ranged critical strike chance
+					38% chance to not consume ammo
+					''' */
 				SetBonus:
 					'''
 					El uso de armas a distancia provoca una explosión de retroceso
@@ -495,6 +504,12 @@ Mods: {
 					Aumenta un 18% la velocidad de movimiento
 					Probabilidad del 15% de ahorrar munición
 					'''
+				/* Tooltip_Legendary:
+					'''
+					15% increased ranged damage
+					18% increased movement speed
+					23% chance to not consume ammo
+					''' */
 			}
 
 			TitanMail: {
@@ -505,6 +520,12 @@ Mods: {
 					Aumenta un 10% la probabilidad de ataque crítico a distancia
 					Probabilidad del 20% de ahorrar munición
 					'''
+				/* Tooltip_Legendary:
+					'''
+					23% increased ranged damage
+					15% increased ranged critical strike chance
+					30% chance to not consume ammo
+					''' */
 			}
 
 			AncientWarlockHood: {
