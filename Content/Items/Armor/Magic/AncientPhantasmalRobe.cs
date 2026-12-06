@@ -52,7 +52,9 @@ namespace Consolaria.Content.Items.Armor.Magic {
 
         public override void UpdateEquip(Player player) {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                player.statManaMax2 += 105;
+                player.statManaMax2 += 70;
+
+                player.manaCost -= 0.23f;
 
                 player.GetDamage(DamageClass.Magic) += 0.23f;
             }

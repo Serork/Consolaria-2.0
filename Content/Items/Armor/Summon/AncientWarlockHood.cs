@@ -39,8 +39,9 @@ namespace Consolaria.Content.Items.Armor.Summon {
 
         public override void UpdateEquip(Player player) {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                player.maxMinions += 2;
-                player.GetDamage(DamageClass.Summon) += 0.3f;
+                player.maxMinions += 1;
+                player.whipRangeMultiplier += 0.23f;
+                player.GetDamage(DamageClass.Summon) += 0.27f;
             }
             else {
                 player.maxMinions += 1;

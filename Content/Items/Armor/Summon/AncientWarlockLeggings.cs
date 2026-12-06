@@ -43,8 +43,8 @@ namespace Consolaria.Content.Items.Armor.Summon {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 player.moveSpeed += 0.15f;
                 player.maxMinions += 2;
-
-                player.GetDamage(DamageClass.Summon) += 0.3f;
+                player.maxTurrets += 1;
+                player.GetDamage(DamageClass.Summon) += 0.27f;
             }
             else {
                 player.moveSpeed += 0.15f;

@@ -44,6 +44,9 @@ namespace Consolaria.Content.Items.Armor.Melee {
                 player.GetCritChance(DamageClass.Melee) += 8;
                 player.GetDamage(DamageClass.Melee) += 0.08f;
                 player.moveSpeed += 0.2f;
+
+                player.lifeRegen += 2;
+                player.aggro += 300;
             }
             else {
                 player.GetCritChance(DamageClass.Melee) += 5;
@@ -51,7 +54,7 @@ namespace Consolaria.Content.Items.Armor.Melee {
                 player.moveSpeed += 0.2f;
             }
 
-            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonGreaves>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<DragonGreaves>(Item);
         }
 
         public override void UpdateVanity(Player player) {

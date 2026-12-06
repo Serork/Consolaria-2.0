@@ -40,7 +40,10 @@ namespace Consolaria.Content.Items.Armor.Melee {
         public override void UpdateEquip(Player player) {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 player.GetDamage(DamageClass.Melee) += 0.23f;
-                player.GetAttackSpeed(DamageClass.Melee) += 0.23f;
+                player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
+
+                player.lifeRegen += 2;
+                player.aggro += 300;
             }
             else {
                 player.GetDamage(DamageClass.Melee) += 0.15f;

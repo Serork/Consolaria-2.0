@@ -425,11 +425,11 @@ namespace Consolaria.Content.Items.Armor.Ranged {
             float dontConsumeAmmoChance = 0f;
             if (weapon.useAmmo >= 0) {
                 if (player.armor[0].type == ModContent.ItemType<TitanHelmet>() || player.armor[0].type == ModContent.ItemType<AncientTitanHelmet>())
-                    dontConsumeAmmoChance += EternalHorror.CanEternalHorrorExistInAWorld ? 0.38f : 0.25f;
+                    dontConsumeAmmoChance += /*EternalHorror.CanEternalHorrorExistInAWorld ? 0.38f : */0.25f;
                 if (player.armor[1].type == ModContent.ItemType<TitanMail>() || player.armor[1].type == ModContent.ItemType<AncientTitanMail>())
-                    dontConsumeAmmoChance += EternalHorror.CanEternalHorrorExistInAWorld ? 0.30f : 0.2f;
+                    dontConsumeAmmoChance += /*EternalHorror.CanEternalHorrorExistInAWorld ? 0.30f : */0.2f;
                 if (player.armor[2].type == ModContent.ItemType<TitanLeggings>() || player.armor[2].type == ModContent.ItemType<AncientTitanLeggings>())
-                    dontConsumeAmmoChance += EternalHorror.CanEternalHorrorExistInAWorld ? 0.23f : 0.15f;
+                    dontConsumeAmmoChance += /*EternalHorror.CanEternalHorrorExistInAWorld ? 0.23f : */0.15f;
                 return Main.rand.NextFloat() >= dontConsumeAmmoChance;
             }
             return true;

@@ -57,7 +57,7 @@ namespace Consolaria.Content.Items.Armor.Ranged {
 
         public override void UpdateEquip(Player player) {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                player.GetCritChance(DamageClass.Ranged) += 15;
+                player.GetCritChance(DamageClass.Ranged) += 25;
                 player.GetDamage(DamageClass.Ranged) += 0.23f;
             }
             else {
