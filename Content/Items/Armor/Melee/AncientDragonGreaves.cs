@@ -54,7 +54,7 @@ namespace Consolaria.Content.Items.Armor.Melee {
                 player.moveSpeed += 0.2f;
             }
 
-            Helper.ReplaceWithLegendaryOcramVariant<DragonGreaves>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonGreaves>(Item);
         }
 
         public override void UpdateVanity(Player player) {
