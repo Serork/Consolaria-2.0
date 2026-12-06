@@ -86,7 +86,7 @@ namespace Consolaria.Content.Items.Accessories {
             }
         }
 
-        private void DoRocketJump(bool down = false) {
+        public void DoRocketJump(bool down = false) {
             if (rocketJumped)
                 return;
 
@@ -272,12 +272,21 @@ namespace Consolaria.Content.Items.Accessories {
             if (Main.ReversedUpDownArmorSetBonuses)
                 inputKey = 0;
             bool down = keyDir == (inputKey == 0 ? 1 : 0);
-            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+            //if (!EternalHorror.CanEternalHorrorExistInAWorld)
+            {
                 down = false;
             }
             if (keyDir == inputKey || down) {
-                if (ocramJump)
+                if (ocramJump) {
                     DoRocketJump(down);
+
+                    if (Helper.IsClient()) {
+                        ModPacket packet = Mod.GetPacket();
+                        packet.Write((byte)Consolaria.MessageType.ExoJump);
+                        packet.Write((byte)Player.whoAmI);
+                        packet.Send();
+                    }
+                }
             }
         }
     }

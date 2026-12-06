@@ -233,7 +233,7 @@ namespace Consolaria.Content.Items.Armor.Summon {
             }
         }
 
-        private static void Spawn_SnappingStone(ParticleOrchestraSettings settings) {
+        public static void Spawn_SnappingStone(ParticleOrchestraSettings settings) {
             if (Main.dedServ) {
                 return;
             }
@@ -340,9 +340,23 @@ namespace Consolaria.Content.Items.Armor.Summon {
                     num11 = 100f;
                 }
                 float num12 = 0.3f + 1.4f * Main.rand.NextFloat();
-                Spawn_SnappingStone(new ParticleOrchestraSettings() { PositionInWorld = target.Center, MovementVector = new Vector2(num11 * num12, num7 + 1) });
 
-                NetMessage.SendData(MessageID.SpiritHeal, -1, -1, null, proj.owner, helLife);
+                var settings = new ParticleOrchestraSettings() { PositionInWorld = target.Center, MovementVector = new Vector2(num11 * num12, num7 + 1) };
+
+                Spawn_SnappingStone(settings);
+
+                if (Helper.IsClient()) {
+                    ModPacket packet = Mod.GetPacket();
+                    packet.Write((byte)Consolaria.MessageType.WarlockHealEffect);
+                    packet.Write((byte)Player.whoAmI);
+                    packet.Write((float)settings.PositionInWorld.X);
+                    packet.Write((float)settings.PositionInWorld.Y);
+                    packet.Write((float)settings.MovementVector.X);
+                    packet.Write((float)settings.MovementVector.Y);
+                    packet.Send();
+                }
+
+                //NetMessage.SendData(MessageID.SpiritHeal, -1, -1, null, proj.owner, helLife);
                 healingTimer = healingTimerLimit;
             }
         }
