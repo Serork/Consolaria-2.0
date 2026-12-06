@@ -102,15 +102,22 @@ namespace Consolaria.Content.Items.Accessories {
 
             if (Main.netMode != NetmodeID.Server) {
                 for (int i = 0; i < 30; i++) {
-                    int getDustType() => Main.rand.NextBool(3) ? DustID.CorruptTorch : DustID.DemonTorch;
+                    int getDustType() => Main.rand.NextBool(3) ? DustID.Shadowflame : Main.rand.NextBool(3) ? DustID.CorruptTorch : DustID.DemonTorch;
                     int dust = Dust.NewDust(dustPos, Player.width, 4, getDustType(), 0f, -1.5f, 100, default, 1.25f);
                     Main.dust[dust].noGravity = true;
                     Main.dust[dust].velocity *= 4f;
+                    Main.dust[dust].fadeIn = ((0.3f + Main.rand.NextFloat() * 0.15f) + 1f);
                     dust = Dust.NewDust(dustPos, Player.width, 4, getDustType(), 0f, -1.5f, 50, default, 1.5f);
                     Main.dust[dust].velocity *= 2.5f;
                     if (Main.dust[dust].position != Player.Center)
-                        Main.dust[dust].velocity = Player.DirectionTo(Main.dust[dust].position) * 5f;
-                    Main.dust[dust].noGravity = true;
+                        Main.dust[dust].velocity = Player.DirectionTo(Main.dust[dust].position).RotatedBy(MathHelper.PiOver4 * Main.rand.NextFloatDirection()) * 5f;
+                    Main.dust[dust].fadeIn = ((0.3f + Main.rand.NextFloat() * 0.15f) + 1f);
+                    if (Main.rand.NextBool()) {
+                        Main.dust[dust].noGravity = true;
+                    }
+                    //else {
+                    //    Main.dust[dust].noLightEmittence = Main.dust[dust].noLight = true;
+                    //}
                 }
                 for (int g = 0; g < 6; g++) {
                     int goreIndex = Gore.NewGore(Player.GetSource_Misc("Rocket_Jump"), dustPos, default, Main.rand.Next(61, 64), 1f);
