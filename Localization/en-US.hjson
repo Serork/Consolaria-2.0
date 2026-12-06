@@ -307,12 +307,12 @@ Mods: {
 				DisplayName: Phantasmal Robe
 				Tooltip:
 					'''
-					Increases maximum mana by 70 and 23% reduced mana cost
+					Increases maximum mana by 70
 					15% increased magic damage
 					'''
 				Tooltip_Legendary:
 					'''
-					Increases maximum mana by 70
+					Increases maximum mana by 70 and 23% reduced mana cost
 					23% increased magic damage
 					'''
 			}
