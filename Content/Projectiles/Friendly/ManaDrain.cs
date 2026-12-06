@@ -57,7 +57,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     if (player.HasBuff(BuffID.ManaRegeneration)) bonusHealMana++;
                     int healMana = Main.rand.Next(4, 10) + bonusHealMana;
                     if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                        healMana *= 2;
+                        healMana *= 3;
                     }
                     player.ManaEffect(healMana);
                     player.statMana += healMana;
