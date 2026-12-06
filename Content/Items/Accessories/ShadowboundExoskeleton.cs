@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Items.Accessories {
     public class ShadowboundExoskeleton : ModItem {
-        public static int ItemMeleeDamage = 90;
+        public static int ItemMeleeDamage => EternalHorror.CanEternalHorrorExistInAWorld ? 270 : 90;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(ItemMeleeDamage, Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.DOWN" : "Key.UP"));
 
         public override void SetDefaults() {
@@ -122,7 +122,7 @@ namespace Consolaria.Content.Items.Accessories {
                 NPC npc = Main.npc[_npc];
                 if (npc.CanBeChasedBy() && npc.Distance(Player.position) <= 120) {
                     npc.SimpleStrikeNPC(ShadowboundExoskeleton.ItemMeleeDamage, Player.direction, false, rocketJumpKnockBack, DamageClass.Melee, false, 0, false);
-                    npc.AddBuff(BuffID.ShadowFlame, 180);
+                    npc.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
                 }
             }
             SoundEngine.PlaySound(SoundID.Item14 with { Pitch = 0.1f, Volume = 0.7f }, Player.position);
