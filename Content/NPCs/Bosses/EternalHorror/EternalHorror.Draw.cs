@@ -58,6 +58,7 @@ sealed partial class EternalHorror : ModNPC {
 
     private float _eyeEffectOpacity;
     private float _cloneStateEffectOpacity;
+    private Color _eyeEffectColor;
 
     private float _secondPhaseOpacity;
 
@@ -1410,8 +1411,12 @@ sealed partial class EternalHorror : ModNPC {
                 eyeEffectColor = new Color(0.875f - blink, 0.5f * blink, 2.5f * blink, 0);
 
                 if (bloodMoon) {
-                    eyeEffectColor = Color.Lerp(eyeEffectColor, Color.Black, 0.5f);
+                    eyeEffectColor = Color.Lerp(eyeEffectColor, Color.Black, 0.75f);
                 }
+
+                boss_modNPC._eyeEffectColor = Color.Lerp(boss_modNPC._eyeEffectColor, eyeEffectColor, 0.125f);
+
+                eyeEffectColor = boss_modNPC._eyeEffectColor;
 
                 eyeEffectColor *= boss_modNPC._eyeEffectOpacity;
 

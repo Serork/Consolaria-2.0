@@ -279,7 +279,7 @@ sealed class EternalHorrorSummonHandler : ModSystem {
 
         bool bossAlive = NPC.AnyNPCs(EternalHorror.SelfType);
 
-        if (!bossAlive) {
+        if (!bossAlive && EternalHorror.bloodMoonOpacity <= 0f) {
             EternalHorror.bloodMoon = false;
         }
         EternalHorror.bloodMoonOpacity = Helper.Approach(EternalHorror.bloodMoonOpacity, EternalHorror.bloodMoon.ToInt(), 1 / 60f * 2.5f);
