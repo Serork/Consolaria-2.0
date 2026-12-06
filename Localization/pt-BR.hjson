@@ -520,6 +520,7 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
+				// Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
 			}
 
 			AncientWarlockLeggings: {
@@ -530,6 +531,7 @@ Mods: {
 					Aumenta o dano de invocação em 20%
 					15% da velocidade de movimento aumentada
 					'''
+				// Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
 			}
 
 			AncientWarlockRobe: {
@@ -539,6 +541,7 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
+				// Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
 			}
 
 			WarlockHood: {
@@ -548,6 +551,11 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 1
+					Increases summon damage by 30%
+					''' */
 				SetBonus: Inimigos mortos por lacaios curam o jogador
 			}
 
@@ -559,6 +567,12 @@ Mods: {
 					Aumenta o dano de invocação em 20%
 					Velocidade de movimento aumentada em 15%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases summon damage by 30%
+					15% increased movement speed
+					''' */
 			}
 
 			WarlockRobe: {
@@ -568,6 +582,11 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases summon damage by 30%
+					''' */
 			}
 
 			AlbinoAntlionBanner: {

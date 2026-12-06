@@ -489,16 +489,19 @@ Mods: {
 			AncientWarlockHood: {
 				DisplayName: Древний капюшон чернокнижника
 				Tooltip: "{$Items.WarlockHood.Tooltip}"
+				// Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
 			}
 
 			AncientWarlockLeggings: {
 				DisplayName: Древние поножи чернокнижника
 				Tooltip: "{$Items.WarlockLeggings.Tooltip}"
+				// Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
 			}
 
 			AncientWarlockRobe: {
 				DisplayName: Древняя мантия чернокнижника
 				Tooltip: "{$Items.WarlockRobe.Tooltip}"
+				// Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
 			}
 
 			WarlockHood: {
@@ -508,6 +511,11 @@ Mods: {
 					Увеличивает максимальное количество миньонов на 1
 					Увеличивает урон призывателя на 20%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 1
+					Increases summon damage by 30%
+					''' */
 				SetBonus: Враги, убитые миньонами, восстанавливают ваше здоровье
 			}
 
@@ -519,6 +527,12 @@ Mods: {
 					Увеличивает урон призывателя на 20%
 					Увеличивает скорость передвижения на 15%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases summon damage by 30%
+					15% increased movement speed
+					''' */
 			}
 
 			WarlockRobe: {
@@ -528,6 +542,11 @@ Mods: {
 					Увеличивает максимальное количество миньонов на 1
 					Увеличивает урон призывателя на 20%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases summon damage by 30%
+					''' */
 			}
 
 			AlbinoAntlionBanner: {

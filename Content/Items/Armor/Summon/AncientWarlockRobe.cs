@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -34,6 +34,10 @@ namespace Consolaria.Content.Items.Armor.Summon {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 15;
+
+                Item.value = Item.sellPrice(gold: 15);
             }
         }
 
@@ -42,18 +46,29 @@ namespace Consolaria.Content.Items.Armor.Summon {
             robes = true;
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientWarlockRobe>(tooltips);
+        }
+
         public override void UpdateEquip(Player player) {
-            player.maxMinions += 1;
-            player.GetDamage(DamageClass.Summon) += 0.2f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.maxMinions += 2;
+                player.GetDamage(DamageClass.Summon) += 0.3f;
+            }
+            else {
+                player.maxMinions += 1;
+                player.GetDamage(DamageClass.Summon) += 0.2f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<AncientWarlockRobe>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientWarlockRobe>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<AncientWarlockRobe>());
-            //Helper.AfterItemSwap(type, Item.type);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientWarlockRobe>(Item);
         }
     }
 }

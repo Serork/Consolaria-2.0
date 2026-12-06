@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -13,6 +14,7 @@ using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 using ThoriumMod.Projectiles.Minions;
 
 namespace Consolaria.Content.Items.Armor.Summon {
@@ -26,6 +28,28 @@ namespace Consolaria.Content.Items.Armor.Summon {
 
         public static LocalizedText SetBonusText {
             get; private set;
+        }
+
+        public override void LoadData(TagCompound tag) {
+            On_Player.SetArmorEffectVisuals += On_Player_SetArmorEffectVisuals;  
+        }
+
+        private void On_Player_SetArmorEffectVisuals(On_Player.orig_SetArmorEffectVisuals orig, Player self, Player drawPlayer) {
+            orig(self, drawPlayer);
+
+            if (drawPlayer.HasEquipped<WarlockHood>(EquipType.Head) &&
+                (drawPlayer.HasEquipped<WarlockLeggings>(EquipType.Legs) || drawPlayer.HasEquipped<AncientWarlockLeggings>(EquipType.Legs) || 
+                drawPlayer.legs == EquipLoader.GetEquipSlot(Mod, nameof(AncientWarlockRobe), EquipType.Legs) ||
+                drawPlayer.legs == EquipLoader.GetEquipSlot(Mod, nameof(WarlockRobe), EquipType.Legs)) &&
+                (drawPlayer.HasEquipped<WarlockRobe>(EquipType.Body) || drawPlayer.HasEquipped<AncientWarlockRobe>(EquipType.Body))) {
+                if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    drawPlayer.armorEffectDrawOutlines = true;
+                    drawPlayer.armorEffectDrawShadow = true;
+                }
+                else {
+                    drawPlayer.armorEffectDrawShadow = true;
+                }
+            }
         }
 
         public override void SetStaticDefaults() {
@@ -48,12 +72,36 @@ namespace Consolaria.Content.Items.Armor.Summon {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 9;
+
+                Item.value = Item.sellPrice(gold: 19, silver: 20);
             }
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<WarlockHood>(tooltips);
+        }
+
         public override void UpdateEquip(Player player) {
-            player.maxMinions += 1;
-            player.GetDamage(DamageClass.Summon) += 0.2f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.maxMinions += 2;
+                player.GetDamage(DamageClass.Summon) += 0.3f;
+            }
+            else {
+                player.maxMinions += 1;
+                player.GetDamage(DamageClass.Summon) += 0.2f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<WarlockHood>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<WarlockHood>(Item);
+        }
+
+        public override void UpdateInventory(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<WarlockHood>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -73,15 +121,6 @@ namespace Consolaria.Content.Items.Armor.Summon {
         public override void UpdateArmorSet(Player player) {
             player.setBonus = SetBonusText.ToString();
             player.GetModPlayer<WarlockPlayer>().necroHealing = true;
-        }
-
-        public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<WarlockHood>());
-            //Helper.AfterItemSwap(type, Item.type);
         }
 
         public override void Load() {

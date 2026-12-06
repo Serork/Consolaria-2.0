@@ -488,16 +488,19 @@ Mods: {
 			AncientWarlockHood: {
 				DisplayName: Ancient Warlock Hood
 				Tooltip: "{$Items.WarlockHood.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
 			}
 
 			AncientWarlockLeggings: {
 				DisplayName: Ancient Warlock Leggings
 				Tooltip: "{$Items.WarlockLeggings.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
 			}
 
 			AncientWarlockRobe: {
 				DisplayName: Ancient Warlock Robe
 				Tooltip: "{$Items.WarlockRobe.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
 			}
 
 			WarlockHood: {
@@ -506,6 +509,11 @@ Mods: {
 					'''
 					Increases your max number of minions by 1
 					Increases summon damage by 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 1
+					Increases summon damage by 30%
 					'''
 				SetBonus: Enemies killed by minions heal the player
 			}
@@ -518,6 +526,12 @@ Mods: {
 					Increases summon damage by 20%
 					15% increased movement speed
 					'''
+				Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases summon damage by 30%
+					15% increased movement speed
+					'''
 			}
 
 			WarlockRobe: {
@@ -526,6 +540,11 @@ Mods: {
 					'''
 					Increases your max number of minions by 1
 					Increases summon damage by 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases summon damage by 30%
 					'''
 			}
 

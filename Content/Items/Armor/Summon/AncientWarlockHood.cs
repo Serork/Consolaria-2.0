@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -26,12 +26,36 @@ namespace Consolaria.Content.Items.Armor.Summon {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 9;
+
+                Item.value = Item.sellPrice(gold: 19, silver: 20);
             }
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientWarlockHood>(tooltips);
+        }
+
         public override void UpdateEquip(Player player) {
-            player.maxMinions += 1;
-            player.GetDamage(DamageClass.Summon) += 0.2f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.maxMinions += 2;
+                player.GetDamage(DamageClass.Summon) += 0.3f;
+            }
+            else {
+                player.maxMinions += 1;
+                player.GetDamage(DamageClass.Summon) += 0.2f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<AncientWarlockHood>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientWarlockHood>(Item);
+        }
+
+        public override void UpdateInventory(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientWarlockHood>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -51,15 +75,6 @@ namespace Consolaria.Content.Items.Armor.Summon {
         public override void UpdateArmorSet(Player player) {
             player.setBonus = WarlockHood.SetBonusText.ToString();
             player.GetModPlayer<WarlockPlayer>().necroHealing = true;
-        }
-
-        public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<AncientWarlockHood>());
-            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }

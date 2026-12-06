@@ -535,6 +535,7 @@ Mods: {
 					Aumenta en 1 el máximo de súbditos que puedes tener
 					Aumenta un 20% el daño de invocación
 					'''
+				// Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
 			}
 
 			AncientWarlockLeggings: {
@@ -545,6 +546,7 @@ Mods: {
 					Aumenta un 20% el daño de invocación
 					Aumenta un 15% la velocidad de movimiento
 					'''
+				// Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
 			}
 
 			AncientWarlockRobe: {
@@ -554,6 +556,7 @@ Mods: {
 					Aumenta en 1 el máximo de súbditos que puedes tener
 					Aumenta un 20% el daño de invocación
 					'''
+				// Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
 			}
 
 			WarlockHood: {
@@ -563,6 +566,11 @@ Mods: {
 					Aumenta en 1 el máximo de súbditos que puedes tener
 					Aumenta un 20% el daño de invocación
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 1
+					Increases summon damage by 30%
+					''' */
 				SetBonus: Los enemigos asesinados por subditos curan al jugador
 			}
 
@@ -574,6 +582,12 @@ Mods: {
 					Aumenta un 20% el daño de invocación
 					Aumenta un 15% la velocidad de movimiento
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases summon damage by 30%
+					15% increased movement speed
+					''' */
 			}
 
 			WarlockRobe: {
@@ -583,6 +597,11 @@ Mods: {
 					Aumenta en 1 el máximo de súbditos que puedes tener
 					Aumenta un 20% el daño de invocación
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases summon damage by 30%
+					''' */
 			}
 
 			AlbinoAntlionBanner: {

@@ -22,6 +22,37 @@ using static Consolaria.Helper;
 namespace Consolaria;
 
 public static class Helper {
+    public static bool HasEquipped<T>(this Player player, EquipType equipType) where T : ModItem {
+        int check = -1;
+        switch (equipType) {
+            case EquipType.Head:
+                check = player.head;
+                break;
+            case EquipType.Body:
+                check = player.body;
+                break;
+            case EquipType.Legs:
+                check = player.legs;
+                break;
+            case EquipType.Face:
+                check = player.face;
+                break;
+            case EquipType.Front:
+                check = player.front;
+                break;
+            case EquipType.Back:
+                check = player.back;
+                break;
+            case EquipType.Wings:
+                check = player.wings;
+                break;
+            case EquipType.Neck:
+                check = player.neck;
+                break;
+        }
+        return check == EquipLoader.GetEquipSlot(Consolaria.Instance, typeof(T).Name, equipType);
+    }
+
     public static void ReplaceWithLegendaryOcramVariant<T>(Item Item) where T : ModItem {
         if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
             return;
