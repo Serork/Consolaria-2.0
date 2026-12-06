@@ -11,6 +11,14 @@ namespace Consolaria.Content.NPCs.Bosses.EternalHorror;
 sealed class EternalHorrorBossBar : ModBossBar {
     private int bossHeadIndex = -1;
 
+    private static Asset<Texture2D> _bloodMoonTexture = null;
+
+    public override void Load() {
+        if (!Main.dedServ) {
+            _bloodMoonTexture = ModContent.Request<Texture2D>(Texture + "_BloodMoon");
+        }
+    }
+
     public override Asset<Texture2D> GetIconTexture(ref Rectangle? iconFrame) {
         // Display the previously assigned head index
         if (bossHeadIndex != -1) {
@@ -22,6 +30,10 @@ sealed class EternalHorrorBossBar : ModBossBar {
     public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams) {
         if (!npc.active)
             return false;
+
+        if (EternalHorror.bloodMoon) {
+            drawParams.BarTexture = _bloodMoonTexture.Value;
+        }
 
         bossHeadIndex = npc.GetBossHeadTextureIndex();
 

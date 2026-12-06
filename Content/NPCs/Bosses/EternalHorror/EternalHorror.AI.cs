@@ -144,6 +144,7 @@ sealed partial class EternalHorror : ModNPC {
     private bool _bloodMoon_Inner;
 
     internal static bool bloodMoon;
+    internal static float bloodMoonOpacity;
 
     public override void SendExtraAI(BinaryWriter writer) {
         writer.Write(_ai4);
@@ -211,7 +212,7 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     public bool IsInSecondPhase => EternalHorrorSummonHandler.BlinkProgress_Out >= 1f && IsInSecondPhase_Base;
-    public bool IsInSecondPhase_Base => Dead || NPC.life < NPC.lifeMax * 0.5f;
+    public bool IsInSecondPhase_Base => Dead || NPC.life < NPC.lifeMax * 1f;
     public bool Dead => HasActiveState<DeathState>();
 
     public bool Phase1CloneSpawn_ShouldDashAfter {
@@ -360,6 +361,8 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     private void OnSpawn() {
+        _bloodMoon_Inner = Main.bloodMoon;
+
         if (Init) {
             return;
         }
@@ -391,8 +394,6 @@ sealed partial class EternalHorror : ModNPC {
 
         InitializeRays();
         SpawnRays();
-
-        _bloodMoon_Inner = Main.bloodMoon;
     }
 
     private void PlaySpawnRoarSound() {
@@ -704,7 +705,7 @@ sealed partial class EternalHorror : ModNPC {
                     cloneEyePosition += Vector2.UnitY.RotatedBy(cloneInfo.Rotation) * -45f;
                     _eyeEffectOpacity = 1f;
                     ShootLaser(shootBasedOnRotation: true, clonePosition: cloneEyePosition, 
-                        reflectedFromStart: bloodMoon ? false : true, targetPosition: target.Center, targetVelocity: target.velocity, playerIndex: cloneInfo.PlayerIndex);
+                        reflectedFromStart: true, targetPosition: target.Center, targetVelocity: target.velocity, playerIndex: cloneInfo.PlayerIndex);
 
                     if (Main.rand.NextBool()) {
                         cloneInfo.AddStar(cloneEyePosition);
@@ -905,6 +906,10 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     private void ShootLaser(bool shootBasedOnRotation = true, float angleShiftToPlayer = 0f, bool reflectedFromStart = false, Vector2? clonePosition = null, Vector2? targetPosition = null, Vector2? targetVelocity = null, int playerIndex = -1) {
+        if (bloodMoon) {
+            reflectedFromStart = false;
+        }
+        
         //if (!NPC.HasPlayerTarget) {
         //    return;
         //}

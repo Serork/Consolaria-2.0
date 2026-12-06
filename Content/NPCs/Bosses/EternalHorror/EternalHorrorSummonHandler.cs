@@ -282,6 +282,7 @@ sealed class EternalHorrorSummonHandler : ModSystem {
         if (!bossAlive) {
             EternalHorror.bloodMoon = false;
         }
+        EternalHorror.bloodMoonOpacity = Helper.Approach(EternalHorror.bloodMoonOpacity, EternalHorror.bloodMoon.ToInt(), 1 / 60f * 2.5f);
 
         //if (!bossAlive) {
         //    _filterPosition = new Vector2(0f, 0f);

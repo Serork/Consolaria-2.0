@@ -355,8 +355,10 @@ sealed partial class EternalHorror : ModNPC {
         MakeScreenShake();
     }
 
-    public static Color MainPurpleColor => bloodMoon ? new Color(255, 85, 85) : new(175, 85, 255);
-    public static Color MainPurpleColor_Dynamic => bloodMoon ? Color.Lerp(new(255, 85, 85), Color.Lerp(new(196, 123, 123), new(183, 64, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f)) : Color.Lerp(new(175, 85, 255), Color.Lerp(new(198, 123, 173), new(131, 186, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f));
+    public static Color MainPurpleColor => bloodMoon ? 
+        Color.Lerp(new(175, 85, 255), new Color(255, 85, 85), bloodMoonOpacity) : new(175, 85, 255);
+    public static Color MainPurpleColor_Dynamic => bloodMoon ?
+          Color.Lerp(Color.Lerp(new(175, 85, 255), Color.Lerp(new(198, 123, 173), new(131, 186, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f)), Color.Lerp(new(255, 85, 85), Color.Lerp(new(196, 123, 123), new(183, 64, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f)), bloodMoonOpacity) : Color.Lerp(new(175, 85, 255), Color.Lerp(new(198, 123, 173), new(131, 186, 64), 0.5f), Helper.Wave(0f, 1f, 1f, 0f));
 
     public static Color MainRedColor_Dynamic => Color.Lerp(new(255, 10, 25), MainPurpleColor_Dynamic, Helper.Wave(0f, 1f, 25f, 0f) * 0.25f);
 
@@ -1405,7 +1407,13 @@ sealed partial class EternalHorror : ModNPC {
                 Color eyeEffectColor = drawContext.DrawColor;
 
                 float blink = MathF.Sin(boss_modNPC.AICounter / 4) / 2 + 0.5f;
-                eyeEffectColor = new Color(0.875f - blink, 0.5f * blink, 2.5f * blink, 0) * boss_modNPC._eyeEffectOpacity;
+                eyeEffectColor = new Color(0.875f - blink, 0.5f * blink, 2.5f * blink, 0);
+
+                if (bloodMoon) {
+                    eyeEffectColor = Color.Lerp(eyeEffectColor, Color.Black, 0.5f);
+                }
+
+                eyeEffectColor *= boss_modNPC._eyeEffectOpacity;
 
                 drawContext = drawContext with {
                     Texture = eyeTexture,
