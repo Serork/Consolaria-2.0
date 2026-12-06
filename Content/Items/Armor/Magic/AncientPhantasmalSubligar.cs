@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -28,23 +28,40 @@ namespace Consolaria.Content.Items.Armor.Magic {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 18;
+
+                Item.value = Item.sellPrice(gold: 12);
             }
+        }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientPhantasmalSubligar>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
-            player.moveSpeed += 0.12f;
-            player.statManaMax2 += 30;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.moveSpeed += 0.12f;
+                player.statManaMax2 += 45;
 
-            player.GetDamage(DamageClass.Magic) += 0.05f;
+                player.GetDamage(DamageClass.Magic) += 0.08f;
+            }
+            else {
+                player.moveSpeed += 0.12f;
+                player.statManaMax2 += 30;
+
+                player.GetDamage(DamageClass.Magic) += 0.05f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalSubligar>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalSubligar>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<AncientPhantasmalSubligar>());
-            //Helper.AfterItemSwap(type, Item.type);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalSubligar>(Item);
         }
     }
 }

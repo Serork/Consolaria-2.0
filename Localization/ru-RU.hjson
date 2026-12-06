@@ -271,16 +271,19 @@ Mods: {
 			AncientPhantasmalHeadgear: {
 				DisplayName: Древний призрачный головной убор
 				Tooltip: "{$Items.PhantasmalHeadgear.Tooltip}"
+				// Tooltip_Legendary: "{$Items.PhantasmalHeadgear.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalRobe: {
 				DisplayName: Древняя призрачная мантия
 				Tooltip: "{$Items.PhantasmalRobe.Tooltip}"
+				// Tooltip_Legendary: "{$Items.PhantasmalRobe.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalSubligar: {
 				DisplayName: Древние призрачные штиблеты
 				Tooltip: "{$Items.PhantasmalSubligar.Tooltip}"
+				// Tooltip_Legendary: "{$Items.PhantasmalSubligar.Tooltip_Legendary}"
 			}
 
 			PhantasmalHeadgear: {
@@ -291,6 +294,12 @@ Mods: {
 					Увеличивает магический урон на 10%
 					Увеличивает магический шанс критического удара на 10%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases maximum mana by 75
+					15% increased magic damage
+					15% increased magic critical strike chance
+					''' */
 				SetBonus: Высасывает ману из ближайших врагов
 			}
 
@@ -301,6 +310,11 @@ Mods: {
 					Увеличивает максимальный запас маны на 70
 					Увеличивает магический урон на 15%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases maximum mana by 105
+					23% increased magic damage
+					''' */
 			}
 
 			PhantasmalSubligar: {
@@ -311,6 +325,12 @@ Mods: {
 					Увеличивает магический урон на 5%
 					Увеличивает скорость передвижения на 12%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					Increases maximum mana by 45
+					8% increased magic damage
+					12% increased movement speed
+					''' */
 			}
 
 			AncientDragonBreastplate: {

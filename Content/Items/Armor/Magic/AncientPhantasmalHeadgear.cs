@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -26,14 +26,40 @@ namespace Consolaria.Content.Items.Armor.Magic {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 18;
+
+                Item.value = Item.sellPrice(gold: 19, silver: 29);
             }
         }
 
-        public override void UpdateEquip(Player player) {
-            player.statManaMax2 += 50;
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientPhantasmalHeadgear>(tooltips);
+        }
 
-            player.GetCritChance(DamageClass.Magic) += 10;
-            player.GetDamage(DamageClass.Magic) += 0.1f;
+        public override void UpdateEquip(Player player) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.statManaMax2 += 75;
+
+                player.GetCritChance(DamageClass.Magic) += 15;
+                player.GetDamage(DamageClass.Magic) += 0.15f;
+            }
+            else {
+                player.statManaMax2 += 50;
+
+                player.GetCritChance(DamageClass.Magic) += 10;
+                player.GetDamage(DamageClass.Magic) += 0.1f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalHeadgear>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalHeadgear>(Item);
+        }
+
+        public override void UpdateInventory(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalHeadgear>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -53,15 +79,6 @@ namespace Consolaria.Content.Items.Armor.Magic {
         public override void UpdateArmorSet(Player player) {
             player.setBonus = PhantasmalHeadgear.SetBonusText.ToString();
             player.GetModPlayer<SpectralPlayer>().spectralGuard = true;
-        }
-
-        public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<AncientPhantasmalHeadgear>());
-            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }
