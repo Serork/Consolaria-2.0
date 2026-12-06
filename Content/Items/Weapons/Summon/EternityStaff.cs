@@ -50,6 +50,8 @@ namespace Consolaria.Content.Items.Weapons.Summon {
                 Item.rare = ItemRarityID.Red;
 
                 Item.damage = 108;
+
+                Item.value = Item.sellPrice(gold: 17, silver: 25);
             }
         }
 

@@ -49,6 +49,8 @@ namespace Consolaria.Content.Items.Weapons.Magic {
                 Item.crit = 20;
 
                 Item.mana = 32;
+
+                Item.value = Item.sellPrice(gold: 15);
             }
         }
 

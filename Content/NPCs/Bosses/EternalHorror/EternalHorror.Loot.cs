@@ -28,7 +28,8 @@ sealed partial class EternalHorror : ModNPC {
         if (ModLoader.HasMod(ThoriumCompat.THORIUMMODNAME)) {
             AddThoriumLoot(notExpertRule);
         }
-        else {
+        else
+        {
             notExpertRule.OnSuccess(new OneFromOptionsDropRule(1, 1,
                 ModContent.ItemType<EternityStaff>(),
                 ModContent.ItemType<DragonBreath>(),

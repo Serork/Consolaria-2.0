@@ -54,6 +54,8 @@ namespace Consolaria.Content.Items.Weapons.Ranged {
 
                 Item.damage = 108;
                 Item.crit = 10;
+
+                Item.value = Item.sellPrice(gold: 16, silver: 80);
             }
         }
 

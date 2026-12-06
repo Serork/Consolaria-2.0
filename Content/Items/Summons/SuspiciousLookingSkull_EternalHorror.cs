@@ -66,10 +66,10 @@ namespace Consolaria.Content.Items.Summons {
                     continue;
                 }
 
-                string thoriumModName = ThoriumCompat.THORIUMMODNAME;
-                if (ModLoader.HasMod(thoriumModName) && ShouldTurnOffThoriumItem(recipe.createItem.type)) {
-                    continue;
-                }
+                //string thoriumModName = ThoriumCompat.THORIUMMODNAME;
+                //if (ModLoader.HasMod(thoriumModName) && ShouldTurnOffThoriumItem(recipe.createItem.type)) {
+                //    continue;
+                //}
 
                 Main.availableRecipe[numAvailableRecipes++] = j;
             }
@@ -91,10 +91,10 @@ namespace Consolaria.Content.Items.Summons {
                 return result && !EternalHorror.CanEternalHorrorExistInAWorld;
             }
 
-            string thoriumModName = ThoriumCompat.THORIUMMODNAME;
-            if (ModLoader.HasMod(thoriumModName) && ShouldTurnOffThoriumItem(tempRec.createItem.type)) {
-                return result && !EternalHorror.CanEternalHorrorExistInAWorld;
-            }
+            //string thoriumModName = ThoriumCompat.THORIUMMODNAME;
+            //if (ModLoader.HasMod(thoriumModName) && ShouldTurnOffThoriumItem(tempRec.createItem.type)) {
+            //    return result && !EternalHorror.CanEternalHorrorExistInAWorld;
+            //}
 
             return result;
         }

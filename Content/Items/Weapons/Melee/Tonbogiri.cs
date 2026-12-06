@@ -54,6 +54,8 @@ namespace Consolaria.Content.Items.Weapons.Melee {
 
                 Item.damage = 340;
                 Item.crit = 25;
+
+                Item.value = Item.buyPrice(gold: 15, silver: 90);
             }
         }
 

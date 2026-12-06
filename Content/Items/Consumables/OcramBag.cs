@@ -40,7 +40,7 @@ namespace Consolaria.Content.Items.Consumables {
             => true;
 
         public override void ModifyItemLoot(ItemLoot itemLoot) {
-            if (ModLoader.HasMod(ThoriumCompat.THORIUMMODNAME) && !EternalHorror.CanEternalHorrorExistInAWorld) {
+            if (ModLoader.HasMod(ThoriumCompat.THORIUMMODNAME)) {
                 AddThoriumLoot(itemLoot);
             }
             else {
