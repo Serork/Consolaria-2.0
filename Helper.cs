@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using ReLogic.Utilities;
@@ -21,6 +22,26 @@ using static Consolaria.Helper;
 namespace Consolaria;
 
 public static class Helper {
+    public static void ReplaceWithLegendaryOcramVariant<T>(Item Item) where T : ModItem {
+        if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+            return;
+        }
+        int type = Item.type;
+        Helper.ChangeItemType(Item, ModContent.ItemType<T>());
+        //Helper.AfterItemSwap(type, Item.type);
+    }
+
+    public static void ReplaceWithLegendaryOcramTooltip<T>(List<TooltipLine> tooltips) {
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            int firstTooltipIndex = tooltips.FindIndex(x => x.Name == "Tooltip0");
+            List<TooltipLine> linesToHide = tooltips.FindAll(x => x.Name.Contains("Tooltip"));
+            foreach (TooltipLine lineToHide in linesToHide) {
+                lineToHide.Hide();
+            }
+            tooltips.Insert(firstTooltipIndex + 1, new TooltipLine(Consolaria.Instance, "Tooltip_Legendary", Language.GetTextValue($"Mods.Consolaria.Items.{typeof(T).Name}.Tooltip_Legendary")));
+        }
+    }
+
     public static Color GetDefaultAlpha(this Item item, Color lightColor) {
         float num = (float)(255 - item.alpha) / 255f;
         int r = (int)((float)(int)lightColor.R * num);

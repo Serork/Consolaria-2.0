@@ -3,7 +3,7 @@ using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.Projectiles.Friendly;
 
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -38,12 +38,36 @@ namespace Consolaria.Content.Items.Armor.Melee {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 27;
+
+                Item.value = Item.sellPrice(gold: 19, silver: 20);
             }
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<DragonMask>(tooltips);
+        }
+
         public override void UpdateEquip(Player player) {
-            player.GetDamage(DamageClass.Melee) += 0.15f;
-            player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.GetDamage(DamageClass.Melee) += 0.23f;
+                player.GetAttackSpeed(DamageClass.Melee) += 0.23f;
+            }
+            else {
+                player.GetDamage(DamageClass.Melee) += 0.15f;
+                player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<DragonMask>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<DragonMask>(Item);
+        }
+
+        public override void UpdateInventory(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<DragonMask>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -63,15 +87,6 @@ namespace Consolaria.Content.Items.Armor.Melee {
         public override void UpdateArmorSet(Player player) {
             player.setBonus = SetBonusText.ToString();
             player.GetModPlayer<DragonPlayer>().dragonBurst = true;
-        }
-
-        public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<DragonMask>());
-            //Helper.AfterItemSwap(type, Item.type);
         }
 
         public override void Load() {
@@ -229,10 +244,15 @@ namespace Consolaria.Content.Items.Armor.Melee {
                 float rotation = MathHelper.ToRadians(15);
                 float projectilesCount = 5;
                 ushort type = (ushort)ModContent.ProjectileType<ShadowflameBurst>();
+
+                int damage = (int)Player.GetTotalDamage(DamageClass.Melee).ApplyTo(EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
+                float knockBack = Player.GetTotalDamage(DamageClass.Melee).ApplyTo(2.5f);
+
                 if (burstTimer % 5 == 0) {
                     for (int i = 0; i < projectilesCount; i++) {
                         Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (projectilesCount))) * 1.15f;
-                        Projectile.NewProjectile(Player.GetSource_Misc("Dragon Armor"), position, new Vector2(perturbedSpeed.X + Main.rand.NextFloat(-0.25f, 0.25f), perturbedSpeed.Y), type, 180, 2.5f, Player.whoAmI, 0, i);
+                        Projectile.NewProjectile(Player.GetSource_Misc("Dragon Armor"), position, new Vector2(perturbedSpeed.X + Main.rand.NextFloat(-0.25f, 0.25f), perturbedSpeed.Y), type,
+                            damage, knockBack, Player.whoAmI, 0, i);
                     }
                 }
                 if (velocity.X < 0.3f) Player.direction = -1;

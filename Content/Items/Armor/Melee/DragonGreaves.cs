@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -28,22 +28,38 @@ namespace Consolaria.Content.Items.Armor.Melee {
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 Item.rare = ItemRarityID.Red;
+
+                Item.defense = 21;
+
+                Item.value = Item.sellPrice(gold: 12);
             }
+        }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<DragonGreaves>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
-            player.GetCritChance(DamageClass.Melee) += 5;
-            player.GetDamage(DamageClass.Melee) += 0.05f;
-            player.moveSpeed += 0.2f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.GetCritChance(DamageClass.Melee) += 8;
+                player.GetDamage(DamageClass.Melee) += 0.08f;
+                player.moveSpeed += 0.2f;
+            }
+            else {
+                player.GetCritChance(DamageClass.Melee) += 5;
+                player.GetDamage(DamageClass.Melee) += 0.05f;
+                player.moveSpeed += 0.2f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<DragonGreaves>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<DragonGreaves>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<DragonGreaves>());
-            //Helper.AfterItemSwap(type, Item.type);
+            Helper.ReplaceWithLegendaryOcramVariant<DragonGreaves>(Item);
         }
     }
 }

@@ -336,6 +336,12 @@ Mods: {
 					Увеличивает шанс критического удара ближнего боя на 10%
 					Увеличивает скорость ближнего боя на 15%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					15% increased melee damage
+					15% increased melee critical strike chance
+					23% increased melee speed
+					''' */
 			}
 
 			DragonGreaves: {
@@ -346,6 +352,12 @@ Mods: {
 					Увеличивает шанс критического удара ближнего боя на 5%
 					Увеличивает скорость передвижения на 20%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					8% increased melee damage
+					8% increased melee critical strike chance
+					20% increased movement speed
+					''' */
 			}
 
 			DragonMask: {
@@ -355,6 +367,11 @@ Mods: {
 					Увеличивает урон ближнего боя на 15%
 					Увеличивает скорость передвижения на 15%
 					'''
+				/* Tooltip_Legendary:
+					'''
+					23% increased melee damage
+					23% increased melee speed
+					''' */
 				SetBonus: Вызывает залп огня при получении урона
 			}
 

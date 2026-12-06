@@ -336,6 +336,12 @@ Mods: {
 					10% increased melee critical strike chance
 					15% increased melee speed
 					'''
+				Tooltip_Legendary:
+					'''
+					15% increased melee damage
+					15% increased melee critical strike chance
+					23% increased melee speed
+					'''
 			}
 
 			DragonGreaves: {
@@ -346,6 +352,12 @@ Mods: {
 					5% increased melee critical strike chance
 					20% increased movement speed
 					'''
+				Tooltip_Legendary:
+					'''
+					8% increased melee damage
+					8% increased melee critical strike chance
+					20% increased movement speed
+					'''
 			}
 
 			DragonMask: {
@@ -354,6 +366,11 @@ Mods: {
 					'''
 					15% increased melee damage
 					15% increased melee speed
+					'''
+				Tooltip_Legendary:
+					'''
+					23% increased melee damage
+					23% increased melee speed
 					'''
 				SetBonus: Creates a burst of flames after taking damage
 			}

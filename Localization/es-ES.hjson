@@ -364,6 +364,12 @@ Mods: {
 					Aumenta un 10% la probabilidad de ataque crítico en el cuerpo a cuerpo
 					Aumenta un 15% la velocidad del cuerpo a cuerpo
 					'''
+				/* Tooltip_Legendary:
+					'''
+					15% increased melee damage
+					15% increased melee critical strike chance
+					23% increased melee speed
+					''' */
 			}
 
 			DragonGreaves: {
@@ -374,6 +380,12 @@ Mods: {
 					Aumenta un 5% la probabilidad de ataque crítico en el cuerpo a cuerpo
 					Aumenta un 20% la velocidad del cuerpo a cuerpo
 					'''
+				/* Tooltip_Legendary:
+					'''
+					8% increased melee damage
+					8% increased melee critical strike chance
+					20% increased movement speed
+					''' */
 			}
 
 			DragonMask: {
@@ -383,6 +395,11 @@ Mods: {
 					Aumenta un 15% el daño cuerpo a cuerpo
 					Aumenta un 15% la velocidad del cuerpo a cuerpo
 					'''
+				/* Tooltip_Legendary:
+					'''
+					23% increased melee damage
+					23% increased melee speed
+					''' */
 				SetBonus: Crea una explosión de llamas después de recibir daño.
 			}
 
