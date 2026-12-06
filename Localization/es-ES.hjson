@@ -310,7 +310,7 @@ Mods: {
 					'''
 				/* Tooltip_Legendary:
 					'''
-					Increases maximum mana by 75
+					Increases maximum mana by 50
 					15% increased magic damage
 					15% increased magic critical strike chance
 					''' */
@@ -326,7 +326,7 @@ Mods: {
 					'''
 				/* Tooltip_Legendary:
 					'''
-					Increases maximum mana by 105
+					Increases maximum mana by 70 and 23% reduced mana cost
 					23% increased magic damage
 					''' */
 			}
@@ -341,7 +341,7 @@ Mods: {
 					'''
 				/* Tooltip_Legendary:
 					'''
-					Increases maximum mana by 45
+					Increases maximum mana by 30
 					8% increased magic damage
 					12% increased movement speed
 					''' */
@@ -391,7 +391,9 @@ Mods: {
 					'''
 					15% increased melee damage
 					15% increased melee critical strike chance
-					23% increased melee speed
+					15% increased melee speed
+					Grants minor life regeneration
+					Enemies are more likely to target you
 					''' */
 			}
 
@@ -408,6 +410,8 @@ Mods: {
 					8% increased melee damage
 					8% increased melee critical strike chance
 					20% increased movement speed
+					Grants minor life regeneration
+					Enemies are more likely to target you
 					''' */
 			}
 
@@ -421,7 +425,9 @@ Mods: {
 				/* Tooltip_Legendary:
 					'''
 					23% increased melee damage
-					23% increased melee speed
+					15% increased melee speed
+					Grants minor life regeneration
+					Enemies are more likely to target you
 					''' */
 				SetBonus: Crea una explosión de llamas después de recibir daño.
 			}
@@ -487,7 +493,7 @@ Mods: {
 					'''
 					15% increased ranged damage
 					15% increased ranged critical strike chance
-					38% chance to not consume ammo
+					25% chance to not consume ammo
 					''' */
 				SetBonus:
 					'''
@@ -508,7 +514,7 @@ Mods: {
 					'''
 					15% increased ranged damage
 					18% increased movement speed
-					23% chance to not consume ammo
+					15% chance to not consume ammo
 					''' */
 			}
 
@@ -523,8 +529,8 @@ Mods: {
 				/* Tooltip_Legendary:
 					'''
 					23% increased ranged damage
-					15% increased ranged critical strike chance
-					30% chance to not consume ammo
+					25% increased ranged critical strike chance
+					20% chance to not consume ammo
 					''' */
 			}
 
@@ -569,7 +575,8 @@ Mods: {
 				/* Tooltip_Legendary:
 					'''
 					Increases your max number of minions by 1
-					Increases summon damage by 30%
+					Increases summon damage by 27%
+					Increases whip range by 23%
 					''' */
 				SetBonus: Los enemigos asesinados por subditos curan al jugador
 			}
@@ -585,7 +592,8 @@ Mods: {
 				/* Tooltip_Legendary:
 					'''
 					Increases your max number of minions by 2
-					Increases summon damage by 30%
+					Increases your max number of sentries by 1
+					Increases summon damage by 27%
 					15% increased movement speed
 					''' */
 			}
@@ -600,7 +608,8 @@ Mods: {
 				/* Tooltip_Legendary:
 					'''
 					Increases your max number of minions by 2
-					Increases summon damage by 30%
+					Increases your max number of sentries by 1
+					Increases summon damage by 27%
 					''' */
 			}
 
