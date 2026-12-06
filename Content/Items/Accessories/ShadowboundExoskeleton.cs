@@ -80,6 +80,10 @@ namespace Consolaria.Content.Items.Accessories {
                     if (EternalHorror.CanEternalHorrorExistInAWorld) {
                         rocketTimer++;
                         rocketCooldown++;
+                        if (rocketTimer % 2 == 0) {
+                            rocketTimer++;
+                            rocketCooldown++;
+                        }
                     }
                 }
                 else rocketTimer = 0;
