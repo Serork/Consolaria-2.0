@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -31,19 +31,31 @@ namespace Consolaria.Content.Items.Armor.Melee {
             }
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientDragonGreaves>(tooltips);
+        }
+
         public override void UpdateEquip(Player player) {
-            player.GetCritChance(DamageClass.Melee) += 5;
-            player.GetDamage(DamageClass.Melee) += 0.05f;
-            player.moveSpeed += 0.2f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.GetCritChance(DamageClass.Melee) += 8;
+                player.GetDamage(DamageClass.Melee) += 0.08f;
+                player.moveSpeed += 0.2f;
+            }
+            else {
+                player.GetCritChance(DamageClass.Melee) += 5;
+                player.GetDamage(DamageClass.Melee) += 0.05f;
+                player.moveSpeed += 0.2f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonGreaves>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonGreaves>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<AncientDragonGreaves>());
-            //Helper.AfterItemSwap(type, Item.type);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonGreaves>(Item);
         }
     }
 }

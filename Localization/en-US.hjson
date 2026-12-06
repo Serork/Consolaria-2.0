@@ -316,16 +316,19 @@ Mods: {
 			AncientDragonBreastplate: {
 				DisplayName: Ancient Dragon Breastplate
 				Tooltip: "{$Items.DragonBreastplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
 			}
 
 			AncientDragonGreaves: {
 				DisplayName: Ancient Dragon Greaves
 				Tooltip: "{$Items.DragonGreaves.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
 			}
 
 			AncientDragonMask: {
 				DisplayName: Ancient Dragon Mask
 				Tooltip: "{$Items.DragonMask.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
 			}
 
 			DragonBreastplate: {

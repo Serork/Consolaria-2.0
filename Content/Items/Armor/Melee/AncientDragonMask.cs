@@ -1,6 +1,6 @@
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -29,9 +29,29 @@ namespace Consolaria.Content.Items.Armor.Melee {
             }
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientDragonMask>(tooltips);
+        }
+
         public override void UpdateEquip(Player player) {
-            player.GetDamage(DamageClass.Melee) += 0.15f;
-            player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.GetDamage(DamageClass.Melee) += 0.23f;
+                player.GetAttackSpeed(DamageClass.Melee) += 0.23f;
+            }
+            else {
+                player.GetDamage(DamageClass.Melee) += 0.15f;
+                player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonMask>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonMask>(Item);
+        }
+
+        public override void UpdateInventory(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonMask>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -50,15 +70,6 @@ namespace Consolaria.Content.Items.Armor.Melee {
         public override void UpdateArmorSet(Player player) {
             player.setBonus = DragonMask.SetBonusText.ToString();
             player.GetModPlayer<DragonPlayer>().dragonBurst = true;
-        }
-
-        public override void UpdateInventory(Player player) {
-            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
-            int type = Item.type;
-            Helper.ChangeItemType(Item, ModContent.ItemType<AncientDragonMask>());
-            //Helper.AfterItemSwap(type, Item.type);
         }
     }
 }
