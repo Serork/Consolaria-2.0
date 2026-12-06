@@ -255,14 +255,14 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
             target.AddBuff(BuffID.ShadowFlame, 300);
-            Projectile.damage = (int)(Projectile.damage * 0.5f);
+            Projectile.damage = (int)(Projectile.damage * (EternalHorror.CanEternalHorrorExistInAWorld ? 0.875f : 0.75f));
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
             //if (info.PvP)
             {
                 target.AddBuff(BuffID.ShadowFlame, 300);
-                Projectile.damage = (int)(Projectile.damage * 0.5f);
+                Projectile.damage = (int)(Projectile.damage * (EternalHorror.CanEternalHorrorExistInAWorld ? 0.875f : 0.75f));
             }
         }
 
