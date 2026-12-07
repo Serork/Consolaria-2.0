@@ -58,6 +58,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 }
 
                 if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    Projectile.scale *= 3.5f;
+                }
+                else {
                     Projectile.scale *= 2f;
                 }
             }
@@ -127,7 +130,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Color color = Projectile.GetAlpha(lightColor) * Projectile.Opacity;
 
             Projectile.QuickDrawAnimated(color);
-            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            //if (EternalHorror.CanEternalHorrorExistInAWorld)
+            {
                 Projectile.QuickDrawAnimated(color, scale: Vector2.One * Projectile.scale * 0.75f);
             }
 

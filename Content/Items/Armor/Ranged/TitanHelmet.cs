@@ -392,16 +392,16 @@ namespace Consolaria.Content.Items.Armor.Ranged {
                 modPlayer.titanBlastTimer == 0) {
                 SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, player.Center);
                 int blastDamage = damage * (EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 2);
-                if (!EternalHorror.CanEternalHorrorExistInAWorld) {
-                    if (blastDamage > 500) blastDamage -= (blastDamage - 500) / 2;
-                }
+                //if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                //    if (blastDamage > 500) blastDamage -= (blastDamage - 500) / 2;
+                //}
                 int proj = Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, velocity, type2, blastDamage, 7.5f, player.whoAmI);
-                if (Main.netMode == NetmodeID.Server)
-                    NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, proj);
+                //if (Main.netMode == NetmodeID.Server)
+                //    NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, proj);
                 if (Main.netMode != NetmodeID.Server) {
                     if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                        for (int i = 0; i <= 45; i++) {
-                            Vector2 dustVel = new Vector2(Main.rand.Next(10, 30), 0).RotatedBy(velocity.ToRotation());
+                        for (int i = 0; i <= (int)(45 * 1.5f); i++) {
+                            Vector2 dustVel = new Vector2(Main.rand.Next(10, 30) * 1.5f, 0).RotatedBy(velocity.ToRotation());
                             int dust = Dust.NewDust(player.Center, 0, 0, DustID.Smoke, dustVel.X * 0.4f, dustVel.Y * 0.4f, 120, default, Main.rand.NextFloat(0.5f, 1.5f));
                             int dust2 = Dust.NewDust(player.Center, 0, 0, DustID.SolarFlare, dustVel.X * 1.3f, dustVel.Y * 1.3f, 100, default, Main.rand.NextFloat(0.5f, 1.5f));
                             Main.dust[dust2].velocity = Main.dust[dust2].velocity.RotatedByRandom(0.8f);
@@ -412,8 +412,8 @@ namespace Consolaria.Content.Items.Armor.Ranged {
                         }
                     }
                     else {
-                        Vector2 dustVel = new Vector2(10, 0).RotatedBy(velocity.ToRotation());
-                        for (int i = 0; i <= 15; i++) {
+                        Vector2 dustVel = new Vector2(Main.rand.Next(10, 30), 0).RotatedBy(velocity.ToRotation());
+                        for (int i = 0; i <= 45; i++) {
                             int dust = Dust.NewDust(player.Center, 0, 0, DustID.Smoke, dustVel.X * 0.4f, dustVel.Y * 0.4f, 120, default, Main.rand.NextFloat(0.5f, 1.5f));
                             int dust2 = Dust.NewDust(player.Center, 0, 0, DustID.SolarFlare, dustVel.X * 1.3f, dustVel.Y * 1.3f, 100, default, Main.rand.NextFloat(0.5f, 1.5f));
                             Main.dust[dust2].velocity = Main.dust[dust2].velocity.RotatedByRandom(0.8f);
