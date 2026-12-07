@@ -150,7 +150,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
             projectile.Opacity = Helper.Approach(projectile.Opacity, 1f, 0.2f * 0.75f);
 
             float progress = Ease.CubeOut(projectile.localAI[2]);
-            int num4 = (int)(300 * progress);
+            int num4 = (int)((EternalHorror.CanEternalHorrorExistInAWorld ? 600 : 300) * progress);
             Vector2 vector2 = new Vector2(projectile.Top.X, projectile.position.Y + (float)num4);
             int count = (int)(20 - 16 * progress);
             for (int j = 0; j < count; j++) {
