@@ -39,6 +39,8 @@ namespace Consolaria.Content.Items.Accessories {
                 Item.knockBack = 18f;
 
                 Item.crit = 25;
+
+                Item.value = Item.sellPrice(gold: 12);
             }
         }
 
