@@ -1640,100 +1640,72 @@ Mods: {
 			}
 
 			SerorkBreastplate: {
-				// DisplayName: Serork's Breastplate
-				// Tooltip: "{$Mods.Consolaria.ConsolariaDev}"
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			SerorkGreaves: {
-				// DisplayName: Serork's Greaves
-				// Tooltip: "{$Mods.Consolaria.ConsolariaDev}"
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			SerorkHelmet: {
-				// DisplayName: Serork's Helmet
-				/* Tooltip:
-					'''
-					{$Mods.Consolaria.ConsolariaDev}
-					'Everything leads to the better'
-					''' */
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			SerorkMask: {
-				// DisplayName: Serork's Mask
-				/* Tooltip:
-					'''
-					{$Mods.Consolaria.ConsolariaDev}
-					'Or to the worse'
-					''' */
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			PeegeonCape: {
-				// DisplayName: Peege.On's Cape
-				/* Tooltip:
-					'''
-					{$Mods.Consolaria.ConsolariaDev}
-					{$CommonItemTooltip.FlightAndSlowfall}
-					''' */
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			PeegeonChestguard: {
-				// DisplayName: Peege.On's Chestguard
-				// Tooltip: "{$Mods.Consolaria.ConsolariaDev}"
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			PeegeonGreaves: {
-				// DisplayName: Peege.On's Greaves
-				// Tooltip: "{$Mods.Consolaria.ConsolariaDev}"
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			PeegeonHood: {
-				// DisplayName: Peege.On's Hood
-				// Tooltip: "{$Mods.Consolaria.ConsolariaDev}"
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			EldritchRing: {
-				// DisplayName: Eldritch Ring
-				/* Tooltip:
-					'''
-					{$Mods.Consolaria.ConsolariaDev}
-					{$CommonItemTooltip.FlightAndSlowfall}
-					''' */
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			Has2rJacket: {
-				// DisplayName: The Unspeakable One's Jacket
-				/* Tooltip:
-					'''
-					{$Mods.Consolaria.ConsolariaDev}
-					'...And strange moons circle through the skies...'
-					''' */
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			Has2rMask: {
-				// DisplayName: The Unspeakable One's Mask
-				/* Tooltip:
-					'''
-					{$Mods.Consolaria.ConsolariaDev}
-					'Strange is the night where black stars rise...'
-					''' */
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			Has2rPants: {
-				// DisplayName: The Unspeakable One's Pants
-				/* Tooltip:
-					'''
-					{$Mods.Consolaria.ConsolariaDev}
-					'...But stranger still is lost Carcosa.'
-					''' */
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			Has2rShades: {
-				// DisplayName: The Unspeakable One's Shades
-				// Tooltip: "{$Mods.Consolaria.ConsolariaDev}"
+				// DisplayName: CREDITS
+				// Tooltip: ""
 			}
 
 			ConfettiGun_UI: {
-				// DisplayName: Confetti Gun_ U I
+				// DisplayName: CREDITS
 				// Tooltip: ""
 			}
 		}

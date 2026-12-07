@@ -9,6 +9,10 @@ namespace Consolaria.Content.Items.Consumables;
 sealed class ConfettiGun_UI : ModItem {
     public override Color? GetAlpha(Color lightColor) => Color.White;
 
+    public override void SetStaticDefaults() {
+        ItemID.Sets.ItemsThatShouldNotBeInInventory[Item.type] = true;
+    }
+
     public override void SetDefaults() {
         Item.useStyle = 5;
         Item.shootSpeed = 5f;
