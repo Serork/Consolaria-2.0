@@ -42,7 +42,7 @@ namespace Consolaria.Content.Items.Armor.Magic {
 
         public override void UpdateEquip(Player player) {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                player.moveSpeed += 0.12f;
+                player.moveSpeed += 0.18f;
                 player.statManaMax2 += 30;
 
                 player.GetDamage(DamageClass.Magic) += 0.08f;

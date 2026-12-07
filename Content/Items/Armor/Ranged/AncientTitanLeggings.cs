@@ -41,7 +41,7 @@ namespace Consolaria.Content.Items.Armor.Ranged {
 
         public override void UpdateEquip(Player player) {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                player.moveSpeed += 0.18f;
+                player.moveSpeed += 0.27f;
                 player.GetDamage(DamageClass.Ranged) += 0.15f;
             }
             else {

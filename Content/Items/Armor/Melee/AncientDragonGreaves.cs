@@ -43,7 +43,7 @@ namespace Consolaria.Content.Items.Armor.Melee {
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
                 player.GetCritChance(DamageClass.Melee) += 8;
                 player.GetDamage(DamageClass.Melee) += 0.08f;
-                player.moveSpeed += 0.2f;
+                player.moveSpeed += 0.3f;
 
                 player.lifeRegen += 2;
                 player.aggro += 300;

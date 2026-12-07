@@ -74,7 +74,9 @@ public sealed class ViperHelmet : ThoriumItem_ThrowerBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-
+        player.GetDamage(DamageClass.Throwing) += 0.3f;
+        player.GetThoriumPlayer().techPointsMax += 4;
+        player.ThrownCost50 = true;
     }
 
     public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -278,7 +280,9 @@ public sealed class ViperChestplate : ThoriumItem_ThrowerBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-
+        player.GetDamage(DamageClass.Throwing) += 0.15f;
+        player.ThrownVelocity += 0.3f;
+        player.GetAttackSpeed(DamageClass.Throwing) += 0.23f;
     }
 }
 
@@ -338,7 +342,9 @@ public sealed class ViperLegs : ThoriumItem_ThrowerBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-
+        player.GetDamage(DamageClass.Throwing) += 0.3f;
+        player.GetCritChance(DamageClass.Throwing) += 38f;
+        player.moveSpeed += 0.23f;
     }
 }
 

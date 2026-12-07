@@ -77,7 +77,11 @@ public sealed class SeraphimHelmet : ThoriumItem_HealerBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-
+        player.GetDamage(DamageClass.Generic) -= 0.3f;
+        player.GetDamage(ThoriumDamageBase<HealerDamage>.Instance) += 0.53f;
+        player.manaCost -= 0.3f;
+        player.GetThoriumPlayer().healBonus += 4;
+        player.statManaMax2 += 90;
     }
 
     public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -282,7 +286,10 @@ public sealed class SeraphimChestplate : ThoriumItem_HealerBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-        
+        player.GetDamage(DamageClass.Generic) -= 0.45f;
+        player.GetDamage(ThoriumDamageBase<HealerDamage>.Instance) += 0.75f;
+        player.manaCost -= 0.3f;
+        player.GetThoriumPlayer().healBonus += 5;
     }
 }
 
@@ -344,7 +351,11 @@ public sealed class SeraphimLegs : ThoriumItem_HealerBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-
+        player.GetDamage(DamageClass.Generic) -= 0.3f;
+        player.GetDamage(ThoriumDamageBase<HealerDamage>.Instance) += 0.53f;
+        player.manaCost -= 0.23f;
+        player.GetThoriumPlayer().healBonus += 4;
+        player.moveSpeed += 0.23f;
     }
 }
 
