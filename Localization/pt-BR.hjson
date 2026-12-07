@@ -1495,7 +1495,12 @@ Mods: {
 					6% de aumento na chance de acerto crítico sinfônico
 					Aumento de 15% na velocidade de movimento
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					15% increased symphonic damage
+					9% increased symphonic critical strike chance
+					23% increased movement speed
+					''' */
 			}
 
 			ViperChestplate: {
