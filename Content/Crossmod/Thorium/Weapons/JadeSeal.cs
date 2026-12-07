@@ -153,6 +153,9 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
             int num4 = (int)((EternalHorror.CanEternalHorrorExistInAWorld ? 600 : 300) * progress);
             Vector2 vector2 = new Vector2(projectile.Top.X, projectile.position.Y + (float)num4);
             int count = (int)(20 - 16 * progress);
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                count *= 2;
+            }
             for (int j = 0; j < count; j++) {
                 Vector2 vector3 = Main.rand.NextVector2Unit();
                 //if (!(Math.Abs(vector3.X) < 0.12f))
