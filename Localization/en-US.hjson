@@ -1840,6 +1840,7 @@ Mods: {
 				Bestiary: Mods.Consolaria.NPCs.EternalHorror.Bestiary
 
 				BossChecklistIntegration: {
+					EntryName: Emperor of Darkness
 					SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
 					DespawnMessage: Emperor of Darkness disappears back into the abyss!
 				}
