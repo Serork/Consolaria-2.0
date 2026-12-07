@@ -126,7 +126,7 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
 
     public sealed class SpineCracker_Scythe : ThoriumProjectile_ThrowerBase {
         public override Color? GetAlpha(Color lightColor) {
-            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(new Color(255, 255, 255, 200) * Projectile.Opacity, new Color(255, 255, 255, 200), 0.5f) : (new Color(255, 255, 255, 200) * Projectile.Opacity);
         }
 
         private float rotationTimer = (float)Math.PI;
@@ -219,8 +219,5 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
             => target.AddBuff(BuffID.ShadowFlame, 180);
-
-        public override Color? GetAlpha(Color lightColor)
-            => new Color(255, 255, 255, 200) * Projectile.Opacity;
     }
 }
