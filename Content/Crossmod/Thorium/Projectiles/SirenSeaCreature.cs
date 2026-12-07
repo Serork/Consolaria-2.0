@@ -112,9 +112,13 @@ public sealed class SirenSeaCreature : ThoriumProjectile_BardBase {
     }
 
     public override bool PreDraw(ref Color lightColor) {
-        Projectile.QuickDrawShadowTrails(lightColor * 4f * Projectile.Opacity, 0.5f, 1);
-        Projectile.QuickDrawAnimated(lightColor * 4f * Projectile.Opacity);
+        Projectile.QuickDrawShadowTrails(Projectile.GetAlpha(lightColor) * 4f * Projectile.Opacity, 0.5f, 1);
+        Projectile.QuickDrawAnimated(Projectile.GetAlpha(lightColor) * 4f * Projectile.Opacity);
 
         return false;
+    }
+
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
     }
 }
