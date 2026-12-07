@@ -1944,6 +1944,11 @@ Mods: {
 			EternalHorror: {
 				// DisplayName: Emperor of Darkness
 				// Bestiary: Mods.Consolaria.NPCs.EternalHorror.Bestiary
+
+				BossChecklistIntegration: {
+					// SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
+					// DespawnMessage: Emperor of Darkness disappears back into the abyss!
+				}
 			}
 
 			EternalServant: {
@@ -2173,6 +2178,11 @@ Mods: {
 			TurkorKillAchievement: {
 				FriendlyName: Pavo Asado Kentucky
 				Description: Derrota a Turkor el Malagradecido, la ardiente mostruosidad de la acción de gracias.
+			}
+
+			EmperorOfDarknessKillAchievement: {
+				// FriendlyName: Emperor Of Darkness Kill Achievement
+				// Description: Mods.Consolaria.Achievements.EmperorOfDarknessKillAchievement.Description
 			}
 		}
 

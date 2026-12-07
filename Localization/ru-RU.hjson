@@ -1835,6 +1835,11 @@ Mods: {
 			EternalHorror: {
 				// DisplayName: Emperor of Darkness
 				// Bestiary: Mods.Consolaria.NPCs.EternalHorror.Bestiary
+
+				BossChecklistIntegration: {
+					// SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
+					// DespawnMessage: Emperor of Darkness disappears back into the abyss!
+				}
 			}
 
 			EternalServant: {
@@ -2056,6 +2061,11 @@ Mods: {
 			TurkorKillAchievement: {
 				FriendlyName: Индейка - и точка
 				Description: Одержать победу над Индейкором Неблагодарным - пылающим чудищем Дня Благодарения.
+			}
+
+			EmperorOfDarknessKillAchievement: {
+				// FriendlyName: Emperor Of Darkness Kill Achievement
+				// Description: Mods.Consolaria.Achievements.EmperorOfDarknessKillAchievement.Description
 			}
 		}
 

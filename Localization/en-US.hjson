@@ -1838,6 +1838,11 @@ Mods: {
 			EternalHorror: {
 				DisplayName: Emperor of Darkness
 				Bestiary: Mods.Consolaria.NPCs.EternalHorror.Bestiary
+
+				BossChecklistIntegration: {
+					SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
+					DespawnMessage: Emperor of Darkness disappears back into the abyss!
+				}
 			}
 
 			EternalServant: {
@@ -2067,6 +2072,11 @@ Mods: {
 			TurkorKillAchievement: {
 				FriendlyName: Kentucky Fried Turkey
 				Description: Defeat Turkor the Ungrateful, the burning Thanksgiving monstrosity.
+			}
+
+			EmperorOfDarknessKillAchievement: {
+				FriendlyName: Emperor Of Darkness Kill Achievement
+				Description: Mods.Consolaria.Achievements.EmperorOfDarknessKillAchievement.Description
 			}
 		}
 
