@@ -55,6 +55,7 @@ Contributors:
 [*][b]HenryChe, htoya23, alinahvoshch[/b] - Russian localization
 [*][b]Auraz, Ningunomas[/b] - Spanish localization
 [*][b]KaffaZ[/b] - Brazilian Portuguese localization
+[*][b]shekel[/b] - Ocram's true form sprite
 [/list]
 
 [h1]Links[/h1]
