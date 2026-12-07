@@ -10,7 +10,7 @@ namespace Consolaria.Content.Items.Vanity.Developer;
 [AutoloadEquip(EquipType.Body)]
 sealed class Has2rJacket : ModItem {
     public override void SetStaticDefaults() {
-        ItemID.Sets.Deprecated[Type] = true;
+        ItemID.Sets.ItemsThatShouldNotBeInInventory[Item.type] = true;
 
         ArmorIDs.Body.Sets.HidesHands[Item.bodySlot] = false;
         CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;

@@ -129,6 +129,8 @@ sealed class EldritchRing : ModItem {
     }
 
     public override void SetStaticDefaults() {
+        ItemID.Sets.ItemsThatShouldNotBeInInventory[Item.type] = true;
+
         Item.ResearchUnlockCount = 1;
 
         ArmorIDs.Wing.Sets.Stats[_wingsSlot] = new WingStats(150, 7f);

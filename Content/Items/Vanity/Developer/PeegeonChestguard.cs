@@ -10,7 +10,7 @@ namespace Consolaria.Content.Items.Vanity.Developer;
 [AutoloadEquip(EquipType.Body)]
 sealed class PeegeonChestguard : ModItem {
     public override void SetStaticDefaults() {
-        ItemID.Sets.Deprecated[Type] = true;
+        ItemID.Sets.ItemsThatShouldNotBeInInventory[Item.type] = true;
 
         //DisplayName.SetDefault("Peegeon's Chestguard");
         //Tooltip.SetDefault("'Great for impersonating RoA devs?' Sure!");
