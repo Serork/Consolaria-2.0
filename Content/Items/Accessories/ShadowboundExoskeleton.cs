@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
+using Terraria.GameContent.Prefixes;
 using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.Localization;
@@ -18,6 +19,23 @@ namespace Consolaria.Content.Items.Accessories {
         public override LocalizedText Tooltip 
             => base.Tooltip.WithFormatArgs(ItemMeleeDamage, Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.DOWN" : "Key.UP"));
 
+        public override void Load() {
+            On_Item.GetPrefixCategories += On_Item_GetPrefixCategories;
+        }
+
+        private List<PrefixCategory> On_Item_GetPrefixCategories(On_Item.orig_GetPrefixCategories orig, Item self) {
+            List<PrefixCategory> result = orig(self);
+            if (self.type == ModContent.ItemType<ShadowboundExoskeleton>()) {
+                result.Clear();
+                result.Add(PrefixCategory.Accessory);
+            }
+            return result;
+        }
+
+        public override void SetStaticDefaults() {
+
+        }
+
         public override void SetDefaults() {
             int width = 30; int height = width;
             Item.Size = new Vector2(width, height);
@@ -26,7 +44,6 @@ namespace Consolaria.Content.Items.Accessories {
             Item.rare = ItemRarityID.Lime;
 
             Item.expert = true;
-            Item.accessory = true;
 
             Item.DamageType = DamageClass.Melee;
             Item.damage = ItemMeleeDamage;
@@ -42,6 +59,8 @@ namespace Consolaria.Content.Items.Accessories {
 
                 Item.value = Item.sellPrice(gold: 12);
             }
+
+            Item.accessory = true;
         }
 
         //public override void ModifyTooltips(List<TooltipLine> tooltips) {
