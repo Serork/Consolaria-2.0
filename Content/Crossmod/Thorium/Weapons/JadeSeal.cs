@@ -59,7 +59,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
 
     public override void SetHealerValues(ref bool IsDarkHealer, ref HealType healType, ref int healAmount, ref bool healDisplay, ref bool isAHealerTool) {
         healType = HealType.AllyAndPlayer;
-        healAmount = 2;
+        healAmount = EternalHorror.CanEternalHorrorExistInAWorld ? 4 : 2;
         healDisplay = true;
         isAHealerTool = true;
     }
@@ -240,7 +240,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
             float healTime = EternalHorror.CanEternalHorrorExistInAWorld ? 15f : 30f;
             if (++HealTime > healTime) {
                 int radius = EternalHorror.CanEternalHorrorExistInAWorld ? 250 : 125;
-                Projectile.ThoriumHeal(2, radius, onHealEffects: true, bonusHealing: true, delegate {
+                Projectile.ThoriumHeal(EternalHorror.CanEternalHorrorExistInAWorld ? 4 : 2, radius, onHealEffects: true, bonusHealing: true, delegate {
                     SoundEngine.PlaySound(in SoundID.Item85, Projectile.position);
                 }, null, -1, ignoreHealer: false);
                 HealTime = 0f;
