@@ -1,4 +1,5 @@
-﻿using Consolaria.Content.Projectiles.Enemies;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Consolaria.Content.Projectiles.Enemies;
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -23,6 +24,14 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
 
         Item.SetWeaponValues(98, 6f, 10);
         Item.SetDefaultsToUsable(ItemUseStyleID.Swing, 36, showItemOnUse: false, autoReuse: true, useSound: SoundID.Item19);
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<SpineCracker>(Item);
     }
 
     public override void SetThrowerValues(ref bool isThrowerNon, ref bool IsThrowerNeedle, ref bool IsThrowerTomahawk, ref bool IsThrowerCaltrop) {

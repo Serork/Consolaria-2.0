@@ -1,6 +1,6 @@
 ﻿using Consolaria.Content.Crossmod.Thorium.Buffs;
 using Consolaria.Content.Crossmod.Thorium.Dusts;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -35,6 +35,14 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
         Item.SetDefaultsToUsable(ItemUseStyleID.Shoot, 50, useSound: SoundID.Item82 with { Pitch = 0.5f });
 
         Item.mana = 100;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<JadeSeal>(Item);
     }
 
     public override bool AltFunctionUse(Player player) => true;

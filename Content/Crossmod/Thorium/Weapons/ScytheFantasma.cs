@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.Crossmod.Thorium.Armor;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.Audio;
@@ -19,6 +21,14 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
         Item.SetShootableValues<ScytheFantasma_Use>();
 
         Item.SetWeaponValues(64, 7f);
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<ScytheFantasma>(Item);
     }
 
     public override void SetScytheValues(ref int scytheSoulCharge) {

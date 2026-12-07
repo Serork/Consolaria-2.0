@@ -1,5 +1,5 @@
 ﻿using Consolaria.Content.Crossmod.Thorium.Dusts;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using System;
@@ -40,6 +40,14 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
         Item.reuseDelay = 2;
 
         InspirationCost = 1;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<Omunikodo>(Item);
     }
 
     public override void BardUseAnimation(Player player) {
