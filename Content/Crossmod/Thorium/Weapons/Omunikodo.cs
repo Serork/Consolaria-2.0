@@ -17,6 +17,10 @@ using ThoriumMod.Sounds;
 namespace Consolaria.Content.Crossmod.Thorium.Weapons;
 
 public sealed class Omunikodo : ThoriumItem_BardBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override BardInstrumentType InstrumentType => BardInstrumentType.Electronic;
 
     public override void SetStaticDefaults() {

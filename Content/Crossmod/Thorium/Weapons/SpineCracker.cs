@@ -14,6 +14,10 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Crossmod.Thorium.Weapons;
 
 public sealed class SpineCracker : ThoriumItem_ThrowerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() => Item.ResearchUnlockCount = 1;
 
     public override void SetThrowerDefaults() {
@@ -39,6 +43,10 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
     }
 
     public sealed class SpineCracker_Throw : ThoriumProjectile_TomahawkBase {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override string Texture => Helper.GetItemTexturePath<SpineCracker>();
 
         public override float VelocityMultiplier => 0.975f;
@@ -117,6 +125,10 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
     }
 
     public sealed class SpineCracker_Scythe : ThoriumProjectile_ThrowerBase {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         private float rotationTimer = (float)Math.PI;
 
         public override string Texture => Helper.GetProjectileTexturePath<OcramScythe>();

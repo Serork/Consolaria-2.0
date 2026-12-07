@@ -1,4 +1,5 @@
 ﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Enums;
@@ -9,6 +10,10 @@ namespace Consolaria.Content.Crossmod.Thorium.Armor;
 
 [AutoloadEquip(EquipType.Head)]
 public sealed class OldViperHelmet : ThoriumItem_ThrowerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<ViperHelmet>();
@@ -73,6 +78,10 @@ public sealed class OldViperHelmet : ThoriumItem_ThrowerBase {
 
 [AutoloadEquip(EquipType.Body)]
 public sealed class OldViperChestplate : ThoriumItem_ThrowerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<ViperChestplate>();
@@ -117,6 +126,10 @@ public sealed class OldViperChestplate : ThoriumItem_ThrowerBase {
 
 [AutoloadEquip(EquipType.Legs)]
 public sealed class OldViperLegs : ThoriumItem_ThrowerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<ViperLegs>();

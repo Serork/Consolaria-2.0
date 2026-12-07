@@ -20,6 +20,10 @@ using ThoriumMod.Items;
 namespace Consolaria.Content.Crossmod.Thorium.Weapons;
 
 public sealed class JadeSeal : ThoriumItem_HealerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
 
@@ -93,6 +97,10 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
     }
 
     public sealed class JadeSeal_Lamp : ThoriumProjectile_HealerBase {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         private static Asset<Texture2D> _glowTexture = null;
 
         public override void SetStaticDefaults() {
@@ -182,7 +190,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
         }
 
         public override bool PreDraw(ref Color lightColor) {
-            Projectile.QuickDrawAnimated(lightColor * Projectile.Opacity);
+            Projectile.QuickDrawAnimated(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
             Projectile.QuickDrawAnimated(Color.White.MultiplyAlpha(0.5f) * 0.375f * Projectile.Opacity, texture: _glowTexture.Value);
 
             return false;
@@ -190,6 +198,10 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
     }
 
     public sealed class JadeSeal_GoldenLamp : ThoriumProjectile_HealerBase {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         private static Asset<Texture2D> _glowTexture = null;
 
         private Vector2 _mousePosition;
@@ -250,7 +262,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
         }
 
         public override bool PreDraw(ref Color lightColor) {
-            Projectile.QuickDrawAnimated(lightColor * Projectile.Opacity);
+            Projectile.QuickDrawAnimated(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
             Projectile.QuickDrawAnimated(Color.White.MultiplyAlpha(0.5f) * 0.375f * Projectile.Opacity, texture: _glowTexture.Value);
 
             return false;

@@ -15,6 +15,10 @@ namespace Consolaria.Content.Crossmod.Thorium.Armor;
 
 [AutoloadEquip(EquipType.Head)]
 public sealed class SeraphimHelmet : ThoriumItem_HealerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public static LocalizedText SetBonusText {
         get; private set;
     }
@@ -221,6 +225,10 @@ public sealed class SeraphimHelmet : ThoriumItem_HealerBase {
 
 [AutoloadEquip(EquipType.Body)]
 public sealed class SeraphimChestplate : ThoriumItem_HealerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OldSeraphimChestplate>();
@@ -276,6 +284,10 @@ public sealed class SeraphimChestplate : ThoriumItem_HealerBase {
 
 [AutoloadEquip(EquipType.Legs)]
 public sealed class SeraphimLegs : ThoriumItem_HealerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OldSeraphimLegs>();

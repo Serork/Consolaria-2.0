@@ -12,6 +12,10 @@ using ThoriumMod;
 namespace Consolaria.Content.Crossmod.Thorium.Weapons;
 
 public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetScytheStaticDefaults() => Item.ResearchUnlockCount = 1;
 
     public override void SetScytheDefaults() {
@@ -20,10 +24,16 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
         Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(gold: 5));
         Item.SetShootableValues<ScytheFantasma_Use>();
 
-        Item.SetWeaponValues(64, 7f);
+        Item.SetWeaponValues(64, 6f);
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.damage = 192;
+
+            Item.crit = 20;
+
+            Item.knockBack = 7f;
 
             Item.value = Item.sellPrice(gold: 15);
         }
@@ -38,6 +48,10 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
     }
 
     public sealed class ScytheFantasma_Use : ThoriumProjectile_ScytheBase {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override void SetScytheDefaults() {
             Projectile.SetSizeValues(164, 156);
         }
@@ -95,17 +109,21 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
         }
 
         public override void SafeOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
+            //if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+            //    return;
+            //}
 
-            TryToSpawnSpirit(target);
+            //if (!target.CanBeChasedBy()) {
+            //    return;
+            //}
+
+            //TryToSpawnSpirit(target);
         }
 
         public override void OnFirstHit(NPC target, NPC.HitInfo hit, int damageDone) {
-            if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                return;
-            }
+            //if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            //    return;
+            //}
 
             if (!target.CanBeChasedBy()) {
                 return;
@@ -238,7 +256,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             }
 
             Projectile.localAI[0]++;
-            Helper.InertiaMoveTowards(ref Projectile.velocity, Projectile.Center, Target.Center, 10f * (EternalHorror.CanEternalHorrorExistInAWorld ? 2f : 1f), Helper.Clamp01(Projectile.localAI[0] / 60f) * 10f);
+            Helper.InertiaMoveTowards(ref Projectile.velocity, Projectile.Center, Target.Center, 10f, Helper.Clamp01(Projectile.localAI[0] / 60f) * 10f * (EternalHorror.CanEternalHorrorExistInAWorld ? 3f : 1f));
 
             //Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.velocity.ToRotation() - MathHelper.PiOver2, 0.25f);
             Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.AngleTo(Target.Center) - MathHelper.PiOver2, 0.1f);
