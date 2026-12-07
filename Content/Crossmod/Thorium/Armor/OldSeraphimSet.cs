@@ -1,4 +1,6 @@
-﻿using Terraria;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using System.Collections.Generic;
+using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -19,10 +21,33 @@ public sealed class OldSeraphimHelmet : ThoriumItem_HealerBase {
 
         int defense = 16;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void ModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSeraphimHelmet>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SeraphimHelmet.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SeraphimHelmet.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SeraphimHelmet.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimHelmet>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimHelmet>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimHelmet>(Item);
     }
 
     public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -35,7 +60,15 @@ public sealed class OldSeraphimHelmet : ThoriumItem_HealerBase {
         player.GetModPlayer<ThoriumPlayer_Consolaria>().IsSeraphimSetBonusActive = true;
     }
 
-    public override void ArmorSetShadows(Player player) => player.armorEffectDrawShadow = true;
+    public override void ArmorSetShadows(Player player) {
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            player.armorEffectDrawShadow = true;
+            player.armorEffectDrawOutlines = true;
+        }
+        else {
+            player.armorEffectDrawShadow = true;
+        }
+    }
 }
 
 [AutoloadEquip(EquipType.Body)]
@@ -52,10 +85,33 @@ public sealed class OldSeraphimChestplate : ThoriumItem_HealerBase {
 
         int defense = 22;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void ModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSeraphimChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SeraphimChestplate.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SeraphimChestplate.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SeraphimChestplate.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimChestplate>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimChestplate>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimChestplate>(Item);
     }
 }
 
@@ -73,10 +129,33 @@ public sealed class OldSeraphimLegs : ThoriumItem_HealerBase {
 
         int defense = 18;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void ModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSeraphimLegs>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SeraphimLegs.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SeraphimLegs.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SeraphimLegs.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimLegs>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimLegs>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSeraphimLegs>(Item);
     }
 }
 

@@ -1,7 +1,7 @@
 ﻿using Consolaria.Content.Crossmod.Thorium.Projectiles;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using System;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
@@ -27,10 +27,33 @@ public sealed class OldSirenHelmet : ThoriumItem_BardBase {
 
         int defense = 18;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void BardModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenHelmet>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SirenHelmet.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SirenHelmet.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SirenHelmet.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
     }
 
     public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -127,7 +150,15 @@ public sealed class OldSirenHelmet : ThoriumItem_BardBase {
         duration = 300;
     }
 
-    public override void ArmorSetShadows(Player player) => player.armorEffectDrawOutlines = true;
+    public override void ArmorSetShadows(Player player) {
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            player.armorEffectDrawShadowLokis = true;
+            player.armorEffectDrawOutlines = true;
+        }
+        else {
+            player.armorEffectDrawOutlines = true;
+        }
+    }
 }
 
 [AutoloadEquip(EquipType.Body)]
@@ -144,10 +175,33 @@ public sealed class OldSirenChestplate : ThoriumItem_BardBase {
 
         int defense = 20;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void BardModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SirenChestplate.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SirenChestplate.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SirenChestplate.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
     }
 }
 
@@ -165,10 +219,33 @@ public sealed class OldSirenLegs : ThoriumItem_BardBase {
 
         int defense = 18;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void BardModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenLegs>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SirenLegs.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SirenLegs.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SirenLegs.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
     }
 }
 

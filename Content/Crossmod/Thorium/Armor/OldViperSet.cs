@@ -1,4 +1,6 @@
-﻿using Terraria;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using System.Collections.Generic;
+using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -19,10 +21,33 @@ public sealed class OldViperHelmet : ThoriumItem_ThrowerBase {
 
         int defense = 15;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void ModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldViperHelmet>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        ViperHelmet.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            ViperHelmet.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            ViperHelmet.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperHelmet>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperHelmet>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperHelmet>(Item);
     }
 
     public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -35,7 +60,15 @@ public sealed class OldViperHelmet : ThoriumItem_ThrowerBase {
         player.GetModPlayer<ThoriumPlayer_Consolaria>().IsViperSetBonusActive = true;
     }
 
-    public override void ArmorSetShadows(Player player) => player.armorEffectDrawOutlinesForbidden = true;
+    public override void ArmorSetShadows(Player player) {
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            player.armorEffectDrawShadow = true;
+            player.armorEffectDrawOutlinesForbidden = true;
+        }
+        else {
+            player.armorEffectDrawOutlinesForbidden = true;
+        }
+    }
 }
 
 [AutoloadEquip(EquipType.Body)]
@@ -52,10 +85,33 @@ public sealed class OldViperChestplate : ThoriumItem_ThrowerBase {
 
         int defense = 22;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void ModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldViperChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        ViperChestplate.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            ViperChestplate.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            ViperChestplate.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperChestplate>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperChestplate>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperChestplate>(Item);
     }
 }
 
@@ -73,10 +129,33 @@ public sealed class OldViperLegs : ThoriumItem_ThrowerBase {
 
         int defense = 18;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+        }
+    }
+
+    public override void ModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldViperLegs>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        ViperLegs.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            ViperLegs.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            ViperLegs.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperLegs>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperLegs>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldViperLegs>(Item);
     }
 }
 

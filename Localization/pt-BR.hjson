@@ -1349,6 +1349,7 @@ Mods: {
 					Custo de mana reduzido em 20%
 					Healing spells will heal an additional 3 life
 					'''
+				// Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
 			}
 
 			OldSeraphimHelmet: {
@@ -1361,6 +1362,7 @@ Mods: {
 					Mana máxima aumentada em 60
 					Feitiços de cura curarão 2 pontos de vida adicionais
 					'''
+				// Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
 			}
 
 			OldSeraphimLegs: {
@@ -1373,6 +1375,7 @@ Mods: {
 					Feitiços de cura curarão 2 pontos de vida adicionais
 					Velocidade de movimento aumentada em 15%
 					'''
+				// Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
 			}
 
 			OldSirenChestplate: {
@@ -1383,6 +1386,7 @@ Mods: {
 					Aumenta em 10% a probabilidade de surgirem notas de inspiração.
 					Aumenta a duração dos seus empoderamentos sinfônicos em 6 segundos.
 					'''
+				// Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
 			}
 
 			OldSirenHelmet: {
@@ -1393,6 +1397,7 @@ Mods: {
 					4% de aumento na chance de acerto crítico sinfônico
 					Aumenta a taxa de regeneração de inspiração em 20%.
 					'''
+				// Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
 			}
 
 			OldSirenLegs: {
@@ -1403,6 +1408,7 @@ Mods: {
 					6% de aumento na chance de acerto crítico sinfônico
 					Aumento de 15% na velocidade de movimento
 					'''
+				// Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
 			}
 
 			OldViperChestplate: {
@@ -1413,6 +1419,7 @@ Mods: {
 					Aumento de 20% na velocidade de arremesso
 					Aumento de 15% na velocidade de arremesso
 					'''
+				// Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
 			}
 
 			OldViperHelmet: {
@@ -1423,6 +1430,7 @@ Mods: {
 					33% de chance de não consumir itens arremessados
 					Aumenta sua pontuação técnica máxima em 2.
 					'''
+				// Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
 			}
 
 			OldViperLegs: {
@@ -1433,6 +1441,7 @@ Mods: {
 					25% de aumento na chance de acerto crítico ao arremessar
 					Aumento de 15% na velocidade de movimento
 					'''
+				// Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
 			}
 
 			SeraphimChestplate: {
@@ -1444,6 +1453,7 @@ Mods: {
 					Redução de 20% no custo de mana
 					Feitiços de cura curarão 3 pontos de vida adicionais.
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SeraphimHelmet: {
@@ -1456,6 +1466,7 @@ Mods: {
 					Mana máxima aumentada em 60
 					Feitiços de cura curarão 2 pontos de vida adicionais.
 					'''
+				// Tooltip_Legendary: test
 				SetBonus: Ao pressionar a tecla de habilidade da armadura, você ativará o Abranger Angélico, que concede voo infinito e cura aliados ao toque por 4 segundos
 			}
 
@@ -1469,6 +1480,7 @@ Mods: {
 					Feitiços de cura curarão 2 pontos de vida adicionais.
 					Aumento de 15% na velocidade de movimento
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SirenChestplate: {
@@ -1479,6 +1491,7 @@ Mods: {
 					Aumenta em 10% a probabilidade de surgirem notas de inspiração
 					Aumenta a duração dos seus empoderamentos sinfônicos em 6 segundos
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SirenHelmet: {
@@ -1489,6 +1502,7 @@ Mods: {
 					4% de aumento na chance de acerto crítico sinfônico
 					Aumenta a taxa de regeneração da inspiração em 20%.
 					'''
+				// Tooltip_Legendary: test
 				SetBonus: Ao atingir um inimigo com dano sinfônico, ocasionalmente uma criatura marinha é invocada para conceder um fortalecimento aos aliados próximos
 			}
 
@@ -1500,6 +1514,7 @@ Mods: {
 					6% de aumento na chance de acerto crítico sinfônico
 					Aumento de 15% na velocidade de movimento
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ViperChestplate: {
@@ -1510,6 +1525,7 @@ Mods: {
 					Aumento de 20% na velocidade de arremesso
 					Aumento de 15% na velocidade de arremesso
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ViperHelmet: {
@@ -1520,6 +1536,7 @@ Mods: {
 					33% de chance de não consumir itens arremessados
 					Aumenta sua pontuação máxima de técnica em 2
 					'''
+				// Tooltip_Legendary: test
 				SetBonus:
 					'''
 					O dano de arremesso tem 10% de chance de envenenar os inimigos
@@ -1535,6 +1552,7 @@ Mods: {
 					25% de aumento na chance de acerto crítico ao arremessar
 					Aumento de 15% na velocidade de movimento
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ScytheFantasma: {

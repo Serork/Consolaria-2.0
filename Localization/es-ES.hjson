@@ -1364,6 +1364,7 @@ Mods: {
 					20% de coste de maná disminuido
 					Los hechizos de curación curarán 3 de vida adicionales
 					'''
+				// Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
 			}
 
 			OldSeraphimHelmet: {
@@ -1376,6 +1377,7 @@ Mods: {
 					Maná máximo aumentado en 60
 					Los hechizos de curación curarán 2 de vida adicionales
 					'''
+				// Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
 			}
 
 			OldSeraphimLegs: {
@@ -1388,6 +1390,7 @@ Mods: {
 					Los hechizos de curación curarán 2 de vida adicionales
 					15% de velocidad de movimiento aumentada
 					'''
+				// Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
 			}
 
 			OldSirenChestplate: {
@@ -1398,6 +1401,7 @@ Mods: {
 					Incrementa la probabilidad de que caigan notas de inspiración en un 10%
 					Incrementa la duración de tus potenciadores sinfónicos en 6 segundos
 					'''
+				// Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
 			}
 
 			OldSirenHelmet: {
@@ -1408,6 +1412,7 @@ Mods: {
 					4% de probabilidad de ataque crítico sinfónico aumentada
 					Incrementa la tasa de regeneración de inspiración en un 20%
 					'''
+				// Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
 			}
 
 			OldSirenLegs: {
@@ -1418,6 +1423,7 @@ Mods: {
 					6% de probabilidad de ataque crítico sinfónico aumentada
 					15% de velocidad de movimiento aumentada
 					'''
+				// Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
 			}
 
 			OldViperChestplate: {
@@ -1428,6 +1434,7 @@ Mods: {
 					20% de velocidad de lanzamiento aumentada
 					15% de velocidad de arrojo aumentada
 					'''
+				// Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
 			}
 
 			OldViperHelmet: {
@@ -1438,6 +1445,7 @@ Mods: {
 					33% de probabilidad de no consumir objetos lanzados
 					Incrementa tus puntos de técnica máximos en 2
 					'''
+				// Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
 			}
 
 			OldViperLegs: {
@@ -1448,6 +1456,7 @@ Mods: {
 					25% de probabilidad de ataque crítico de lanzamiento aumentada
 					15% de velocidad de movimiento aumentada
 					'''
+				// Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
 			}
 
 			SeraphimChestplate: {
@@ -1459,6 +1468,7 @@ Mods: {
 					20% de coste de maná disminuido
 					Los hechizos de curación curarán 3 de vida adicionales
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SeraphimHelmet: {
@@ -1471,6 +1481,7 @@ Mods: {
 					Maná máximo aumentado en 60
 					Los hechizos de curación curarán 2 de vida adicionales
 					'''
+				// Tooltip_Legendary: test
 				SetBonus: Presionar la tecla de Habilidad de Armadura activará Abrazo Angélical, otorgando vuelo infinito y curando a los aliados al tocarlos durante 4 segundos
 			}
 
@@ -1484,6 +1495,7 @@ Mods: {
 					Los hechizos de curación curarán 2 de vida adicionales
 					15% de velocidad de movimiento aumentada
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SirenChestplate: {
@@ -1494,6 +1506,7 @@ Mods: {
 					Incrementa la probabilidad de que caigan notas de inspiración en un 10%
 					Incrementa la duración de tus potenciadores sinfónicos en 6 segundos
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SirenHelmet: {
@@ -1504,6 +1517,7 @@ Mods: {
 					4% de probabilidad de ataque crítico sinfónico aumentada
 					Incrementa la tasa de regeneración de inspiración en un 20%
 					'''
+				// Tooltip_Legendary: test
 				SetBonus: Golpear a un enemigo con daño sinfónico ocasionalmente invoca a una criatura marina para otorgar un potenciador a los aliados cercanos
 			}
 
@@ -1515,6 +1529,7 @@ Mods: {
 					6% de probabilidad de ataque crítico sinfónico aumentada
 					15% de velocidad de movimiento aumentada
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ViperChestplate: {
@@ -1525,6 +1540,7 @@ Mods: {
 					20% de velocidad de lanzamiento aumentada
 					15% de velocidad de arrojo aumentada
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ViperHelmet: {
@@ -1535,6 +1551,7 @@ Mods: {
 					33% de probabilidad de no consumir objetos lanzados
 					Incrementa tus puntos de técnica máximos en 2
 					'''
+				// Tooltip_Legendary: test
 				SetBonus:
 					'''
 					El daño de lanzamiento tiene un 10% de probabilidad de envenenar a los enemigos
@@ -1550,6 +1567,7 @@ Mods: {
 					25% de probabilidad de ataque crítico de lanzamiento aumentada
 					15% de velocidad de movimiento aumentada
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ScytheFantasma: {

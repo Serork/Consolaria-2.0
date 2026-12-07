@@ -1299,46 +1299,55 @@ Mods: {
 			OldSeraphimChestplate: {
 				DisplayName: Древнее одеяние серафима
 				Tooltip: "{$Items.SeraphimChestplate.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
 			}
 
 			OldSeraphimHelmet: {
 				DisplayName: Древний шлем серафима
 				Tooltip: "{$Items.SeraphimHelmet.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
 			}
 
 			OldSeraphimLegs: {
 				DisplayName: Древние ботфорты серафима
 				Tooltip: "{$Items.SeraphimLegs.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
 			}
 
 			OldSirenChestplate: {
 				DisplayName: Древний нагрудник сирены
 				Tooltip: "{$Items.SirenChestplate.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
 			}
 
 			OldSirenHelmet: {
 				DisplayName: Древний головной убор сирены
 				Tooltip: "{$Items.SirenHelmet.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
 			}
 
 			OldSirenLegs: {
 				DisplayName: Древний хвост сирены
 				Tooltip: "{$Items.SirenLegs.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
 			}
 
 			OldViperChestplate: {
 				DisplayName: Древняя рубашка гадюки
 				Tooltip: "{$Items.ViperChestplate.Tooltip}"
+				// Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
 			}
 
 			OldViperHelmet: {
 				DisplayName: Древний шлем гадюки
 				Tooltip: "{$Items.ViperHelmet.Tooltip}"
+				// Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
 			}
 
 			OldViperLegs: {
 				DisplayName: Древние штаны гадюки
 				Tooltip: "{$Items.ViperLegs.Tooltip}"
+				// Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
 			}
 
 			SeraphimChestplate: {
@@ -1350,6 +1359,7 @@ Mods: {
 					Уменьшает расход маны на 20%
 					Исцеляющие заклинания восстанавливают дополнительно 3 ед. здоровья
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SeraphimHelmet: {
@@ -1362,6 +1372,7 @@ Mods: {
 					Увеличивает максимальный запас маны на 60 
 					Исцеляющие заклинания восстанавливают дополнительно 2 ед. здоровья
 					'''
+				// Tooltip_Legendary: test
 				SetBonus: Нажатие клавиши «{$Mods.ThoriumMod.Keybinds.ArmorAbility.DisplayName}» активирует «Ангельские объятия», даруя бесконечный полёт с исцелением союзников при касании на 4 секунды
 			}
 
@@ -1375,6 +1386,7 @@ Mods: {
 					Исцеляющие заклинания восстанавливают дополнительно 2 ед. здоровья
 					Увеличивает скорость передвижения на 15%
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SirenChestplate: {
@@ -1385,6 +1397,7 @@ Mods: {
 					Увеличивает шанс выпадения нот вдохновения на 10% 
 					Увеличивает продолжительность симфонических усилений на 6 секунд
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			SirenHelmet: {
@@ -1395,6 +1408,7 @@ Mods: {
 					Увеличивает симфонический шанс критического удара на 4% 
 					Увеличивает скорость восстановления вдохновения на 20%
 					'''
+				// Tooltip_Legendary: test
 				SetBonus: Нанесение симфонического урона иногда призывает морское существо, дающее усиление ближайшим союзникам
 			}
 
@@ -1406,6 +1420,7 @@ Mods: {
 					Увеличивает симфонический шанс критического удара на 6% 
 					Увеличивает скорость передвижения на 15%
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ViperChestplate: {
@@ -1416,6 +1431,7 @@ Mods: {
 					Увеличивает скорость метательных снарядов на 20% 
 					Увеличивает метательную скорость атаки на 15% 
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ViperHelmet: {
@@ -1426,6 +1442,7 @@ Mods: {
 					Даёт 33% шанс не использовать метательный предмет 
 					Увеличивает максимальное число очков техники на 2
 					'''
+				// Tooltip_Legendary: test
 				SetBonus:
 					'''
 					Нанесение метательного урона с 10% шансом может наложить дебафф «{$BuffName.Poisoned}»
@@ -1441,6 +1458,7 @@ Mods: {
 					Увеличивает метательный шанс критического удара на 25% 
 					Увеличивает скорость передвижения на 15%
 					'''
+				// Tooltip_Legendary: test
 			}
 
 			ScytheFantasma: {
