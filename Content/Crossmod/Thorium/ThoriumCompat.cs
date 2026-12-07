@@ -90,7 +90,7 @@ public sealed class ThoriumNPC_Consolaria : GlobalNPC {
 [ExtendsFromMod(ThoriumCompat.THORIUMMODNAME)]
 [JITWhenModsEnabled(ThoriumCompat.THORIUMMODNAME)]
 public sealed class ThoriumPlayer_Consolaria : ModPlayer {
-    private static ushort SIRENSPAWNSEACREATURECOOLDOWN => Helper.SecondsToFrames(5);
+    private static ushort SIRENSPAWNSEACREATURECOOLDOWN => Helper.SecondsToFrames(EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 5);
     private static ushort SERAPHIMEFFECTTIME => Helper.SecondsToFrames(EternalHorror.CanEternalHorrorExistInAWorld ? 12 : 4);
     private static ushort SERAPHIMEFFECTCOOLDOWN => Helper.SecondsToFrames(EternalHorror.CanEternalHorrorExistInAWorld ? 10 : 30);
     private static float SERAPHIMMOVESPEEDBOOSTMODIFIER => EternalHorror.CanEternalHorrorExistInAWorld ? 4f : 2f;

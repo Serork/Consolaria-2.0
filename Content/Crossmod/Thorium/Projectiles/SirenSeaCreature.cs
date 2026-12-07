@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.Audio;
@@ -36,6 +37,10 @@ public sealed class SirenSeaCreature : ThoriumProjectile_BardBase {
         Projectile.Opacity = 0f;
 
         Projectile.timeLeft = TIMELEFT;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Projectile.extraUpdates = 1;
+        }
     }
 
     public override bool? CanCutTiles() => false;

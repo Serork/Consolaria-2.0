@@ -1450,11 +1450,16 @@ Mods: {
 				DisplayName: Siren Tail
 				Tooltip:
 					'''
+					10% increased symphonic damage
+					6% increased symphonic critical strike chance
+					15% increased movement speed
+					'''
+				Tooltip_Legendary:
+					'''
 					15% increased symphonic damage
 					9% increased symphonic critical strike chance
 					23% increased movement speed
 					'''
-				Tooltip_Legendary: test
 			}
 
 			ViperChestplate: {

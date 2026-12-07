@@ -239,7 +239,7 @@ public sealed class SirenHelmet : ThoriumItem_BardBase {
         player.GetModPlayer<ThoriumPlayer_Consolaria>().IsSirenSetBonusActive = true;
 
         ThoriumPlayer thoriumPlayer = player.GetThoriumPlayer();
-        thoriumPlayer.setCyberPunk = true;
+        //thoriumPlayer.setCyberPunk = true;
         ApplyEmpowerments(player);
         Player player2 = player;
         if (Main.netMode == 1) {
@@ -284,7 +284,7 @@ public sealed class SirenHelmet : ThoriumItem_BardBase {
     }
 
     public override void ModifyEmpowermentPool(Player player, Player target, EmpowermentPool empPool) {
-        byte level = Convert.ToByte(1);
+        byte level = Convert.ToByte(EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1);
         foreach (Projectile projectile in Main.ActiveProjectiles) {
             if (projectile.type != ModContent.ProjectileType<SirenSeaCreature>()) {
                 continue;
@@ -316,7 +316,8 @@ public sealed class SirenHelmet : ThoriumItem_BardBase {
     }
 
     public override void ModifyEmpowerment(ThoriumPlayer player, ThoriumPlayer target, byte type, ref byte level, ref short duration) {
-        duration = 300;
+        level = Convert.ToByte(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 2);
+        duration = (short)(EternalHorror.CanEternalHorrorExistInAWorld ? 600 : 300);
     }
 
     public override void ArmorSetShadows(Player player) {
