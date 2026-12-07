@@ -132,22 +132,42 @@ namespace Consolaria.Content.Items.Summons {
             => EternalHorror.CanEternalHorrorExistInAWorld && !EternalHorrorSummonHandler.EternalHorrorSummonStarted && !EternalHorrorSummonHandler.EternalHorrorSummonEnded && !NPC.AnyNPCs(ModContent.NPCType<EternalHorror>());
 
         public override bool? UseItem(Player player) {
-            int type = ModContent.NPCType<EternalHorror>();
+            //TargetPlayer();
+            //NPC.FaceTarget_New();
 
-            int targetPlayerIndex = player.whoAmI;
+            if (player.IsLocal()) {
+                EternalHorrorSummonHandler.PlayerIndexWhoSummon = player.whoAmI;
 
-            if (!Helper.IsClient()) {
-                int num = 200;
-                num = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)player.Center.X, (int)player.Center.Y, type, 1);
+                EternalHorrorSummonHandler.StartSummoningEternalHorror();
 
-                if (num != 200) {
-                    Main.npc[num].target = targetPlayerIndex;
-                    Main.npc[num].timeLeft *= 20;
-                    string typeName = Main.npc[num].TypeName;
-                    if (Main.netMode == 2 && num < 200)
-                        NetMessage.SendData(23, -1, -1, null, num);
+                if (Helper.IsServer()) {
+                    ModPacket packet = Mod.GetPacket();
+                    packet.Write((byte)Consolaria.MessageType.EternalHorrorSummon);
+                    packet.Write((byte)EternalHorrorSummonHandler.PlayerIndexWhoSummon);
+                    packet.Send();
                 }
             }
+
+            //NPC.KillNPC();
+
+            //NPC.boss = false;
+
+            //int type = ModContent.NPCType<EternalHorror>();
+
+            //int targetPlayerIndex = player.whoAmI;
+
+            //if (!Helper.IsClient()) {
+            //    int num = 200;
+            //    num = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)player.Center.X, (int)player.Center.Y, type, 1);
+
+            //    if (num != 200) {
+            //        Main.npc[num].target = targetPlayerIndex;
+            //        Main.npc[num].timeLeft *= 20;
+            //        string typeName = Main.npc[num].TypeName;
+            //        if (Main.netMode == 2 && num < 200)
+            //            NetMessage.SendData(23, -1, -1, null, num);
+            //    }
+            //}
 
             //if (Main.netMode != NetmodeID.MultiplayerClient) {
             //    //int num9 = NPC.NewNPC(NPC.GetBossSpawnSource(player.whoAmI), (int)player.Center.X, (int)player.Center.Y, type);
