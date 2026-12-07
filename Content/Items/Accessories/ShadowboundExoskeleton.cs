@@ -214,6 +214,10 @@ namespace Consolaria.Content.Items.Accessories {
             if (rocketJumped)
                 return;
 
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Player.wingTime = Player.wingTimeMax;
+            }
+
             Vector2 dustPos = new(Player.position.X, Player.position.Y + Player.height / 2);
             Player.velocity.Y = -18 * (down ? -1 : 1);
 
