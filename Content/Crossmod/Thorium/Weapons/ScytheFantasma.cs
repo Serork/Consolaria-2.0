@@ -161,7 +161,9 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
 
         public bool CanExplode => Projectile.localAI[0] >= 30f || !Target.active;
 
-        public override Color? GetAlpha(Color lightColor) => Color.Lerp(lightColor, Color.White, 0.75f).MultiplyAlpha(0.75f) * Projectile.Opacity;
+        public override Color? GetAlpha(Color lightColor) {
+            return (EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Color.Lerp(lightColor, Color.White, 0.75f).MultiplyAlpha(0.75f), new Color(255, 255, 255, 200), 0.5f) : Color.Lerp(lightColor, Color.White, 0.75f).MultiplyAlpha(0.75f)) * Projectile.Opacity;
+        }
 
         public override void SetStaticDefaults() {
             ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Type] = true;
