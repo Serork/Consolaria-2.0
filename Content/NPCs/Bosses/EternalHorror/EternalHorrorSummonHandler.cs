@@ -98,15 +98,15 @@ sealed class EternalHorrorSummonHandler : ModSystem {
     public static event OverBlinkingDrawDelegate OverBlinkingDrawEvent = null!;
 
     public override void ClearWorld() {
-        ResetSummoning();
+        ResetSummoning(true);
     }
 
     public override void OnWorldLoad() {
-        ResetSummoning();
+        ResetSummoning(true);
     }
 
     public override void OnWorldUnload() {
-        ResetSummoning();
+        ResetSummoning(true);
     }
 
     public static void StartSummoningEternalHorror() {
@@ -146,11 +146,11 @@ sealed class EternalHorrorSummonHandler : ModSystem {
         _blinkingVertexes = null;
     }
 
-    private void ResetSummoning() {
-        if (!EternalHorrorSummonEnded) {
+    private void ResetSummoning(bool hardReset = false) {
+        if (!EternalHorrorSummonEnded && !hardReset) {
             return;
         }
-        if (_shouldBlink) {
+        if (_shouldBlink && !hardReset) {
             return;
         }
 
