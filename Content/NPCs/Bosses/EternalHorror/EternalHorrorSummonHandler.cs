@@ -97,6 +97,18 @@ sealed class EternalHorrorSummonHandler : ModSystem {
     public delegate void OverBlinkingDrawDelegate(SpriteBatch spriteBatch);
     public static event OverBlinkingDrawDelegate OverBlinkingDrawEvent = null!;
 
+    public override void ClearWorld() {
+        ResetSummoning();
+    }
+
+    public override void OnWorldLoad() {
+        ResetSummoning();
+    }
+
+    public override void OnWorldUnload() {
+        ResetSummoning();
+    }
+
     public static void StartSummoningEternalHorror() {
         if (EternalHorrorSummonStarted) {
             return;
