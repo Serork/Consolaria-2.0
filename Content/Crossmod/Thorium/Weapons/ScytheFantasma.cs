@@ -148,6 +148,9 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
                                            Projectile.owner,
                                            target.whoAmI);
         }
+
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+            => target.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
     }
 
     public sealed class ScytheFantasma_Spirit : ThoriumProjectile_HealerBase {
@@ -280,6 +283,9 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
                 Projectile.Kill();
             }
         }
+
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+            => target.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
 
         public override void OnKill(int timeLeft) {
             Explode();

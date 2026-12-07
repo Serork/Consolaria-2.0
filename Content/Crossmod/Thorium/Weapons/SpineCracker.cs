@@ -31,6 +31,12 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.damage = 294;
+
+            //Item.useAnimation = Item.useTime = 20;
+
+            Item.value = Item.sellPrice(gold: 15);
         }
     }
 
@@ -63,6 +69,13 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
 
         public override void SafeSetDefaults() {
             Projectile.SetSizeValues(36, 36);
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.extraUpdates = 1;
+
+                Projectile.usesLocalNPCImmunity = true;
+                Projectile.localNPCHitCooldown = 5;
+            }
         }
 
         public override void SafeAI() {
@@ -150,7 +163,7 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
             Projectile.scale = 0.6f;
 
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 10;
+            Projectile.localNPCHitCooldown = EternalHorror.CanEternalHorrorExistInAWorld ? 5 : 10;
 
             Projectile.Opacity = 0.6f;
 
@@ -218,6 +231,6 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
-            => target.AddBuff(BuffID.ShadowFlame, 180);
+            => target.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
     }
 }

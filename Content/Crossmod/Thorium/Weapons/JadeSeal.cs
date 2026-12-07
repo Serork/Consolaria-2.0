@@ -44,6 +44,10 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
             Item.rare = ItemRarityID.Red;
 
             Item.value = Item.sellPrice(gold: 15);
+
+            Item.mana = 75;
+
+            Item.useTime = Item.useAnimation = 35;
         }
     }
 
@@ -129,7 +133,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
 
             Projectile.rotation = Projectile.velocity.X * 0.025f;
 
-            int radius = 125;
+            int radius = EternalHorror.CanEternalHorrorExistInAWorld ? 250 : 125;
             Player player = Main.player[Projectile.owner];
             IEntitySource source_FromThis = Projectile.GetSource_FromThis();
             foreach (Player player2 in Main.ActivePlayers) {
@@ -230,9 +234,9 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
         public override void AI() {
             Lighting.AddLight(Projectile.Center, new Color(241, 206, 77).ToVector3());
 
-            float healTime = 30f;
+            float healTime = EternalHorror.CanEternalHorrorExistInAWorld ? 15f : 30f;
             if (++HealTime > healTime) {
-                int radius = 125;
+                int radius = EternalHorror.CanEternalHorrorExistInAWorld ? 250 : 125;
                 Projectile.ThoriumHeal(2, radius, onHealEffects: true, bonusHealing: true, delegate {
                     SoundEngine.PlaySound(in SoundID.Item85, Projectile.position);
                 }, null, -1, ignoreHealer: false);
@@ -246,7 +250,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
                 Projectile.netUpdate = true;
             }
 
-            Helper.InertiaMoveTowards(ref Projectile.velocity, Projectile.Center, _mousePosition, 20f, 2.5f, 60f);
+            Helper.InertiaMoveTowards(ref Projectile.velocity, Projectile.Center, _mousePosition, 20f, 2.5f * (EternalHorror.CanEternalHorrorExistInAWorld ? 3f : 1f), 60f);
 
             Projectile.rotation = Projectile.velocity.X * 0.025f;
 
