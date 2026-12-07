@@ -135,17 +135,15 @@ namespace Consolaria.Content.Items.Summons {
             //TargetPlayer();
             //NPC.FaceTarget_New();
 
-            if (player.IsLocal()) {
-                EternalHorrorSummonHandler.PlayerIndexWhoSummon = player.whoAmI;
+            EternalHorrorSummonHandler.PlayerIndexWhoSummon = player.whoAmI;
 
-                EternalHorrorSummonHandler.StartSummoningEternalHorror();
+            EternalHorrorSummonHandler.StartSummoningEternalHorror();
 
-                if (Helper.IsServer()) {
-                    ModPacket packet = Mod.GetPacket();
-                    packet.Write((byte)Consolaria.MessageType.EternalHorrorSummon);
-                    packet.Write((byte)EternalHorrorSummonHandler.PlayerIndexWhoSummon);
-                    packet.Send();
-                }
+            if (Helper.IsServer()) {
+                ModPacket packet = Mod.GetPacket();
+                packet.Write((byte)Consolaria.MessageType.EternalHorrorSummon);
+                packet.Write((byte)EternalHorrorSummonHandler.PlayerIndexWhoSummon);
+                packet.Send();
             }
 
             //NPC.KillNPC();
