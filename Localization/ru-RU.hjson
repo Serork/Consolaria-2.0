@@ -1356,11 +1356,17 @@ Mods: {
 				Tooltip:
 					'''
 					Снижает весь урон, кроме лучезарного, на 30%
-					Увеличивает лучезарный урон на 20%
+					Увеличивает лучезарный урон на 50%
 					Уменьшает расход маны на 20%
 					Исцеляющие заклинания восстанавливают дополнительно 3 ед. здоровья
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					45% decreased non-radiant damage
+					75% increased radiant damage
+					30% decreased mana cost
+					Healing spells will heal an additional 5 life
+					''' */
 			}
 
 			SeraphimHelmet: {
@@ -1368,12 +1374,19 @@ Mods: {
 				Tooltip:
 					'''
 					Снижает весь урон, кроме лучезарного, на 20%
-					Увеличивает лучезарный урон на 15%
+					Увеличивает лучезарный урон на 35%
 					Уменьшает расход маны на 20%
 					Увеличивает максимальный запас маны на 60 
 					Исцеляющие заклинания восстанавливают дополнительно 2 ед. здоровья
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					30% decreased non-radiant damage
+					53% increased radiant damage
+					30% decreased mana cost
+					Maximum mana increased by 90
+					Healing spells will heal an additional 4 life
+					''' */
 				SetBonus: Нажатие клавиши «{$Mods.ThoriumMod.Keybinds.ArmorAbility.DisplayName}» активирует «Ангельские объятия», даруя бесконечный полёт с исцелением союзников при касании на 4 секунды
 			}
 
@@ -1382,12 +1395,19 @@ Mods: {
 				Tooltip:
 					'''
 					Снижает весь урон, кроме лучезарного, на 20%
-					Увеличивает лучезарный урон на 15% 
+					Увеличивает лучезарный урон на 35% 
 					Уменьшает расход маны на 15%
 					Исцеляющие заклинания восстанавливают дополнительно 2 ед. здоровья
 					Увеличивает скорость передвижения на 15%
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					30% decreased non-radiant damage
+					53% increased radiant damage
+					23% decreased mana cost
+					Healing spells will heal an additional 4 life
+					23% increased movement speed
+					''' */
 			}
 
 			SirenChestplate: {
@@ -1398,7 +1418,12 @@ Mods: {
 					Увеличивает шанс выпадения нот вдохновения на 10% 
 					Увеличивает продолжительность симфонических усилений на 6 секунд
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					15% increased symphonic damage
+					Increases the chance for inspiration notes to drop by 15%
+					Increases the duration of your symphonic empowerments by 9 seconds
+					''' */
 			}
 
 			SirenHelmet: {
@@ -1409,7 +1434,12 @@ Mods: {
 					Увеличивает симфонический шанс критического удара на 4% 
 					Увеличивает скорость восстановления вдохновения на 20%
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					12% increased symphonic playing speed
+					6% increased symphonic critical strike chance
+					Increases inspiration regeneration rate by 30%
+					''' */
 				SetBonus: Нанесение симфонического урона иногда призывает морское существо, дающее усиление ближайшим союзникам
 			}
 
@@ -1432,7 +1462,12 @@ Mods: {
 					Увеличивает скорость метательных снарядов на 20% 
 					Увеличивает метательную скорость атаки на 15% 
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					15% increased throwing damage
+					30% increased throwing velocity
+					23% increased throwing speed
+					''' */
 			}
 
 			ViperHelmet: {
@@ -1443,7 +1478,12 @@ Mods: {
 					Даёт 33% шанс не использовать метательный предмет 
 					Увеличивает максимальное число очков техники на 2
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					30% increased throwing damage
+					50% chance not to consume thrown items
+					Increases your maximum technique points by 4
+					''' */
 				SetBonus:
 					'''
 					Нанесение метательного урона с 10% шансом может наложить дебафф «{$BuffName.Poisoned}»
@@ -1460,7 +1500,12 @@ Mods: {
 					Увеличивает метательный шанс критического удара на 25% 
 					Увеличивает скорость передвижения на 15%
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					30% increased throwing damage
+					38% increased throwing critical strike chance
+					23% increased movement speed
+					''' */
 			}
 
 			ScytheFantasma: {

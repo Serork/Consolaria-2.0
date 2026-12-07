@@ -220,7 +220,9 @@ public sealed class SirenHelmet : ThoriumItem_BardBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-
+        player.GetAttackSpeed(ThoriumDamageBase<BardDamage>.Instance) += 0.12f;
+        player.GetCritChance(ThoriumDamageBase<BardDamage>.Instance) += 6;
+        player.GetThoriumPlayer().inspirationRegenBonus += 0.3f;
     }
 
     public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -384,7 +386,9 @@ public sealed class SirenChestplate : ThoriumItem_BardBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-
+        player.GetDamage(ThoriumDamageBase<BardDamage>.Instance) += 0.15f;
+        player.GetThoriumPlayer().bardResourceDropBoost += 0.15f;
+        player.GetThoriumPlayer().bardBuffDuration += 540;
     }
 }
 
@@ -440,7 +444,9 @@ public sealed class SirenLegs : ThoriumItem_BardBase {
     }
 
     public static void ApplyEquipEffects_Legendary(Player player) {
-
+        player.GetDamage(ThoriumDamageBase<BardDamage>.Instance) += 0.15f;
+        player.GetCritChance(ThoriumDamageBase<BardDamage>.Instance) += 9;
+        player.moveSpeed += 0.23f;
     }
 
     public static void ApplyEquipEffects(Player player) {

@@ -1359,11 +1359,17 @@ Mods: {
 				Tooltip:
 					'''
 					30% decreased non-radiant damage
-					20% increased radiant damage
+					50% increased radiant damage
 					20% decreased mana cost
 					Healing spells will heal an additional 3 life
 					'''
-				Tooltip_Legendary: test
+				Tooltip_Legendary:
+					'''
+					45% decreased non-radiant damage
+					75% increased radiant damage
+					30% decreased mana cost
+					Healing spells will heal an additional 5 life
+					'''
 			}
 
 			SeraphimHelmet: {
@@ -1371,12 +1377,19 @@ Mods: {
 				Tooltip:
 					'''
 					20% decreased non-radiant damage
-					15% increased radiant damage
+					35% increased radiant damage
 					20% decreased mana cost
 					Maximum mana increased by 60
 					Healing spells will heal an additional 2 life
 					'''
-				Tooltip_Legendary: test
+				Tooltip_Legendary:
+					'''
+					30% decreased non-radiant damage
+					53% increased radiant damage
+					30% decreased mana cost
+					Maximum mana increased by 90
+					Healing spells will heal an additional 4 life
+					'''
 				SetBonus: Pressing the Armor Ability key will activate Angelic Embrace, granting infinite flight and healing allies on touch for 4 seconds
 			}
 
@@ -1385,12 +1398,19 @@ Mods: {
 				Tooltip:
 					'''
 					20% decreased non-radiant damage
-					15% increased radiant damage
+					35% increased radiant damage
 					15% decreased mana cost
 					Healing spells will heal an additional 2 life
 					15% increased movement speed
 					'''
-				Tooltip_Legendary: test
+				Tooltip_Legendary:
+					'''
+					30% decreased non-radiant damage
+					53% increased radiant damage
+					23% decreased mana cost
+					Healing spells will heal an additional 4 life
+					23% increased movement speed
+					'''
 			}
 
 			SirenChestplate: {
@@ -1401,7 +1421,12 @@ Mods: {
 					Increases the chance for inspiration notes to drop by 10%
 					Increases the duration of your symphonic empowerments by 6 seconds
 					'''
-				Tooltip_Legendary: test
+				Tooltip_Legendary:
+					'''
+					15% increased symphonic damage
+					Increases the chance for inspiration notes to drop by 15%
+					Increases the duration of your symphonic empowerments by 9 seconds
+					'''
 			}
 
 			SirenHelmet: {
@@ -1412,7 +1437,12 @@ Mods: {
 					4% increased symphonic critical strike chance
 					Increases inspiration regeneration rate by 20%
 					'''
-				Tooltip_Legendary: test
+				Tooltip_Legendary:
+					'''
+					12% increased symphonic playing speed
+					6% increased symphonic critical strike chance
+					Increases inspiration regeneration rate by 30%
+					'''
 				SetBonus: Striking an enemy with symphonic damage occasionally summons a sea creature to grant an empowerment to nearby allies
 			}
 
@@ -1420,9 +1450,9 @@ Mods: {
 				DisplayName: Siren Tail
 				Tooltip:
 					'''
-					10% increased symphonic damage
-					6% increased symphonic critical strike chance
-					15% increased movement speed
+					15% increased symphonic damage
+					9% increased symphonic critical strike chance
+					23% increased movement speed
 					'''
 				Tooltip_Legendary: test
 			}
@@ -1435,7 +1465,12 @@ Mods: {
 					20% increased throwing velocity
 					15% increased throwing speed
 					'''
-				Tooltip_Legendary: test
+				Tooltip_Legendary:
+					'''
+					15% increased throwing damage
+					30% increased throwing velocity
+					23% increased throwing speed
+					'''
 			}
 
 			ViperHelmet: {
@@ -1446,7 +1481,12 @@ Mods: {
 					33% chance not to consume thrown items
 					Increases your maximum technique points by 2
 					'''
-				Tooltip_Legendary: test
+				Tooltip_Legendary:
+					'''
+					30% increased throwing damage
+					50% chance not to consume thrown items
+					Increases your maximum technique points by 4
+					'''
 				SetBonus:
 					'''
 					Throwing damage has a 10% chance to poison enemies
@@ -1463,7 +1503,12 @@ Mods: {
 					25% increased throwing critical strike chance
 					15% increased movement speed
 					'''
-				Tooltip_Legendary: test
+				Tooltip_Legendary:
+					'''
+					30% increased throwing damage
+					38% increased throwing critical strike chance
+					23% increased movement speed
+					'''
 			}
 
 			ScytheFantasma: {

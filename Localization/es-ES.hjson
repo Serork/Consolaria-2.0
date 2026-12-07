@@ -1358,105 +1358,55 @@ Mods: {
 
 			OldSeraphimChestplate: {
 				DisplayName: Vestidura de Serafín Ancestral
-				Tooltip:
-					'''
-					30% de daño no radiante disminuido
-					20% de daño radiante aumentado
-					20% de coste de maná disminuido
-					Los hechizos de curación curarán 3 de vida adicionales
-					'''
+				Tooltip: "{$Items.SeraphimChestplate.Tooltip}"
 				// Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
 			}
 
 			OldSeraphimHelmet: {
 				DisplayName: Visaje de Serafín Ancestral
-				Tooltip:
-					'''
-					20% de daño no radiante disminuido
-					15% de daño radiante aumentado
-					20% de coste de maná disminuido
-					Maná máximo aumentado en 60
-					Los hechizos de curación curarán 2 de vida adicionales
-					'''
+				Tooltip: "{$Items.SeraphimHelmet.Tooltip}"
 				// Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
 			}
 
 			OldSeraphimLegs: {
 				DisplayName: Botas de Serafín Ancestral
-				Tooltip:
-					'''
-					20% de daño no radiante disminuido
-					15% de daño radiante aumentado
-					15% de coste de maná disminuido
-					Los hechizos de curación curarán 2 de vida adicionales
-					15% de velocidad de movimiento aumentada
-					'''
+				Tooltip: "{$Items.SeraphimLegs.Tooltip}"
 				// Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
 			}
 
 			OldSirenChestplate: {
 				DisplayName: Coraza de Sirena Ancestral
-				Tooltip:
-					'''
-					10% de daño sinfónico aumentado
-					Incrementa la probabilidad de que caigan notas de inspiración en un 10%
-					Incrementa la duración de tus potenciadores sinfónicos en 6 segundos
-					'''
+				Tooltip: "{$Items.SirenChestplate.Tooltip}"
 				// Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
 			}
 
 			OldSirenHelmet: {
 				DisplayName: Tocado de Sirena Ancestral
-				Tooltip:
-					'''
-					8% de velocidad de toque sinfónico aumentada
-					4% de probabilidad de ataque crítico sinfónico aumentada
-					Incrementa la tasa de regeneración de inspiración en un 20%
-					'''
+				Tooltip: "{$Items.SirenHelmet.Tooltip}"
 				// Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
 			}
 
 			OldSirenLegs: {
 				DisplayName: Cola de Sirena Ancestral
-				Tooltip:
-					'''
-					10% de daño sinfónico aumentado
-					6% de probabilidad de ataque crítico sinfónico aumentada
-					15% de velocidad de movimiento aumentada
-					'''
+				Tooltip: "{$Items.SirenLegs.Tooltip}"
 				// Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
 			}
 
 			OldViperChestplate: {
 				DisplayName: Chaqueta de Víbora Ancestral
-				Tooltip:
-					'''
-					10% de daño de lanzamiento aumentado
-					20% de velocidad de lanzamiento aumentada
-					15% de velocidad de arrojo aumentada
-					'''
+				Tooltip: "{$Items.ViperChestplate.Tooltip}"
 				// Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
 			}
 
 			OldViperHelmet: {
 				DisplayName: Casco de Víbora Ancestral
-				Tooltip:
-					'''
-					20% de daño de lanzamiento aumentado
-					33% de probabilidad de no consumir objetos lanzados
-					Incrementa tus puntos de técnica máximos en 2
-					'''
+				Tooltip: "{$Items.ViperHelmet.Tooltip}"
 				// Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
 			}
 
 			OldViperLegs: {
 				DisplayName: Pantalones de Víbora Ancestral
-				Tooltip:
-					'''
-					20% de daño de lanzamiento aumentado
-					25% de probabilidad de ataque crítico de lanzamiento aumentada
-					15% de velocidad de movimiento aumentada
-					'''
+				Tooltip: "{$Items.ViperLegs.Tooltip}"
 				// Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
 			}
 
@@ -1465,11 +1415,17 @@ Mods: {
 				Tooltip:
 					'''
 					30% de daño no radiante disminuido
-					20% de daño radiante aumentado
+					50% de daño radiante aumentado
 					20% de coste de maná disminuido
 					Los hechizos de curación curarán 3 de vida adicionales
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					45% decreased non-radiant damage
+					75% increased radiant damage
+					30% decreased mana cost
+					Healing spells will heal an additional 5 life
+					''' */
 			}
 
 			SeraphimHelmet: {
@@ -1477,12 +1433,19 @@ Mods: {
 				Tooltip:
 					'''
 					20% de daño no radiante disminuido
-					15% de daño radiante aumentado
+					35% de daño radiante aumentado
 					20% de coste de maná disminuido
 					Maná máximo aumentado en 60
 					Los hechizos de curación curarán 2 de vida adicionales
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					30% decreased non-radiant damage
+					53% increased radiant damage
+					30% decreased mana cost
+					Maximum mana increased by 90
+					Healing spells will heal an additional 4 life
+					''' */
 				SetBonus: Presionar la tecla de Habilidad de Armadura activará Abrazo Angélical, otorgando vuelo infinito y curando a los aliados al tocarlos durante 4 segundos
 			}
 
@@ -1491,12 +1454,19 @@ Mods: {
 				Tooltip:
 					'''
 					20% de daño no radiante disminuido
-					15% de daño radiante aumentado
+					35% de daño radiante aumentado
 					15% de coste de maná disminuido
 					Los hechizos de curación curarán 2 de vida adicionales
 					15% de velocidad de movimiento aumentada
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					30% decreased non-radiant damage
+					53% increased radiant damage
+					23% decreased mana cost
+					Healing spells will heal an additional 4 life
+					23% increased movement speed
+					''' */
 			}
 
 			SirenChestplate: {
@@ -1507,7 +1477,12 @@ Mods: {
 					Incrementa la probabilidad de que caigan notas de inspiración en un 10%
 					Incrementa la duración de tus potenciadores sinfónicos en 6 segundos
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					15% increased symphonic damage
+					Increases the chance for inspiration notes to drop by 15%
+					Increases the duration of your symphonic empowerments by 9 seconds
+					''' */
 			}
 
 			SirenHelmet: {
@@ -1518,7 +1493,12 @@ Mods: {
 					4% de probabilidad de ataque crítico sinfónico aumentada
 					Incrementa la tasa de regeneración de inspiración en un 20%
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					12% increased symphonic playing speed
+					6% increased symphonic critical strike chance
+					Increases inspiration regeneration rate by 30%
+					''' */
 				SetBonus: Golpear a un enemigo con daño sinfónico ocasionalmente invoca a una criatura marina para otorgar un potenciador a los aliados cercanos
 			}
 
@@ -1541,7 +1521,12 @@ Mods: {
 					20% de velocidad de lanzamiento aumentada
 					15% de velocidad de arrojo aumentada
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					15% increased throwing damage
+					30% increased throwing velocity
+					23% increased throwing speed
+					''' */
 			}
 
 			ViperHelmet: {
@@ -1552,7 +1537,12 @@ Mods: {
 					33% de probabilidad de no consumir objetos lanzados
 					Incrementa tus puntos de técnica máximos en 2
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					30% increased throwing damage
+					50% chance not to consume thrown items
+					Increases your maximum technique points by 4
+					''' */
 				SetBonus:
 					'''
 					El daño de lanzamiento tiene un 10% de probabilidad de envenenar a los enemigos
@@ -1569,7 +1559,12 @@ Mods: {
 					25% de probabilidad de ataque crítico de lanzamiento aumentada
 					15% de velocidad de movimiento aumentada
 					'''
-				// Tooltip_Legendary: test
+				/* Tooltip_Legendary:
+					'''
+					30% increased throwing damage
+					38% increased throwing critical strike chance
+					23% increased movement speed
+					''' */
 			}
 
 			ScytheFantasma: {
