@@ -24,6 +24,8 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.value = Item.sellPrice(gold: 15);
         }
     }
 
@@ -40,6 +42,21 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             Projectile.SetSizeValues(164, 156);
         }
 
+        public override bool PreDraw(ref Color lightColor) {
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                return base.PreDraw(ref lightColor);
+            }
+
+            float scale = Projectile.scale;
+            Projectile.scale = scale * 1.5f;
+
+            Projectile.QuickDraw(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
+
+            Projectile.scale = scale;
+
+            return false;
+        }
+
         public override void SetScytheValues(ref int dustCount, ref int dustType, ref Vector2 dustOffset) {
             dustCount = 5;
             dustType = DustID.PurpleTorch;
@@ -48,6 +65,12 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
 
         public override void SafeModifyDamageHitbox(ref Rectangle hitbox) {
             hitbox.Inflate(12, 12);
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                float extraSize = 4.5f;
+
+                hitbox.Inflate((int)(12 * extraSize), (int)(12 * extraSize));
+            }
         }
 
         public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex) {
@@ -65,9 +88,25 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             }
             dust.noGravity = true;
             dust.noLight = dust.noLightEmittence = Main.rand.NextBool();
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                dust.position += dust.position.DirectionFrom(Projectile.GetOwnerAsPlayer().GetPlayerCorePoint()) * 50f;
+            }
+        }
+
+        public override void SafeOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+
+            TryToSpawnSpirit(target);
         }
 
         public override void OnFirstHit(NPC target, NPC.HitInfo hit, int damageDone) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+
             if (!target.CanBeChasedBy()) {
                 return;
             }
@@ -133,7 +172,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
 
-            Projectile.scale = 2f;
+            Projectile.scale = EternalHorror.CanEternalHorrorExistInAWorld ? 3f : 2f;
 
             Projectile.DamageType = ThoriumDamageBase<HealerDamage>.Instance;
         }
@@ -199,7 +238,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             }
 
             Projectile.localAI[0]++;
-            Helper.InertiaMoveTowards(ref Projectile.velocity, Projectile.Center, Target.Center, 10f, Helper.Clamp01(Projectile.localAI[0] / 60f) * 10f);
+            Helper.InertiaMoveTowards(ref Projectile.velocity, Projectile.Center, Target.Center, 10f * (EternalHorror.CanEternalHorrorExistInAWorld ? 2f : 1f), Helper.Clamp01(Projectile.localAI[0] / 60f) * 10f);
 
             //Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.velocity.ToRotation() - MathHelper.PiOver2, 0.25f);
             Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.AngleTo(Target.Center) - MathHelper.PiOver2, 0.1f);
@@ -233,7 +272,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
                 return;
             }
 
-            int size = 200;
+            int size = (int)(100 * Projectile.scale);
             Projectile.Resize(size, size);
 
             //SoundEngine.PlaySound(SoundID.NPCDeath39, Projectile.Center);
