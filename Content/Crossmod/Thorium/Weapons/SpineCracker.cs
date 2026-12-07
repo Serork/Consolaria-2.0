@@ -36,7 +36,7 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
 
             Item.crit = 20;
 
-            //Item.useAnimation = Item.useTime = 20;
+            Item.useAnimation = Item.useTime = 30;
 
             Item.value = Item.sellPrice(gold: 15);
         }
