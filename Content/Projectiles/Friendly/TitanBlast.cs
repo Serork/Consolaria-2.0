@@ -74,13 +74,16 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (!player.dead && player.active) {
                 if (Projectile.ai[0] == 0f) {
                     Projectile.ai[0] = 1f;
-                    Vector2 center = Vector2.Add(Projectile.Center, Projectile.velocity * 30f);
+
+                    float strenthFactor = EternalHorror.CanEternalHorrorExistInAWorld ? 1.5f : 1f;
+
+                    Vector2 center = Vector2.Add(Projectile.Center, Projectile.velocity * 30f * strenthFactor);
                     Vector2 direction = Vector2.Subtract(player.Center, center);
                     Vector2 velocity = Vector2.Normalize(direction);
                     direction = Utils.HasNaNs(direction) ? Vector2.Zero : velocity;
-                    if (player.velocity.Y == 0) player.velocity.X += direction.X * 12f;
-                    else player.velocity.X += direction.X * 20f;
-                    player.velocity.Y = player.velocity.Y * 0.2f + direction.Y * 20f;
+                    if (player.velocity.Y == 0) player.velocity.X += direction.X * 12f * strenthFactor;
+                    else player.velocity.X += direction.X * 20f * strenthFactor;
+                    player.velocity.Y = player.velocity.Y * 0.2f * strenthFactor + direction.Y * 20f * strenthFactor;
                     if (Utils.HasNaNs(player.velocity)) {
                         player.velocity = Vector2.Zero;
                     }
