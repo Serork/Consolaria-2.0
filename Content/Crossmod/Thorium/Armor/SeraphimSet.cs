@@ -40,6 +40,8 @@ public sealed class SeraphimHelmet : ThoriumItem_HealerBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 24;
         }
     }
 
@@ -244,6 +246,8 @@ public sealed class SeraphimChestplate : ThoriumItem_HealerBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 33;
         }
     }
 
@@ -303,6 +307,8 @@ public sealed class SeraphimLegs : ThoriumItem_HealerBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 27;
         }
     }
 

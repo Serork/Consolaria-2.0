@@ -1972,10 +1972,7 @@ Mods: {
 				}
 			}
 
-			EternalServant: {
-				// DisplayName: Dark Servant
-				// Bestiary: Mods.Consolaria.NPCs.EternalServant.Bestiary
-			}
+			// EternalServant.DisplayName: Dark Servant
 		}
 
 		Projectiles: {

@@ -30,6 +30,8 @@ public sealed class OldViperHelmet : ThoriumItem_ThrowerBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 23;
         }
     }
 
@@ -98,6 +100,8 @@ public sealed class OldViperChestplate : ThoriumItem_ThrowerBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 33;
         }
     }
 
@@ -146,6 +150,8 @@ public sealed class OldViperLegs : ThoriumItem_ThrowerBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 27;
         }
     }
 

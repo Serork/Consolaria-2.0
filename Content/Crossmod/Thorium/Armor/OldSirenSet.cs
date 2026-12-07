@@ -35,6 +35,8 @@ public sealed class OldSirenHelmet : ThoriumItem_BardBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 27;
         }
     }
 
@@ -187,6 +189,8 @@ public sealed class OldSirenChestplate : ThoriumItem_BardBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 30;
         }
     }
 
@@ -235,6 +239,8 @@ public sealed class OldSirenLegs : ThoriumItem_BardBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.defense = 27;
         }
     }
 
