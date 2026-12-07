@@ -126,6 +126,8 @@ sealed class PeegeonCape : ModItem {
     }
 
     public override void SetStaticDefaults() {
+        ItemID.Sets.Deprecated[Type] = true;
+
         // DisplayName.SetDefault("Peegeon's Cape");
         // Tooltip.SetDefault("Allows flight\n'Great for impersonating RoA devs?' Sure!");
 

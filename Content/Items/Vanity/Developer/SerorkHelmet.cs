@@ -10,6 +10,8 @@ namespace Consolaria.Content.Items.Vanity.Developer;
 [AutoloadEquip(EquipType.Head)]
 sealed class SerorkHelmet : ModItem {
     public override void SetStaticDefaults() {
+        ItemID.Sets.Deprecated[Type] = true;
+
         CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
     }
 

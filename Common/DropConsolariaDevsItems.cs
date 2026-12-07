@@ -14,16 +14,16 @@ sealed class DropConsolariaDevsItems : ILoadable {
     }
 
     private void On_Player_TryGettingDevArmor(On_Player.orig_TryGettingDevArmor orig, Player self, IEntitySource source) {
-        if (_roaDevItemsDropped) {
-            _roaDevItemsDropped = false;
-            return;
-        }
+        //if (_roaDevItemsDropped) {
+        //    _roaDevItemsDropped = false;
+        //    return;
+        //}
 
         orig(self, source);
     }
 
     private void On_Player_OpenBossBag(On_Player.orig_OpenBossBag orig, Player self, int type) {
-        TryGettingRoADevArmor(self, self.GetSource_OpenItem(type));
+        //TryGettingRoADevArmor(self, self.GetSource_OpenItem(type));
 
         orig(self, type);
     }

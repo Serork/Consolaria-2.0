@@ -16,6 +16,8 @@ sealed class Has2rMask : ModItem {
     public static Lazy<Asset<Texture2D>> helmetGlowmask;
 
     public override void SetStaticDefaults() {
+        ItemID.Sets.Deprecated[Type] = true;
+
         ArmorIDs.Head.Sets.DrawFullHair[Item.headSlot] = true;
 
         CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;

@@ -14,6 +14,8 @@ namespace Consolaria.Content.Items.Vanity.Developer;
 [AutoloadEquip(EquipType.Head)]
 sealed class PeegeonHood : ModItem {
     public override void SetStaticDefaults() {
+        ItemID.Sets.Deprecated[Type] = true;
+
         //DisplayName.SetDefault("Peegeon's Hood");
         //Tooltip.SetDefault("'Great for impersonating RoA devs?' Sure!");
         CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;

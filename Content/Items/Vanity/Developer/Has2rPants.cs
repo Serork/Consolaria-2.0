@@ -9,6 +9,8 @@ namespace Consolaria.Content.Items.Vanity.Developer;
 [AutoloadEquip(EquipType.Legs)]
 sealed class Has2rPants : ModItem {
     public override void SetStaticDefaults() {
+        ItemID.Sets.Deprecated[Type] = true;
+
         CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
     }
 

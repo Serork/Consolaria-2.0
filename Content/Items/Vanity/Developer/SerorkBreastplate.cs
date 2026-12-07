@@ -10,6 +10,8 @@ namespace Consolaria.Content.Items.Vanity.Developer;
 [AutoloadEquip(EquipType.Body)]
 sealed class SerorkBreastplate : ModItem {
     public override void SetStaticDefaults() {
+        ItemID.Sets.Deprecated[Type] = true;
+
         //DisplayName.SetDefault("Peegeon's Chestguard");
         //Tooltip.SetDefault("'Great for impersonating RoA devs?' Sure!");
         CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;

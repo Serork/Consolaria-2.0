@@ -10,6 +10,8 @@ namespace Consolaria.Content.Items.Vanity.Developer;
 [AutoloadEquip(EquipType.Legs)]
 sealed class SerorkGreaves : ModItem {
     public override void SetStaticDefaults() {
+        ItemID.Sets.Deprecated[Type] = true;
+
         //DisplayName.SetDefault("Peegeon's Greaves");
         //Tooltip.SetDefault("'Great for impersonating RoA devs?' Sure!");
         CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
