@@ -29,7 +29,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
     public override void SetHealerDefaults() {
         Item.SetSizeValues(54, 54);
 
-        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(5));
+        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(gold: 5));
         Item.SetShootableValues<JadeSeal_Lamp>();
 
         Item.SetDefaultsToUsable(ItemUseStyleID.Shoot, 50, useSound: SoundID.Item82 with { Pitch = 0.5f });
@@ -38,6 +38,8 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
 
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             Item.rare = ItemRarityID.Red;
+
+            Item.value = Item.sellPrice(gold: 15);
         }
     }
 

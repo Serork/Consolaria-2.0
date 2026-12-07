@@ -19,7 +19,7 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
     public override void SetThrowerDefaults() {
         Item.SetSizeValues(40, 36);
 
-        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(5));
+        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(gold: 5));
         Item.SetShootableValues<SpineCracker_Throw>(14f);
 
         Item.SetWeaponValues(98, 6f, 10);

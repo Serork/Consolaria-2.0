@@ -17,7 +17,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
     public override void SetScytheDefaults() {
         Item.SetSizeValues(64, 60);
 
-        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(5));
+        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(gold: 5));
         Item.SetShootableValues<ScytheFantasma_Use>();
 
         Item.SetWeaponValues(64, 7f);
