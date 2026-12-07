@@ -18,15 +18,15 @@ public sealed class ViperHelmet : ThoriumItem_ThrowerBase {
         return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
     }
 
-    //public static LocalizedText SetBonusText {
-    //    get; private set;
-    //}
+    public static LocalizedText SetBonusText {
+        get; private set;
+    }
 
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OldViperHelmet>();
 
-        //SetBonusText = this.GetLocalization("SetBonus");
+        SetBonusText = this.GetLocalization("SetBonus");
     }
 
     public override void SetThrowerDefaults() {
@@ -84,7 +84,7 @@ public sealed class ViperHelmet : ThoriumItem_ThrowerBase {
         && (legs.type == ModContent.ItemType<ViperLegs>() || legs.type == ModContent.ItemType<OldViperLegs>());
 
     public override void UpdateArmorSet(Player player) {
-        player.setBonus = this.GetLocalization(EternalHorror.CanEternalHorrorExistInAWorld ? "SetBonus_Legendary" : "SetBonus").ToString();
+        player.setBonus = SetBonusText.WithFormatArgs(EternalHorror.CanEternalHorrorExistInAWorld ? 33 : 10).ToString();
 
         player.GetModPlayer<ThoriumPlayer_Consolaria>().IsViperSetBonusActive = true;
     }

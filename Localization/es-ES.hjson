@@ -1446,7 +1446,7 @@ Mods: {
 					Maximum mana increased by 90
 					Healing spells will heal an additional 4 life
 					''' */
-				SetBonus: Presionar la tecla de Habilidad de Armadura activará Abrazo Angélical, otorgando vuelo infinito y curando a los aliados al tocarlos durante 4 segundos
+				SetBonus: Presionar la tecla de Habilidad de Armadura activará Abrazo Angélical, otorgando vuelo infinito y curando a los aliados al tocarlos durante {0} segundos
 			}
 
 			SeraphimLegs: {
@@ -1545,10 +1545,9 @@ Mods: {
 					''' */
 				SetBonus:
 					'''
-					El daño de lanzamiento tiene un 10% de probabilidad de envenenar a los enemigos
+					El daño de lanzamiento tiene un {0}% de probabilidad de envenenar a los enemigos
 					Los enemigos cercanos reciben daño adicional por veneno y ponzoña
 					'''
-				// SetBonus_Legendary: test
 			}
 
 			ViperLegs: {

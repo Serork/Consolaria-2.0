@@ -1431,7 +1431,7 @@ Mods: {
 					Maximum mana increased by 90
 					Healing spells will heal an additional 4 life
 					''' */
-				SetBonus: Ao pressionar a tecla de habilidade da armadura, você ativará o Abranger Angélico, que concede voo infinito e cura aliados ao toque por 4 segundos
+				SetBonus: Ao pressionar a tecla de habilidade da armadura, você ativará o Abranger Angélico, que concede voo infinito e cura aliados ao toque por {0} segundos
 			}
 
 			SeraphimLegs: {
@@ -1530,10 +1530,9 @@ Mods: {
 					''' */
 				SetBonus:
 					'''
-					O dano de arremesso tem 10% de chance de envenenar os inimigos
+					O dano de arremesso tem {0}% de chance de envenenar os inimigos
 					Inimigos próximos sofrem dano extra por veneno e toxina
 					'''
-				// SetBonus_Legendary: test
 			}
 
 			ViperLegs: {

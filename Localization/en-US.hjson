@@ -1390,7 +1390,7 @@ Mods: {
 					Maximum mana increased by 90
 					Healing spells will heal an additional 4 life
 					'''
-				SetBonus: Pressing the Armor Ability key will activate Angelic Embrace, granting infinite flight and healing allies on touch for 4 seconds
+				SetBonus: Pressing the Armor Ability key will activate Angelic Embrace, granting infinite flight and healing allies on touch for {0} seconds
 			}
 
 			SeraphimLegs: {
@@ -1489,10 +1489,9 @@ Mods: {
 					'''
 				SetBonus:
 					'''
-					Throwing damage has a 10% chance to poison enemies
+					Throwing damage has a {0}% chance to poison enemies
 					Nearby enemies take extra damage from poison and venom
 					'''
-				SetBonus_Legendary: test
 			}
 
 			ViperLegs: {

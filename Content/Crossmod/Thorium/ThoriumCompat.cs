@@ -2,7 +2,7 @@
 using Consolaria.Content.Crossmod.Thorium.Buffs;
 using Consolaria.Content.Crossmod.Thorium.Dusts;
 using Consolaria.Content.Crossmod.Thorium.Projectiles;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using System;
@@ -91,12 +91,12 @@ public sealed class ThoriumNPC_Consolaria : GlobalNPC {
 [JITWhenModsEnabled(ThoriumCompat.THORIUMMODNAME)]
 public sealed class ThoriumPlayer_Consolaria : ModPlayer {
     private static ushort SIRENSPAWNSEACREATURECOOLDOWN => Helper.SecondsToFrames(5);
-    private static ushort SERAPHIMEFFECTTIME => Helper.SecondsToFrames(4);
-    private static ushort SERAPHIMEFFECTCOOLDOWN => Helper.SecondsToFrames(30);
-    private static float SERAPHIMMOVESPEEDBOOSTMODIFIER => 2f;
+    private static ushort SERAPHIMEFFECTTIME => Helper.SecondsToFrames(EternalHorror.CanEternalHorrorExistInAWorld ? 12 : 4);
+    private static ushort SERAPHIMEFFECTCOOLDOWN => Helper.SecondsToFrames(EternalHorror.CanEternalHorrorExistInAWorld ? 10 : 30);
+    private static float SERAPHIMMOVESPEEDBOOSTMODIFIER => EternalHorror.CanEternalHorrorExistInAWorld ? 4f : 2f;
 
     private static ushort VIPEREFFECTDISTANCE => (ushort)(Helper.TILESIZE * 20);
-    public static float VIPEREFFECTDAMAGEINCREASE => 1.5f;
+    public static float VIPEREFFECTDAMAGEINCREASE => EternalHorror.CanEternalHorrorExistInAWorld ? 4.5f : 1.5f;
 
     public static Color SERAPHIMGLOWCOLOR => Color.Gold with { A = 100 };
 
@@ -164,11 +164,11 @@ public sealed class ThoriumPlayer_Consolaria : ModPlayer {
             return;
         }
 
-        if (Main.rand.NextBool(10)) {
-            target.AddBuff(BuffID.Venom, Helper.SecondsToFrames(Main.rand.Next(2, 5)));
+        if (Main.rand.NextBool(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 10)) {
+            target.AddBuff(BuffID.Venom, Helper.SecondsToFrames(Main.rand.Next(2, 5)) * (EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1));
         }
-        if (Main.rand.NextBool(10)) {
-            target.AddBuff(BuffID.Poisoned, Helper.SecondsToFrames(Main.rand.Next(2, 5)));
+        if (Main.rand.NextBool(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 10)) {
+            target.AddBuff(BuffID.Poisoned, Helper.SecondsToFrames(Main.rand.Next(2, 5)) * (EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1));
         }
     }
 
@@ -202,11 +202,11 @@ public sealed class ThoriumPlayer_Consolaria : ModPlayer {
             return;
         }
 
-        if (Main.rand.NextBool(10)) {
-            target.AddBuff(BuffID.Venom, Helper.SecondsToFrames(Main.rand.Next(2, 5)));
+        if (Main.rand.NextBool(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 10)) {
+            target.AddBuff(BuffID.Venom, Helper.SecondsToFrames(Main.rand.Next(2, 5)) * (EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1));
         }
-        if (Main.rand.NextBool(10)) {
-            target.AddBuff(BuffID.Poisoned, Helper.SecondsToFrames(Main.rand.Next(2, 5)));
+        if (Main.rand.NextBool(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 10)) {
+            target.AddBuff(BuffID.Poisoned, Helper.SecondsToFrames(Main.rand.Next(2, 5)) * (EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1));
         }
     }
 

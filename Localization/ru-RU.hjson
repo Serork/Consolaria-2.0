@@ -1387,7 +1387,7 @@ Mods: {
 					Maximum mana increased by 90
 					Healing spells will heal an additional 4 life
 					''' */
-				SetBonus: Нажатие клавиши «{$Mods.ThoriumMod.Keybinds.ArmorAbility.DisplayName}» активирует «Ангельские объятия», даруя бесконечный полёт с исцелением союзников при касании на 4 секунды
+				SetBonus: Нажатие клавиши «{$Mods.ThoriumMod.Keybinds.ArmorAbility.DisplayName}» активирует «Ангельские объятия», даруя бесконечный полёт с исцелением союзников при касании на {0} секунды
 			}
 
 			SeraphimLegs: {
@@ -1486,10 +1486,9 @@ Mods: {
 					''' */
 				SetBonus:
 					'''
-					Нанесение метательного урона с 10% шансом может наложить дебафф «{$BuffName.Poisoned}»
+					Нанесение метательного урона с {0}% шансом может наложить дебафф «{$BuffName.Poisoned}»
 					Ближайшие враги получают больше урона от дебаффов «{$BuffName.Poisoned} и «{$BuffName.Venom}»
 					'''
-				// SetBonus_Legendary: test
 			}
 
 			ViperLegs: {

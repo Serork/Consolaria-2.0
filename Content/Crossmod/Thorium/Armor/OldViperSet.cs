@@ -63,7 +63,7 @@ public sealed class OldViperHelmet : ThoriumItem_ThrowerBase {
         && (legs.type == ModContent.ItemType<ViperLegs>() || legs.type == ModContent.ItemType<OldViperLegs>());
 
     public override void UpdateArmorSet(Player player) {
-        player.setBonus = Language.GetTextValue("Mods.Consolaria.ViperHelmet." + (EternalHorror.CanEternalHorrorExistInAWorld ? "SetBonus_Legendary" : "SetBonus"));
+        player.setBonus = ViperHelmet.SetBonusText.WithFormatArgs(EternalHorror.CanEternalHorrorExistInAWorld ? 33 : 10).ToString();
 
         player.GetModPlayer<ThoriumPlayer_Consolaria>().IsViperSetBonusActive = true;
     }
