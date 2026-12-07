@@ -44,7 +44,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
     }
 
     public override void SetScytheValues(ref int scytheSoulCharge) {
-        scytheSoulCharge = 2;
+        scytheSoulCharge = EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 2;
     }
 
     public sealed class ScytheFantasma_Use : ThoriumProjectile_ScytheBase {
