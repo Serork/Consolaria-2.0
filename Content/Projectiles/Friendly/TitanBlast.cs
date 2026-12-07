@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using System;
 
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Consolaria.Content.Projectiles.Friendly {
@@ -54,6 +55,40 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     if (!Utils.HasNaNs(position)) {
                         Projectile.velocity = position;
                         Projectile.netUpdate = true;
+                    }
+                }
+
+                var velocity = Projectile.velocity;
+                if (Main.netMode != NetmodeID.Server) {
+                    if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                        for (int i = 0; i <= (int)(45 * 1.5f); i++) {
+                            Vector2 dustVel = new Vector2(Main.rand.Next(10, 30) * 1.5f, 0).RotatedBy(velocity.ToRotation() + Main.rand.NextFloatDirection() * 0.5f * MathHelper.PiOver4);
+                            int dust = Dust.NewDust(player.Center, 0, 0, DustID.Smoke, dustVel.X * 0.4f, dustVel.Y * 0.4f, 120, default, Main.rand.NextFloat(0.5f, 1.5f));
+                            dustVel = new Vector2(Main.rand.Next(10, 30), 0).RotatedBy(velocity.ToRotation() + Main.rand.NextFloatDirection() * 0.5f * MathHelper.PiOver4);
+                            int dust2 = Dust.NewDust(player.Center, 0, 0, DustID.SolarFlare, dustVel.X * 1.3f, dustVel.Y * 1.3f, 100, default, Main.rand.NextFloat(0.5f, 1.5f));
+                            Main.dust[dust2].velocity = Main.dust[dust2].velocity.RotatedByRandom(0.8f);
+                            Main.dust[dust2].noGravity = true;
+                            Main.dust[dust2].noLight = false;
+                            Main.dust[dust].fadeIn = Main.rand.NextFloat(0.4f, 1.4f);
+                            Main.dust[dust2].fadeIn = Main.rand.NextFloat(0.4f, 1.4f);
+
+                            Main.rand.NextFloat();
+                        }
+                    }
+                    else {
+                        for (int i = 0; i <= 45; i++) {
+                            Vector2 dustVel = new Vector2(Main.rand.Next(10, 30), 0).RotatedBy(velocity.ToRotation() + Main.rand.NextFloatDirection() * 0.5f * MathHelper.PiOver4);
+                            int dust = Dust.NewDust(player.Center, 0, 0, DustID.Smoke, dustVel.X * 0.4f, dustVel.Y * 0.4f, 120, default, Main.rand.NextFloat(0.5f, 1.5f));
+                            dustVel = new Vector2(Main.rand.Next(10, 30), 0).RotatedBy(velocity.ToRotation() + Main.rand.NextFloatDirection() * 0.5f * MathHelper.PiOver4);
+                            int dust2 = Dust.NewDust(player.Center, 0, 0, DustID.SolarFlare, dustVel.X * 1.3f, dustVel.Y * 1.3f, 100, default, Main.rand.NextFloat(0.5f, 1.5f));
+                            Main.dust[dust2].velocity = Main.dust[dust2].velocity.RotatedByRandom(0.8f);
+                            Main.dust[dust2].noGravity = true;
+                            Main.dust[dust2].noLight = false;
+                            Main.dust[dust].fadeIn = Main.rand.NextFloat(0.4f, 1.4f);
+                            Main.dust[dust2].fadeIn = Main.rand.NextFloat(0.4f, 1.4f);
+
+                            Main.rand.NextFloat();
+                        }
                     }
                 }
 
