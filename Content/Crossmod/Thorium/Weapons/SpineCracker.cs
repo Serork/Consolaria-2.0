@@ -76,6 +76,10 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
                 Projectile.usesLocalNPCImmunity = true;
                 Projectile.localNPCHitCooldown = 5;
             }
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.tileCollide = false;
+            }
         }
 
         public override void SafeAI() {
@@ -126,8 +130,8 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
         }
 
         public override bool PreDraw(ref Color lightColor) {
-            Projectile.QuickDrawShadowTrails(lightColor * Projectile.Opacity, 0.5f, 1, 0f);
-            Projectile.QuickDraw(lightColor * Projectile.Opacity);
+            Projectile.QuickDrawShadowTrails(Projectile.GetAlpha(lightColor) * Projectile.Opacity, 0.5f, 1, 0f);
+            Projectile.QuickDraw(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
 
             return false;
         }
@@ -168,6 +172,10 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
             Projectile.Opacity = 0.6f;
 
             Projectile.manualDirectionChange = true;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.tileCollide = false;
+            }
         }
 
         public override void ModifyDamageHitbox(ref Rectangle hitbox) {
