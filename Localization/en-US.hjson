@@ -1451,6 +1451,7 @@ Mods: {
 					Throwing damage has a 10% chance to poison enemies
 					Nearby enemies take extra damage from poison and venom
 					'''
+				SetBonus_Legendary: test
 			}
 
 			ViperLegs: {
@@ -1855,7 +1856,7 @@ Mods: {
 
 			EternalHorror: {
 				DisplayName: Emperor of Darkness
-				Bestiary: Mods.Consolaria.NPCs.EternalHorror.Bestiary
+				Bestiary: Drawing power from a million souls, Emperor of Darkness has finally reclaimed his spot as the greatest threat Terraria must face.
 
 				BossChecklistIntegration: {
 					EntryName: Emperor of Darkness
@@ -2094,8 +2095,8 @@ Mods: {
 			}
 
 			EmperorOfDarknessKillAchievement: {
-				FriendlyName: Emperor Of Darkness Kill Achievement
-				Description: Mods.Consolaria.Achievements.EmperorOfDarknessKillAchievement.Description
+				FriendlyName: Dark Night of the Soul
+				Description: Defeat the Emperor of Darkness, Ocram's true incarnation.
 			}
 		}
 

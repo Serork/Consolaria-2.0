@@ -247,9 +247,12 @@ sealed partial class EternalHorror : ModNPC {
 
         NPC.netAlways = true;
 
-        if (!EternalHorrorSummonHandler.EternalHorrorSummonEnded && !EternalHorrorSummonHandler.EternalHorrorShouldBeSummoned) {
-            NPC.boss = false;
-        }
+        //if (!EternalHorrorSummonHandler.EternalHorrorSummonEnded && !EternalHorrorSummonHandler.EternalHorrorShouldBeSummoned) {
+        //    NPC.boss = false;
+        //}
+        NPC.boss = true;
+
+        NPC.rarity = 5;
     }
 
     private void SetMusic() {

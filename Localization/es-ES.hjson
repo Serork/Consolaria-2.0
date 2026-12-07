@@ -1557,6 +1557,7 @@ Mods: {
 					El daño de lanzamiento tiene un 10% de probabilidad de envenenar a los enemigos
 					Los enemigos cercanos reciben daño adicional por veneno y ponzoña
 					'''
+				// SetBonus_Legendary: test
 			}
 
 			ViperLegs: {
@@ -1961,7 +1962,7 @@ Mods: {
 
 			EternalHorror: {
 				// DisplayName: Emperor of Darkness
-				// Bestiary: Mods.Consolaria.NPCs.EternalHorror.Bestiary
+				// Bestiary: Drawing power from a million souls, Emperor of Darkness has finally reclaimed his spot as the greatest threat Terraria must face.
 
 				BossChecklistIntegration: {
 					// EntryName: Emperor of Darkness
@@ -2200,8 +2201,8 @@ Mods: {
 			}
 
 			EmperorOfDarknessKillAchievement: {
-				// FriendlyName: Emperor Of Darkness Kill Achievement
-				// Description: Mods.Consolaria.Achievements.EmperorOfDarknessKillAchievement.Description
+				// FriendlyName: Dark Night of the Soul
+				// Description: Defeat the Emperor of Darkness, Ocram's true incarnation.
 			}
 		}
 

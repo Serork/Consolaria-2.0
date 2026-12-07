@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Consolaria.Content.Crossmod.Thorium.Armor;
@@ -60,7 +61,7 @@ public sealed class OldViperHelmet : ThoriumItem_ThrowerBase {
         && (legs.type == ModContent.ItemType<ViperLegs>() || legs.type == ModContent.ItemType<OldViperLegs>());
 
     public override void UpdateArmorSet(Player player) {
-        player.setBonus = ViperHelmet.SetBonusText.ToString();
+        player.setBonus = Language.GetTextValue("Mods.Consolaria.ViperHelmet." + (EternalHorror.CanEternalHorrorExistInAWorld ? "SetBonus_Legendary" : "SetBonus"));
 
         player.GetModPlayer<ThoriumPlayer_Consolaria>().IsViperSetBonusActive = true;
     }

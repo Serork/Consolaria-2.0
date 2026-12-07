@@ -178,6 +178,8 @@ sealed class EternalServant : ModNPC {
         NPC.netAlways = true;
 
         NPC.npcSlots = 0f;
+
+        NPC.rarity = 5;
     }
 
     public override void FindFrame(int frameHeight) {
