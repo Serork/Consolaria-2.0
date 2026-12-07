@@ -160,10 +160,8 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
             Projectile.penetrate = EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 1;
             Projectile.timeLeft = 120;
 
-            if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                Projectile.usesLocalNPCImmunity = true;
-                Projectile.localNPCHitCooldown = 10;
-            }
+            Projectile.usesIDStaticNPCImmunity = true;
+            Projectile.idStaticNPCHitCooldown = EternalHorror.CanEternalHorrorExistInAWorld ? 5 : 10;
 
             Projectile.alpha = 255;
 
