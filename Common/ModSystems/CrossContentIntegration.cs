@@ -16,7 +16,8 @@ using Microsoft.Xna.Framework.Graphics;
 
 using System;
 using System.Collections.Generic;
-
+using System.Linq;
+using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
@@ -153,6 +154,9 @@ namespace Consolaria.Common {
                 sb.Draw(texture, centered, color);
             };
 
+            Func<NPC, LocalizedText> lepusDespawnMessage = (npc) => {
+                return Language.GetText("Mods.Consolaria.Lepus.DespawnMessage").WithFormatArgs(npc.FullName);
+            };
             bossChecklistMod.Call(
                 "LogBoss",
                 Mod,
@@ -162,9 +166,14 @@ namespace Consolaria.Common {
                 ModContent.NPCType<Lepus>(),
                 new Dictionary<string, object>() {
                     ["spawnItems"] = lepusSpawnItem,
-                    ["collectibles"] = lepusCollectibles
+                    ["collectibles"] = lepusCollectibles,
+                    ["despawnMessage"] = lepusDespawnMessage
                 }
             );
+
+            Func<NPC, LocalizedText> turkorDespawnMessage = (npc) => {
+                return Language.GetText("Mods.Consolaria.TurkortheUngrateful.DespawnMessage").WithFormatArgs(npc.FullName);
+            };
             bossChecklistMod.Call(
                "LogBoss",
                Mod,
@@ -175,9 +184,14 @@ namespace Consolaria.Common {
                new Dictionary<string, object>() {
                    ["spawnItems"] = turkorSpawnItems,
                    ["collectibles"] = turkorCollectibles,
-                   ["customPortrait"] = turkorCustomPortrait
+                   ["customPortrait"] = turkorCustomPortrait,
+                   ["despawnMessage"] = turkorDespawnMessage
                }
-           );
+            );
+
+            Func<NPC, LocalizedText> ocramDespawnMessage = (npc) => {
+                return Language.GetText("Mods.Consolaria.Ocram.DespawnMessage").WithFormatArgs(npc.FullName);
+            };
             bossChecklistMod.Call(
                "LogBoss",
                Mod,
@@ -189,10 +203,14 @@ namespace Consolaria.Common {
                    ["spawnItems"] = ocramSpawnItem,
                    ["collectibles"] = ocramCollectibles,
                    ["customPortrait"] = ocramCustomPortrait,
-                   ["availability"] = () => !EternalHorror.CanEternalHorrorExistInAWorld
+                   ["availability"] = () => !EternalHorror.CanEternalHorrorExistInAWorld,
+                   ["despawnMessage"] = ocramDespawnMessage
                }
            );
 
+            Func<NPC, LocalizedText> eternalHorrorDespawnMessage = (npc) => {
+                return Language.GetText("Mods.Consolaria.EternalHorror.DespawnMessage").WithFormatArgs(npc.FullName);
+            };
             bossChecklistMod.Call(
                "LogBoss",
                Mod,
@@ -203,7 +221,8 @@ namespace Consolaria.Common {
                new Dictionary<string, object>() {
                    ["spawnItems"] = eternalHorrorSpawnItem,
                    ["collectibles"] = eternalHorrorCollectibles,
-                   ["availability"] = () => EternalHorror.CanEternalHorrorExistInAWorld
+                   ["availability"] = () => EternalHorror.CanEternalHorrorExistInAWorld,
+                   ["despawnMessage"] = eternalHorrorDespawnMessage
                }
             );
         }

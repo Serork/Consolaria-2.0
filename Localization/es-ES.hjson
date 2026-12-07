@@ -1774,7 +1774,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Usando [i:5642]
-					DespawnMessage: ¡Lepus salta hacia el atardecer!
+					DespawnMessage: "{0} salta hacia el atardecer!"
 				}
 			}
 
@@ -1786,7 +1786,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Usando [i:5643] de noche
-					DespawnMessage: Ocram desaparece entre las sombras!
+					DespawnMessage: "{0} desaparece entre las sombras!"
 				}
 			}
 
@@ -1804,7 +1804,7 @@ Mods: {
 				BossChecklistIntegration: {
 					EntryName: Turkor el Desagradecido
 					SpawnInfo: Usando [i:5641] después de invocar a un pavo como mascota
-					DespawnMessage: Turkor el desagradecido se escapa del plato!
+					DespawnMessage: "{0} se escapa del plato!"
 				}
 			}
 
@@ -1948,7 +1948,7 @@ Mods: {
 				BossChecklistIntegration: {
 					// EntryName: Emperor of Darkness
 					// SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
-					// DespawnMessage: Emperor of Darkness disappears back into the abyss!
+					// DespawnMessage: "{0} disappears back into the abyss!"
 				}
 			}
 

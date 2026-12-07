@@ -1759,7 +1759,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Use um [i:Consolaria/SuspiciousLookingEgg]
-					DespawnMessage: Lepus desaparece em alegria!
+					DespawnMessage: "{0} desaparece em alegria!"
 				}
 			}
 
@@ -1771,7 +1771,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Use uma [i:Consolaria/SuspiciousLookingSkull] à noite
-					DespawnMessage: Ocram desaparece nas sombras!
+					DespawnMessage: "{0} desaparece nas sombras!"
 				}
 			}
 
@@ -1789,7 +1789,7 @@ Mods: {
 				BossChecklistIntegration: {
 					EntryName: Peruno o Ingrato
 					SpawnInfo: Use um [i:Consolaria/CursedStuffing] após invocar um peru de estimação
-					DespawnMessage: Peruno o Ingrato não ficou para o jantar!
+					DespawnMessage: "{0} não ficou para o jantar!"
 				}
 			}
 
@@ -1933,7 +1933,7 @@ Mods: {
 				BossChecklistIntegration: {
 					// EntryName: Emperor of Darkness
 					// SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
-					// DespawnMessage: Emperor of Darkness disappears back into the abyss!
+					// DespawnMessage: "{0} disappears back into the abyss!"
 				}
 			}
 

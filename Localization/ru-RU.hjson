@@ -1665,7 +1665,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Используйте [i:Consolaria/SuspiciousLookingEgg].
-					DespawnMessage: Лепус упрыгивает туда, откуда пришёл.
+					DespawnMessage: "{0} упрыгивает туда, откуда пришёл."
 				}
 			}
 
@@ -1677,7 +1677,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Используйте [i:Consolaria/SuspiciousLookingSkull] ночью.
-					DespawnMessage: Окрам исчезает обратно в тень...
+					DespawnMessage: "{0} исчезает обратно в тень..."
 				}
 			}
 
@@ -1695,7 +1695,7 @@ Mods: {
 				BossChecklistIntegration: {
 					EntryName: Индейкор Неблагодарный
 					SpawnInfo: Используйте [i:Consolaria/CursedStuffing], пока за вами следует питомец-индейка
-					DespawnMessage: Индейкор Неблагодарный сбегает с обеденной тарелки!
+					DespawnMessage: "{0} сбегает с обеденной тарелки!"
 				}
 			}
 
@@ -1839,7 +1839,7 @@ Mods: {
 				BossChecklistIntegration: {
 					// EntryName: Emperor of Darkness
 					// SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
-					// DespawnMessage: Emperor of Darkness disappears back into the abyss!
+					// DespawnMessage: "{0} disappears back into the abyss!"
 				}
 			}
 

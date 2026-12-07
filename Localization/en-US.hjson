@@ -1668,7 +1668,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Use a [i:Consolaria/SuspiciousLookingEgg]
-					DespawnMessage: Lepus hops back to where it came from!
+					DespawnMessage: "{0} hops back to where it came from!"
 				}
 			}
 
@@ -1680,7 +1680,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull] at night
-					DespawnMessage: Ocram disappears back into shadows!
+					DespawnMessage: "{0} disappears back into shadows!"
 				}
 			}
 
@@ -1698,7 +1698,7 @@ Mods: {
 				BossChecklistIntegration: {
 					EntryName: Turkor The Ungrateful
 					SpawnInfo: Use a [i:Consolaria/CursedStuffing] after summoning a pet turkey
-					DespawnMessage: Turkor the Ungrateful escapes from the dinner plate!
+					DespawnMessage: "{0} escapes from the dinner plate!"
 				}
 			}
 
@@ -1842,7 +1842,7 @@ Mods: {
 				BossChecklistIntegration: {
 					EntryName: Emperor of Darkness
 					SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
-					DespawnMessage: Emperor of Darkness disappears back into the abyss!
+					DespawnMessage: "{0} disappears back into the abyss!"
 				}
 			}
 
