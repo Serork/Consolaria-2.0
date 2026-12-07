@@ -62,7 +62,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             }
 
             float scale = Projectile.scale;
-            Projectile.scale = scale * 1.5f;
+            Projectile.scale = scale * 2f;
 
             Projectile.QuickDraw(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
 
@@ -72,7 +72,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
         }
 
         public override void SetScytheValues(ref int dustCount, ref int dustType, ref Vector2 dustOffset) {
-            dustCount = 5;
+            dustCount = EternalHorror.CanEternalHorrorExistInAWorld ? 10 : 5;
             dustType = DustID.PurpleTorch;
             dustOffset = new Vector2(0f, Main.rand.NextFloat(10f, 40f) - 10f);
         }
@@ -81,7 +81,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             hitbox.Inflate(12, 12);
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                float extraSize = 4.5f;
+                float extraSize = 9.5f;
 
                 hitbox.Inflate((int)(12 * extraSize), (int)(12 * extraSize));
             }
@@ -104,7 +104,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             dust.noLight = dust.noLightEmittence = Main.rand.NextBool();
 
             if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                dust.position += dust.position.DirectionFrom(Projectile.GetOwnerAsPlayer().GetPlayerCorePoint()) * 50f;
+                dust.position += dust.position.DirectionFrom(Projectile.GetOwnerAsPlayer().GetPlayerCorePoint()) * 100f;
             }
         }
 
