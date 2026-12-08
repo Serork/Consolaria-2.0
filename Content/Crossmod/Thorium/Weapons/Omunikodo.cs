@@ -57,7 +57,7 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithZenithOcramVariant<Omunikodo>(Item);
+        Helper.ReplaceWithLegendaryOcramVariant<Omunikodo>(Item);
     }
 
     public override void BardUseAnimation(Player player) {

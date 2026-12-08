@@ -52,7 +52,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithZenithOcramVariant<JadeSeal>(Item);
+        Helper.ReplaceWithLegendaryOcramVariant<JadeSeal>(Item);
     }
 
     public override bool AltFunctionUse(Player player) => true;

@@ -1,7 +1,7 @@
 Mods: {
 	Consolaria: {
 		OcramSummonCondition: ""
-		EternalHorrorSummonCondition: in a Zenith world
+		EternalHorrorSummonCondition: in a Legendary world
 		CantUseSusSkull: "'It has no effect in this world'"
 		ConsolariaDev: "'Great for impersonating Consolaria devs? Sure!'"
 		Credits: Consolaria Credits
@@ -272,19 +272,19 @@ Mods: {
 			AncientPhantasmalHeadgear: {
 				DisplayName: Ancient Phantasmal Headgear
 				Tooltip: "{$Items.PhantasmalHeadgear.Tooltip}"
-				Tooltip_Zenith: "{$Items.PhantasmalHeadgear.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.PhantasmalHeadgear.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalRobe: {
 				DisplayName: Ancient Phantasmal Robe
 				Tooltip: "{$Items.PhantasmalRobe.Tooltip}"
-				Tooltip_Zenith: "{$Items.PhantasmalRobe.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.PhantasmalRobe.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalSubligar: {
 				DisplayName: Ancient Phantasmal Subligar
 				Tooltip: "{$Items.PhantasmalSubligar.Tooltip}"
-				Tooltip_Zenith: "{$Items.PhantasmalSubligar.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.PhantasmalSubligar.Tooltip_Legendary}"
 			}
 
 			PhantasmalHeadgear: {
@@ -295,7 +295,7 @@ Mods: {
 					10% increased magic damage
 					10% increased magic critical strike chance
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					Increases maximum mana by 50
 					15% increased magic damage
@@ -311,7 +311,7 @@ Mods: {
 					Increases maximum mana by 70
 					15% increased magic damage
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					Increases maximum mana by 70 and 23% reduced mana cost
 					23% increased magic damage
@@ -326,7 +326,7 @@ Mods: {
 					5% increased magic damage
 					12% increased movement speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					Increases maximum mana by 30
 					8% increased magic damage
@@ -337,19 +337,19 @@ Mods: {
 			AncientDragonBreastplate: {
 				DisplayName: Ancient Dragon Breastplate
 				Tooltip: "{$Items.DragonBreastplate.Tooltip}"
-				Tooltip_Zenith: "{$Items.DragonBreastplate.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
 			}
 
 			AncientDragonGreaves: {
 				DisplayName: Ancient Dragon Greaves
 				Tooltip: "{$Items.DragonGreaves.Tooltip}"
-				Tooltip_Zenith: "{$Items.DragonGreaves.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
 			}
 
 			AncientDragonMask: {
 				DisplayName: Ancient Dragon Mask
 				Tooltip: "{$Items.DragonMask.Tooltip}"
-				Tooltip_Zenith: "{$Items.DragonMask.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
 			}
 
 			DragonBreastplate: {
@@ -360,7 +360,7 @@ Mods: {
 					10% increased melee critical strike chance
 					15% increased melee speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					15% increased melee damage
 					15% increased melee critical strike chance
@@ -378,7 +378,7 @@ Mods: {
 					5% increased melee critical strike chance
 					20% increased movement speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					8% increased melee damage
 					8% increased melee critical strike chance
@@ -395,7 +395,7 @@ Mods: {
 					15% increased melee damage
 					15% increased melee speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					23% increased melee damage
 					15% increased melee speed
@@ -424,19 +424,19 @@ Mods: {
 			AncientTitanHelmet: {
 				DisplayName: Ancient Titan Helmet
 				Tooltip: "{$Items.TitanHelmet.Tooltip}"
-				Tooltip_Zenith: "{$Items.TitanHelmet.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
 			}
 
 			AncientTitanLeggings: {
 				DisplayName: Ancient Titan Leggings
 				Tooltip: "{$Items.TitanLeggings.Tooltip}"
-				Tooltip_Zenith: "{$Items.TitanLeggings.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
 			}
 
 			AncientTitanMail: {
 				DisplayName: Ancient Titan Mail
 				Tooltip: "{$Items.TitanMail.Tooltip}"
-				Tooltip_Zenith: "{$Items.TitanMail.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
 			}
 
 			TitanHelmet: {
@@ -447,7 +447,7 @@ Mods: {
 					10% increased ranged critical strike chance
 					25% chance to not consume ammo
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					15% increased ranged damage
 					15% increased ranged critical strike chance
@@ -468,7 +468,7 @@ Mods: {
 					18% increased movement speed
 					15% chance to not consume ammo
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					15% increased ranged damage
 					27% increased movement speed
@@ -484,7 +484,7 @@ Mods: {
 					10% increased ranged critical strike chance
 					20% chance to not consume ammo
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					23% increased ranged damage
 					25% increased ranged critical strike chance
@@ -495,19 +495,19 @@ Mods: {
 			AncientWarlockHood: {
 				DisplayName: Ancient Warlock Hood
 				Tooltip: "{$Items.WarlockHood.Tooltip}"
-				Tooltip_Zenith: "{$Items.WarlockHood.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
 			}
 
 			AncientWarlockLeggings: {
 				DisplayName: Ancient Warlock Leggings
 				Tooltip: "{$Items.WarlockLeggings.Tooltip}"
-				Tooltip_Zenith: "{$Items.WarlockLeggings.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
 			}
 
 			AncientWarlockRobe: {
 				DisplayName: Ancient Warlock Robe
 				Tooltip: "{$Items.WarlockRobe.Tooltip}"
-				Tooltip_Zenith: "{$Items.WarlockRobe.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
 			}
 
 			WarlockHood: {
@@ -517,7 +517,7 @@ Mods: {
 					Increases your max number of minions by 1
 					Increases summon damage by 20%
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					Increases your max number of minions by 1
 					Increases summon damage by 27%
@@ -534,7 +534,7 @@ Mods: {
 					Increases summon damage by 20%
 					15% increased movement speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					Increases your max number of minions by 2
 					Increases your max number of sentries by 1
@@ -550,7 +550,7 @@ Mods: {
 					Increases your max number of minions by 1
 					Increases summon damage by 20%
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					Increases your max number of minions by 2
 					Increases your max number of sentries by 1
@@ -1127,7 +1127,7 @@ Mods: {
 				Tooltip:
 					'''
 					Has a chance to stun enemies on hit
-					'Zenith arrows from Cupid himself'
+					'Legendary arrows from Cupid himself'
 					'''
 			}
 
@@ -1303,55 +1303,55 @@ Mods: {
 			OldSeraphimChestplate: {
 				DisplayName: Ancient Seraphim Vesture
 				Tooltip: "{$Items.SeraphimChestplate.Tooltip}"
-				Tooltip_Zenith: "{$Items.SeraphimChestplate.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
 			}
 
 			OldSeraphimHelmet: {
 				DisplayName: Ancient Seraphim Visage
 				Tooltip: "{$Items.SeraphimHelmet.Tooltip}"
-				Tooltip_Zenith: "{$Items.SeraphimHelmet.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
 			}
 
 			OldSeraphimLegs: {
 				DisplayName: Ancient Seraphim Treads
 				Tooltip: "{$Items.SeraphimLegs.Tooltip}"
-				Tooltip_Zenith: "{$Items.SeraphimLegs.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
 			}
 
 			OldSirenChestplate: {
 				DisplayName: Ancient Siren Chestplate
 				Tooltip: "{$Items.SirenChestplate.Tooltip}"
-				Tooltip_Zenith: "{$Items.SirenChestplate.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
 			}
 
 			OldSirenHelmet: {
 				DisplayName: Ancient Siren Headgear
 				Tooltip: "{$Items.SirenHelmet.Tooltip}"
-				Tooltip_Zenith: "{$Items.SirenHelmet.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
 			}
 
 			OldSirenLegs: {
 				DisplayName: Ancient Siren Tail
 				Tooltip: "{$Items.SirenLegs.Tooltip}"
-				Tooltip_Zenith: "{$Items.SirenLegs.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
 			}
 
 			OldViperChestplate: {
 				DisplayName: Ancient Viper Jacket
 				Tooltip: "{$Items.ViperChestplate.Tooltip}"
-				Tooltip_Zenith: "{$Items.ViperChestplate.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
 			}
 
 			OldViperHelmet: {
 				DisplayName: Ancient Viper Helmet
 				Tooltip: "{$Items.ViperHelmet.Tooltip}"
-				Tooltip_Zenith: "{$Items.ViperHelmet.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
 			}
 
 			OldViperLegs: {
 				DisplayName: Ancient Viper Pants
 				Tooltip: "{$Items.ViperLegs.Tooltip}"
-				Tooltip_Zenith: "{$Items.ViperLegs.Tooltip_Zenith}"
+				Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
 			}
 
 			SeraphimChestplate: {
@@ -1363,7 +1363,7 @@ Mods: {
 					20% decreased mana cost
 					Healing spells will heal an additional 3 life
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					45% decreased non-radiant damage
 					75% increased radiant damage
@@ -1382,7 +1382,7 @@ Mods: {
 					Maximum mana increased by 60
 					Healing spells will heal an additional 2 life
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					30% decreased non-radiant damage
 					53% increased radiant damage
@@ -1403,7 +1403,7 @@ Mods: {
 					Healing spells will heal an additional 2 life
 					15% increased movement speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					30% decreased non-radiant damage
 					53% increased radiant damage
@@ -1421,7 +1421,7 @@ Mods: {
 					Increases the chance for inspiration notes to drop by 10%
 					Increases the duration of your symphonic empowerments by 6 seconds
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					15% increased symphonic damage
 					Increases the chance for inspiration notes to drop by 15%
@@ -1437,7 +1437,7 @@ Mods: {
 					4% increased symphonic critical strike chance
 					Increases inspiration regeneration rate by 20%
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					12% increased symphonic playing speed
 					6% increased symphonic critical strike chance
@@ -1454,7 +1454,7 @@ Mods: {
 					6% increased symphonic critical strike chance
 					15% increased movement speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					15% increased symphonic damage
 					9% increased symphonic critical strike chance
@@ -1470,7 +1470,7 @@ Mods: {
 					20% increased throwing velocity
 					15% increased throwing speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					15% increased throwing damage
 					30% increased throwing velocity
@@ -1486,7 +1486,7 @@ Mods: {
 					33% chance not to consume thrown items
 					Increases your maximum technique points by 2
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					30% increased throwing damage
 					50% chance not to consume thrown items
@@ -1507,7 +1507,7 @@ Mods: {
 					25% increased throwing critical strike chance
 					15% increased movement speed
 					'''
-				Tooltip_Zenith:
+				Tooltip_Legendary:
 					'''
 					30% increased throwing damage
 					38% increased throwing critical strike chance

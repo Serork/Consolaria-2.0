@@ -36,7 +36,7 @@ namespace Consolaria.Content.Items.Armor.Ranged {
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            Helper.ReplaceWithZenithOcramTooltip<AncientTitanLeggings>(tooltips);
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientTitanLeggings>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
@@ -49,15 +49,15 @@ namespace Consolaria.Content.Items.Armor.Ranged {
                 player.GetDamage(DamageClass.Ranged) += 0.1f;
             }
 
-            Helper.ReplaceWithZenithOcramVariant<AncientTitanLeggings>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanLeggings>(Item);
         }
 
         public override void UpdateVanity(Player player) {
-            Helper.ReplaceWithZenithOcramVariant<AncientTitanLeggings>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanLeggings>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            Helper.ReplaceWithZenithOcramVariant<AncientTitanLeggings>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientTitanLeggings>(Item);
         }
     }
 }

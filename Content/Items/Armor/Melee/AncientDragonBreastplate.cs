@@ -36,7 +36,7 @@ namespace Consolaria.Content.Items.Armor.Melee {
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            Helper.ReplaceWithZenithOcramTooltip<AncientDragonBreastplate>(tooltips);
+            Helper.ReplaceWithLegendaryOcramTooltip<AncientDragonBreastplate>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
@@ -54,15 +54,15 @@ namespace Consolaria.Content.Items.Armor.Melee {
                 player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
             }
 
-            Helper.ReplaceWithZenithOcramVariant<AncientDragonBreastplate>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonBreastplate>(Item);
         }
 
         public override void UpdateVanity(Player player) {
-            Helper.ReplaceWithZenithOcramVariant<AncientDragonBreastplate>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonBreastplate>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            Helper.ReplaceWithZenithOcramVariant<AncientDragonBreastplate>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<AncientDragonBreastplate>(Item);
         }
     }
 }

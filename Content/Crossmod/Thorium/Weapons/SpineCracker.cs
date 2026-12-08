@@ -43,7 +43,7 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithZenithOcramVariant<SpineCracker>(Item);
+        Helper.ReplaceWithLegendaryOcramVariant<SpineCracker>(Item);
     }
 
     public override void SetThrowerValues(ref bool isThrowerNon, ref bool IsThrowerNeedle, ref bool IsThrowerTomahawk, ref bool IsThrowerCaltrop) {

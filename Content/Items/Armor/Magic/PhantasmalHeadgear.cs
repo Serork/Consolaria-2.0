@@ -45,7 +45,7 @@ namespace Consolaria.Content.Items.Armor.Magic {
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            Helper.ReplaceWithZenithOcramTooltip<PhantasmalHeadgear>(tooltips);
+            Helper.ReplaceWithLegendaryOcramTooltip<PhantasmalHeadgear>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
@@ -62,15 +62,15 @@ namespace Consolaria.Content.Items.Armor.Magic {
                 player.GetDamage(DamageClass.Magic) += 0.1f;
             }
 
-            Helper.ReplaceWithZenithOcramVariant<PhantasmalHeadgear>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<PhantasmalHeadgear>(Item);
         }
 
         public override void UpdateVanity(Player player) {
-            Helper.ReplaceWithZenithOcramVariant<PhantasmalHeadgear>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<PhantasmalHeadgear>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            Helper.ReplaceWithZenithOcramVariant<PhantasmalHeadgear>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<PhantasmalHeadgear>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)

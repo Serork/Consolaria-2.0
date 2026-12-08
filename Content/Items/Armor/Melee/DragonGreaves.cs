@@ -36,7 +36,7 @@ namespace Consolaria.Content.Items.Armor.Melee {
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            Helper.ReplaceWithZenithOcramTooltip<DragonGreaves>(tooltips);
+            Helper.ReplaceWithLegendaryOcramTooltip<DragonGreaves>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
@@ -54,15 +54,15 @@ namespace Consolaria.Content.Items.Armor.Melee {
                 player.moveSpeed += 0.2f;
             }
 
-            Helper.ReplaceWithZenithOcramVariant<DragonGreaves>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<DragonGreaves>(Item);
         }
 
         public override void UpdateVanity(Player player) {
-            Helper.ReplaceWithZenithOcramVariant<DragonGreaves>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<DragonGreaves>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            Helper.ReplaceWithZenithOcramVariant<DragonGreaves>(Item);
+            Helper.ReplaceWithLegendaryOcramVariant<DragonGreaves>(Item);
         }
     }
 }
