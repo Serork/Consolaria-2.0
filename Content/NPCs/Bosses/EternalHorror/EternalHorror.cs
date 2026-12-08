@@ -101,7 +101,7 @@ sealed partial class EternalHorror : ModNPC {
 
     public EternalHorror Self => NPC.As<EternalHorror>();
 
-    public static bool CanEternalHorrorExistInAWorld => Main.getGoodWorld || ModContent.GetInstance<ConsolariaConfig>().Ocram;
+    public static bool CanEternalHorrorExistInAWorld => (Main.getGoodWorld && Main.remixWorld) || ModContent.GetInstance<ConsolariaConfig>().Ocram;
 
     public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
         scale = 1.5f;
@@ -168,7 +168,7 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     private void On_NPC_OnGameEventClearedForTheFirstTime(On_NPC.orig_OnGameEventClearedForTheFirstTime orig, int gameEventId) {
-        if (gameEventId == 10 && Main.getGoodWorld) {
+        if (gameEventId == 10 && EternalHorror.CanEternalHorrorExistInAWorld) {
             LanternNight.NextNightIsLanternNight = true;
 
             return;

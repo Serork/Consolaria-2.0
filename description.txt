@@ -2,7 +2,6 @@ Tons of exclusive mobile & old-gen console features were removed with the releas
 
 This includes:
 - Lepus, Turkor & Ocram - all with brand new AI, Treasure Bags, Master Mode drops & music themes
-- Emperor of Darkness - Ocram's true form battle for Legendary worlds
 - New & improved loot - including weapons, armors and more
 - In-game events - Chinese New Year, Valentine's Day, St. Patrick's Day & Oktoberfest
 - Heart Shrine, Jungle Sanctum and Second Pyramid Room structures
@@ -11,6 +10,7 @@ This includes:
 - A variety of ported pets, complete with extra animations
 - Mc MoneyPants NPC
 - Cross-mod content for Thorium Mod's Bard, Healer and Thrower classes
+- Emperor of Darkness - an optional endgame revamp of the Ocram fight
 - Support for Boss Checklist, Fargo's Mutant Mod, Achievement Mod, Music Display and Munchies
 - Holy Hand Grenade!
 
