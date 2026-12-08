@@ -1,6 +1,8 @@
 ## License
 
-**Consolaria is licensed under the GNU General Public License v3.0:**
+**Consolaria is licensed under the GNU General Public License v3.0.**
+
+The following applies to the Consolaria Mod as a whole:
 - Any materials lifted from this repository must be credited appropriately.
 - Assets lifted from various versions of Terraria are subject to their respective copyright and are used in accordance with Re-Logic Modding Rules & Guidelines.
 - All music tracks are the property of their respective composers and are used with permission.
