@@ -4,7 +4,6 @@ Tons of exclusive mobile & old-gen console features were removed with the releas
 
 **This includes:**
 - **Lepus, Turkor & Ocram** - all with brand new AI, Treasure Bags, Master Mode drops & music themes
-- **Emperor of Darkness** - Ocram's true form battle for Legendary worlds
 - **New & improved loot** - including weapons, armors and more
 - **In-game events** - Chinese New Year, Valentine's Day, St. Patrick's Day & Oktoberfest
 - **Heart Shrine**, **Jungle Sanctum** and **Second Pyramid Room** structures
@@ -13,13 +12,9 @@ Tons of exclusive mobile & old-gen console features were removed with the releas
 - **A variety of ported pets**, complete with extra animations
 - **Mc MoneyPants** NPC
 - **Cross-mod content** for **[Thorium Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416)**'s Bard, Healer and Thrower classes
+- **Emperor of Darkness** - an optional endgame revamp of the Ocram fight
 - **Support for** **[Boss Checklist](https://steamcommunity.com/sharedfiles/filedetails/?id=2669644269)**, **[Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073)**, **[Music Display](https://steamcommunity.com/sharedfiles/filedetails/?id=2985966860)** and **[Munchies](https://steamcommunity.com/sharedfiles/filedetails/?id=3310041861)**
 - **Holy Hand Grenade!**
-
-> [!NOTE]
-> No AI has been used in the creation of any materials in this repository.  
-> AI training or referencing of this repository, its assets, code, or any other content therein is not allowed.  
-> Pull requests that use AI are not allowed, and will be rejected judiciously.
 
 Holiday content is always active by default and can be restricted to the corresponding dates using the config menu.
 
