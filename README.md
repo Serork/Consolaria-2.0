@@ -16,12 +16,14 @@ This includes:
 - **Support for** **[Boss Checklist](https://steamcommunity.com/sharedfiles/filedetails/?id=2669644269)**, **[Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073)**, **[Achievement Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2927542027)**, **[Music Display](https://steamcommunity.com/sharedfiles/filedetails/?id=2985966860)** and **[Munchies](https://steamcommunity.com/sharedfiles/filedetails/?id=3310041861)**
 - **Holy Hand Grenade!**
 
-No AI has been used in the creation of any materials in this repository. 
-AI training or referencing of this repository, its assets, code, or any other content therein is not allowed. Pull requests that use AI are not allowed, and will be rejected judiciously.
-
 Holiday content is always active by default and can be restricted to the corresponding dates using the config menu.
 
 Also try [Heartbeataria](https://steamcommunity.com/sharedfiles/filedetails/?id=2958674071) for content from Chinese editions of the game  and [Miscellanaria](https://steamcommunity.com/sharedfiles/filedetails/?id=3131402417) for unreleased items: together, the mods make PC Terraria the most complete experience ever!
+
+## AI
+
+No AI has been used in the creation of any materials in this repository. 
+AI training or referencing of this repository, its assets, code, or any other content therein is not allowed. Pull requests that use AI are not allowed, and will be rejected judiciously.
 
 ## Credits
 
