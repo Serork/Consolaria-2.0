@@ -1,5 +1,5 @@
 displayName = Consolaria
-author = RoA Gang (has2r, peege.on, Serork)
+author = RoA Gang (has2r, peege.on, Serork and friends)
 
 version = 2.3
 homepage = https://forums.terraria.org/index.php?threads/consolaria.62570/
