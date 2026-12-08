@@ -13,7 +13,7 @@ Tons of exclusive mobile & old-gen console features were removed with the releas
 - **A variety of ported pets**, complete with extra animations
 - **Mc MoneyPants** NPC
 - **Cross-mod content** for **[Thorium Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416)**'s Bard, Healer and Thrower classes
-- **Support for** **[Boss Checklist](https://steamcommunity.com/sharedfiles/filedetails/?id=2669644269)**, **[Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073)**, **[Achievement Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2927542027)**, **[Music Display](https://steamcommunity.com/sharedfiles/filedetails/?id=2985966860)** and **[Munchies](https://steamcommunity.com/sharedfiles/filedetails/?id=3310041861)**
+- **Support for** **[Boss Checklist](https://steamcommunity.com/sharedfiles/filedetails/?id=2669644269)**, **[Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073)**, **[Music Display](https://steamcommunity.com/sharedfiles/filedetails/?id=2985966860)** and **[Munchies](https://steamcommunity.com/sharedfiles/filedetails/?id=3310041861)**
 - **Holy Hand Grenade!**
 
 > [!NOTE]
