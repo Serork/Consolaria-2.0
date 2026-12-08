@@ -1888,6 +1888,11 @@ Mods: {
 				// DisplayName: Dark Servant
 				// Bestiary: Evil creatures manifested from Emperor of Darkness, brought forth to protect their master by any means necessary.
 			}
+
+			EyeOfTheEnd: {
+				// Bestiary: Mods.Consolaria.NPCs.EyeOfTheEnd.Bestiary
+				// DisplayName: Eye Of The End
+			}
 		}
 
 		Projectiles: {
