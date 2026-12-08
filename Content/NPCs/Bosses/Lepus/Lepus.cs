@@ -11,10 +11,10 @@ using Consolaria.Content.Items.Summons;
 using Consolaria.Content.Items.Vanity;
 using Consolaria.Content.Items.Weapons.Ranged;
 using Consolaria.Content.Items.Weapons.Summon;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -33,6 +33,8 @@ namespace Consolaria.Content.NPCs.Bosses.Lepus {
     internal class Lepus : ConsolariaModBoss {
         private int _jumpCount_Cap;
         private Vector2 _tempPlayerPosition = default;
+
+        private static Asset<Texture2D> _epicTexture = null;
 
         public static LocalizedText BestiaryText {
             get; private set;
@@ -160,6 +162,10 @@ namespace Consolaria.Content.NPCs.Bosses.Lepus {
             NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
 
             BestiaryText = this.GetLocalization("Bestiary");
+
+            if (!Main.dedServ) {
+                _epicTexture = ModContent.Request<Texture2D>(Texture + "Epic");
+            }
         }
 
         public override void SetDefaults() {
@@ -294,7 +300,7 @@ namespace Consolaria.Content.NPCs.Bosses.Lepus {
             => NPC.CountNPCS(Type) <= 1 && State != STATE_DEAD_PLAYERS;
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
-            Texture2D texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
+            Texture2D texture = EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld ? _epicTexture.Value : (Texture2D)ModContent.Request<Texture2D>(Texture);
             SpriteEffects effects = NPC.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = new Vector2(FrameWidth, FrameHeight) / 2f;
             bool didAdvancedJump = AdvancedJumped && Math.Abs(NPC.velocity.X) > 0.5f;
@@ -835,35 +841,43 @@ namespace Consolaria.Content.NPCs.Bosses.Lepus {
         }
 
         private void SpawnEggs() {
+            if (EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
+                SpawnBigEgg(true);
+            }
+
             if (AdvancedJumped && !Main.expertMode) {
                 AdvancedJumped = false;
             }
-            if (Main.netMode == NetmodeID.MultiplayerClient) {
-                return;
-            }
-            for (int i = -2; i < 1; i++) {
-                Vector2 velocity = new Vector2(13f, 0f);
-                velocity = velocity.RotatedBy((double)((float)(float)-i * MathHelper.TwoPi / 10f), Vector2.Zero);
-                int index = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SmallEgg>());
-                int toPlayer = Main.player[NPC.target].Center.X < NPC.Center.X ? -1 : 1;
-                Main.npc[index].velocity.X = velocity.X * toPlayer;
-                Main.npc[index].velocity.Y = -velocity.Y / 2f;
-                if (Main.netMode == NetmodeID.Server && index < Main.maxNPCs) {
-                    NetMessage.SendData(MessageID.SyncNPC, number: index);
+
+            if (!EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
+                if (Main.netMode != NetmodeID.MultiplayerClient) {
+                    for (int i = -2; i < 1; i++) {
+                        Vector2 velocity = new Vector2(13f, 0f);
+                        velocity = velocity.RotatedBy((double)((float)(float)-i * MathHelper.TwoPi / 10f), Vector2.Zero);
+                        int index = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SmallEgg>());
+                        int toPlayer = Main.player[NPC.target].Center.X < NPC.Center.X ? -1 : 1;
+                        Main.npc[index].velocity.X = velocity.X * toPlayer;
+                        Main.npc[index].velocity.Y = -velocity.Y / 2f;
+                        if (Main.netMode == NetmodeID.Server && index < Main.maxNPCs) {
+                            NetMessage.SendData(MessageID.SyncNPC, number: index);
+                        }
+                    }
                 }
             }
             JustSpawned = true;
         }
 
-        private void SpawnBigEgg() {
-            if (!AdvancedJumped2) {
-                AdvancedJumped2 = true;
-            }
-            if (!AdvancedJumped && Main.expertMode) {
-                AdvancedJumped = true;
+        private void SpawnBigEgg(bool hard = false) {
+            if (!hard) {
+                if (!AdvancedJumped2) {
+                    AdvancedJumped2 = true;
+                }
+                if (!AdvancedJumped && Main.expertMode) {
+                    AdvancedJumped = true;
+                }
             }
             int type = ModContent.NPCType<BigEgg>();
-            if (Main.netMode == NetmodeID.MultiplayerClient || NPC.CountNPCS(type) > 1) {
+            if (Main.netMode == NetmodeID.MultiplayerClient || (!EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld && NPC.CountNPCS(type) > 1)) {
                 return;
             }
             int index = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, type);
