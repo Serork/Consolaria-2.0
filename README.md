@@ -2,7 +2,7 @@
 
 Tons of exclusive mobile & old-gen console features were removed with the release of Terraria 1.3. Consolaria brings this unique content back, reworked and rebalanced for modern Terraria.
 
-This includes:
+**This includes:**
 - **Lepus, Turkor & Ocram** - all with brand new AI, Treasure Bags, Master Mode drops & music themes
 - **Emperor of Darkness** - Ocram's true form battle for Legendary worlds
 - **New & improved loot** - including weapons, armors and more
