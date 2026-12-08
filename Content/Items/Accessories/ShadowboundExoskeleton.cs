@@ -45,7 +45,7 @@ namespace Consolaria.Content.Items.Accessories {
 
             Item.expert = true;
 
-            Item.DamageType = DamageClass.Melee;
+            Item.DamageType = DamageClass.Generic;
             Item.damage = ItemMeleeDamage;
             Item.knockBack = 13f;
 
@@ -130,8 +130,8 @@ namespace Consolaria.Content.Items.Accessories {
                                 float num = 30f * meleeDamage;
                                 float num2 = 9f;
                                 */
-                                float num = Player.GetTotalDamage(DamageClass.Melee).ApplyTo(EternalHorror.CanEternalHorrorExistInAWorld ? 270 : 90);
-                                float num2 = Player.GetTotalKnockback(DamageClass.Melee).ApplyTo(EternalHorror.CanEternalHorrorExistInAWorld ? 18f : 13f);
+                                float num = Player.GetTotalDamage(DamageClass.Generic).ApplyTo(EternalHorror.CanEternalHorrorExistInAWorld ? 270 : 90);
+                                float num2 = Player.GetTotalKnockback(DamageClass.Generic).ApplyTo(EternalHorror.CanEternalHorrorExistInAWorld ? 18f : 13f);
                                 bool crit = false;
 
                                 // Knockback glove and buff moved to UpdateEquips and Update
@@ -143,7 +143,7 @@ namespace Consolaria.Content.Items.Accessories {
                                     num2 *= 1.5f;
                                 */
 
-                                if (Main.rand.Next(100) < (Player.GetTotalCritChance(DamageClass.Melee) + (EternalHorror.CanEternalHorrorExistInAWorld ? 25 : 0)))
+                                if (Main.rand.Next(100) < (Player.GetTotalCritChance(DamageClass.Generic) + (EternalHorror.CanEternalHorrorExistInAWorld ? 25 : 0)))
                                     crit = true;
 
                                 int num3 = Player.direction;
@@ -154,7 +154,7 @@ namespace Consolaria.Content.Items.Accessories {
                                     num3 = 1;
 
                                 if (Player.whoAmI == Main.myPlayer)
-                                    Player.ApplyDamageToNPC(nPC, (int)num, num2, num3, crit, DamageClass.Melee);
+                                    Player.ApplyDamageToNPC(nPC, (int)num, num2, num3, crit, DamageClass.Generic);
 
                                 //eocDash = 10;
                                 //dashDelay = 30;

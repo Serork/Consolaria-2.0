@@ -300,7 +300,7 @@ namespace Consolaria.Content.NPCs.Bosses.Lepus {
             => NPC.CountNPCS(Type) <= 1 && State != STATE_DEAD_PLAYERS;
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
-            Texture2D texture = Main.getGoodWorld ? _epicTexture.Value : (Texture2D)ModContent.Request<Texture2D>(Texture);
+            Texture2D texture = EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld ? _epicTexture.Value : (Texture2D)ModContent.Request<Texture2D>(Texture);
             SpriteEffects effects = NPC.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = new Vector2(FrameWidth, FrameHeight) / 2f;
             bool didAdvancedJump = AdvancedJumped && Math.Abs(NPC.velocity.X) > 0.5f;
@@ -841,7 +841,7 @@ namespace Consolaria.Content.NPCs.Bosses.Lepus {
         }
 
         private void SpawnEggs() {
-            if (Main.getGoodWorld) {
+            if (EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
                 SpawnBigEgg(true);
             }
 
@@ -849,7 +849,7 @@ namespace Consolaria.Content.NPCs.Bosses.Lepus {
                 AdvancedJumped = false;
             }
 
-            if (!Main.getGoodWorld) {
+            if (!EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
                 if (Main.netMode != NetmodeID.MultiplayerClient) {
                     for (int i = -2; i < 1; i++) {
                         Vector2 velocity = new Vector2(13f, 0f);
@@ -877,7 +877,7 @@ namespace Consolaria.Content.NPCs.Bosses.Lepus {
                 }
             }
             int type = ModContent.NPCType<BigEgg>();
-            if (Main.netMode == NetmodeID.MultiplayerClient || (!Main.getGoodWorld && NPC.CountNPCS(type) > 1)) {
+            if (Main.netMode == NetmodeID.MultiplayerClient || (!EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld && NPC.CountNPCS(type) > 1)) {
                 return;
             }
             int index = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, type);

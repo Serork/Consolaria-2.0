@@ -101,7 +101,7 @@ sealed partial class EternalHorror : ModNPC {
 
     public EternalHorror Self => NPC.As<EternalHorror>();
 
-    public static bool CanEternalHorrorExistInAWorld => (Main.getGoodWorld && Main.remixWorld) || ModContent.GetInstance<ConsolariaConfig>().Ocram;
+    public static bool CanEternalHorrorExistInAWorld => (Main.getGoodWorld/* && Main.remixWorld*/) || ModContent.GetInstance<ConsolariaConfig>().Ocram;
 
     public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
         scale = 1.5f;
