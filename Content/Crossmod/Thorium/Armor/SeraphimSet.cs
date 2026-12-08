@@ -46,26 +46,26 @@ public sealed class SeraphimHelmet : ThoriumItem_HealerBase {
     }
 
     public override void ModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<SeraphimHelmet>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<SeraphimHelmet>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimHelmet>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimHelmet>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimHelmet>(Item);
     }
 
     public static void ApplyEquipEffects(Player player) {
@@ -76,7 +76,7 @@ public sealed class SeraphimHelmet : ThoriumItem_HealerBase {
         player.statManaMax2 += 60;
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetDamage(DamageClass.Generic) -= 0.3f;
         player.GetDamage(ThoriumDamageBase<HealerDamage>.Instance) += 0.53f;
         player.manaCost -= 0.3f;
@@ -256,26 +256,26 @@ public sealed class SeraphimChestplate : ThoriumItem_HealerBase {
     }
 
     public override void ModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<SeraphimChestplate>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<SeraphimChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimChestplate>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimChestplate>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimChestplate>(Item);
     }
 
     public static void ApplyEquipEffects(Player player) {
@@ -285,7 +285,7 @@ public sealed class SeraphimChestplate : ThoriumItem_HealerBase {
         player.GetThoriumPlayer().healBonus += 3;
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetDamage(DamageClass.Generic) -= 0.45f;
         player.GetDamage(ThoriumDamageBase<HealerDamage>.Instance) += 0.75f;
         player.manaCost -= 0.3f;
@@ -320,26 +320,26 @@ public sealed class SeraphimLegs : ThoriumItem_HealerBase {
     }
 
     public override void ModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<SeraphimLegs>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<SeraphimLegs>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimLegs>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimLegs>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SeraphimLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SeraphimLegs>(Item);
     }
 
     public static void ApplyEquipEffects(Player player) {
@@ -350,7 +350,7 @@ public sealed class SeraphimLegs : ThoriumItem_HealerBase {
         player.moveSpeed += 0.15f;
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetDamage(DamageClass.Generic) -= 0.3f;
         player.GetDamage(ThoriumDamageBase<HealerDamage>.Instance) += 0.53f;
         player.manaCost -= 0.23f;

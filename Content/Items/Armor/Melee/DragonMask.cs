@@ -46,7 +46,7 @@ namespace Consolaria.Content.Items.Armor.Melee {
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            Helper.ReplaceWithLegendaryOcramTooltip<DragonMask>(tooltips);
+            Helper.ReplaceWithZenithOcramTooltip<DragonMask>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
@@ -62,15 +62,15 @@ namespace Consolaria.Content.Items.Armor.Melee {
                 player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
             }
 
-            Helper.ReplaceWithLegendaryOcramVariant<DragonMask>(Item);
+            Helper.ReplaceWithZenithOcramVariant<DragonMask>(Item);
         }
 
         public override void UpdateVanity(Player player) {
-            Helper.ReplaceWithLegendaryOcramVariant<DragonMask>(Item);
+            Helper.ReplaceWithZenithOcramVariant<DragonMask>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            Helper.ReplaceWithLegendaryOcramVariant<DragonMask>(Item);
+            Helper.ReplaceWithZenithOcramVariant<DragonMask>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)

@@ -1,7 +1,7 @@
 Mods: {
 	Consolaria: {
 		// OcramSummonCondition: ""
-		// EternalHorrorSummonCondition: in a Legendary world
+		// EternalHorrorSummonCondition: in a Zenith world
 		// CantUseSusSkull: "'It has no effect in this world'"
 		// ConsolariaDev: "'Great for impersonating Consolaria devs? Sure!'"
 		// Credits: Consolaria Credits
@@ -276,7 +276,7 @@ Mods: {
 					Aumenta a mana máxima em 50
 					Dano mágico e chance de acerto crítico mágico aumentado em 10%
 					'''
-				// Tooltip_Legendary: "{$Items.PhantasmalHeadgear.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.PhantasmalHeadgear.Tooltip_Zenith}"
 			}
 
 			AncientPhantasmalRobe: {
@@ -286,7 +286,7 @@ Mods: {
 					Aumenta a mana máxima em 70
 					Dano mágico aumentado em 15% 
 					'''
-				// Tooltip_Legendary: "{$Items.PhantasmalRobe.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.PhantasmalRobe.Tooltip_Zenith}"
 			}
 
 			AncientPhantasmalSubligar: {
@@ -297,7 +297,7 @@ Mods: {
 					Dano mágico aumentado em 5%
 					Velocidade de movimento aumentada em 12%
 					'''
-				// Tooltip_Legendary: "{$Items.PhantasmalSubligar.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.PhantasmalSubligar.Tooltip_Zenith}"
 			}
 
 			PhantasmalHeadgear: {
@@ -307,7 +307,7 @@ Mods: {
 					Aumenta a mana máxima em 50
 					Dano mágico e chance de acerto crítico mágico aumentado em 10%
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					Increases maximum mana by 50
 					15% increased magic damage
@@ -323,7 +323,7 @@ Mods: {
 					Aumenta a mana máxima em 70
 					Dano mágico aumentado em 15%
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					Increases maximum mana by 70 and 23% reduced mana cost
 					23% increased magic damage
@@ -338,7 +338,7 @@ Mods: {
 					Dano mágico aumentado em 5%
 					Velocidade de movimento aumentada em 12%
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					Increases maximum mana by 30
 					8% increased magic damage
@@ -353,7 +353,7 @@ Mods: {
 					Dano físico chance de acerto crítico físico aumentado em 10%
 					Velocidade de ataque físico aumentada em 15%
 					'''
-				// Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.DragonBreastplate.Tooltip_Zenith}"
 			}
 
 			AncientDragonGreaves: {
@@ -363,13 +363,13 @@ Mods: {
 					Dano físico e chance de acerto crítico físico aumentado em 5%
 					Velocidade de movimento aumentada em 20%
 					'''
-				// Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.DragonGreaves.Tooltip_Zenith}"
 			}
 
 			AncientDragonMask: {
 				DisplayName: Máscara de Dragão Antigo
 				Tooltip: Dano físico e velocidade de ataque físico aumentado em 15%
-				// Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.DragonMask.Tooltip_Zenith}"
 			}
 
 			DragonBreastplate: {
@@ -379,7 +379,7 @@ Mods: {
 					Dano físico e chance de acerto crítico físico aumentado em 10%
 					Velocidade de ataque físico aumentada em 15%
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					15% increased melee damage
 					15% increased melee critical strike chance
@@ -396,7 +396,7 @@ Mods: {
 					Dano físico e chance de acerto crítico físico aumentado em 5%
 					Velocidade de movimento aumentada em 20%
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					8% increased melee damage
 					8% increased melee critical strike chance
@@ -409,7 +409,7 @@ Mods: {
 			DragonMask: {
 				DisplayName: Máscara de Dragão
 				Tooltip: Dano físico e velocidade de ataque físico aumentada em 15%
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					23% increased melee damage
 					15% increased melee speed
@@ -442,7 +442,7 @@ Mods: {
 					Dano e chance de acerto crítico à distância aumentada em 10%
 					Chance de 25% de não consumir munição
 					'''
-				// Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.TitanHelmet.Tooltip_Zenith}"
 			}
 
 			AncientTitanLeggings: {
@@ -453,7 +453,7 @@ Mods: {
 					Velocidade de movimento aumentada em 18%
 					Chance de 15% de não consumir munição
 					'''
-				// Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.TitanLeggings.Tooltip_Zenith}"
 			}
 
 			AncientTitanMail: {
@@ -464,7 +464,7 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 20% de não consumir munição
 					'''
-				// Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.TitanMail.Tooltip_Zenith}"
 			}
 
 			TitanHelmet: {
@@ -475,7 +475,7 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 25% de não consumir munição
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					15% increased ranged damage
 					15% increased ranged critical strike chance
@@ -496,7 +496,7 @@ Mods: {
 					Velocidade de movimento aumentada em 18%
 					Chance de 15% de não consumir munição
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					15% increased ranged damage
 					27% increased movement speed
@@ -512,7 +512,7 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 20% de não consumir munição
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					23% increased ranged damage
 					25% increased ranged critical strike chance
@@ -527,7 +527,7 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
-				// Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.WarlockHood.Tooltip_Zenith}"
 			}
 
 			AncientWarlockLeggings: {
@@ -538,7 +538,7 @@ Mods: {
 					Aumenta o dano de invocação em 20%
 					15% da velocidade de movimento aumentada
 					'''
-				// Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.WarlockLeggings.Tooltip_Zenith}"
 			}
 
 			AncientWarlockRobe: {
@@ -548,7 +548,7 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
-				// Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.WarlockRobe.Tooltip_Zenith}"
 			}
 
 			WarlockHood: {
@@ -558,7 +558,7 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					Increases your max number of minions by 1
 					Increases summon damage by 27%
@@ -575,7 +575,7 @@ Mods: {
 					Aumenta o dano de invocação em 20%
 					Velocidade de movimento aumentada em 15%
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					Increases your max number of minions by 2
 					Increases your max number of sentries by 1
@@ -591,7 +591,7 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					Increases your max number of minions by 2
 					Increases your max number of sentries by 1
@@ -1344,55 +1344,55 @@ Mods: {
 			OldSeraphimChestplate: {
 				DisplayName: Vestimento Serafim Antigo
 				Tooltip: "{$Items.SeraphimChestplate.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.SeraphimChestplate.Tooltip_Zenith}"
 			}
 
 			OldSeraphimHelmet: {
 				DisplayName: Rosto de Serafim Antigo
 				Tooltip: "{$Items.SeraphimHelmet.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.SeraphimHelmet.Tooltip_Zenith}"
 			}
 
 			OldSeraphimLegs: {
 				DisplayName: Pernas Serafins Antigos
 				Tooltip: "{$Items.SeraphimLegs.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.SeraphimLegs.Tooltip_Zenith}"
 			}
 
 			OldSirenChestplate: {
 				DisplayName: Peitoral de Sereia Antigo
 				Tooltip: "{$Items.SirenChestplate.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.SirenChestplate.Tooltip_Zenith}"
 			}
 
 			OldSirenHelmet: {
 				DisplayName: Capacete de Sereia Antigo
 				Tooltip: "{$Items.SirenHelmet.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.SirenHelmet.Tooltip_Zenith}"
 			}
 
 			OldSirenLegs: {
 				DisplayName: Cauda de Sereia Antigo
 				Tooltip: "{$Items.SirenLegs.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.SirenLegs.Tooltip_Zenith}"
 			}
 
 			OldViperChestplate: {
 				DisplayName: Jaqueta de Víbora Antiga
 				Tooltip: "{$Items.ViperChestplate.Tooltip}"
-				// Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.ViperChestplate.Tooltip_Zenith}"
 			}
 
 			OldViperHelmet: {
 				DisplayName: Elmo de Víbora Antiga
 				Tooltip: "{$Items.ViperHelmet.Tooltip}"
-				// Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.ViperHelmet.Tooltip_Zenith}"
 			}
 
 			OldViperLegs: {
 				DisplayName: Calças de Víbora Antiga
 				Tooltip: "{$Items.ViperLegs.Tooltip}"
-				// Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
+				// Tooltip_Zenith: "{$Items.ViperLegs.Tooltip_Zenith}"
 			}
 
 			SeraphimChestplate: {
@@ -1404,7 +1404,7 @@ Mods: {
 					Redução de 20% no custo de mana
 					Feitiços de cura curarão 3 pontos de vida adicionais.
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					45% decreased non-radiant damage
 					75% increased radiant damage
@@ -1423,7 +1423,7 @@ Mods: {
 					Mana máxima aumentada em 60
 					Feitiços de cura curarão 2 pontos de vida adicionais.
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					30% decreased non-radiant damage
 					53% increased radiant damage
@@ -1444,7 +1444,7 @@ Mods: {
 					Feitiços de cura curarão 2 pontos de vida adicionais.
 					Aumento de 15% na velocidade de movimento
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					30% decreased non-radiant damage
 					53% increased radiant damage
@@ -1462,7 +1462,7 @@ Mods: {
 					Aumenta em 10% a probabilidade de surgirem notas de inspiração
 					Aumenta a duração dos seus empoderamentos sinfônicos em 6 segundos
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					15% increased symphonic damage
 					Increases the chance for inspiration notes to drop by 15%
@@ -1478,7 +1478,7 @@ Mods: {
 					4% de aumento na chance de acerto crítico sinfônico
 					Aumenta a taxa de regeneração da inspiração em 20%.
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					12% increased symphonic playing speed
 					6% increased symphonic critical strike chance
@@ -1495,7 +1495,7 @@ Mods: {
 					6% de aumento na chance de acerto crítico sinfônico
 					Aumento de 15% na velocidade de movimento
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					15% increased symphonic damage
 					9% increased symphonic critical strike chance
@@ -1511,7 +1511,7 @@ Mods: {
 					Aumento de 20% na velocidade de arremesso
 					Aumento de 15% na velocidade de arremesso
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					15% increased throwing damage
 					30% increased throwing velocity
@@ -1527,7 +1527,7 @@ Mods: {
 					33% de chance de não consumir itens arremessados
 					Aumenta sua pontuação máxima de técnica em 2
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					30% increased throwing damage
 					50% chance not to consume thrown items
@@ -1548,7 +1548,7 @@ Mods: {
 					25% de aumento na chance de acerto crítico ao arremessar
 					Aumento de 15% na velocidade de movimento
 					'''
-				/* Tooltip_Legendary:
+				/* Tooltip_Zenith:
 					'''
 					30% increased throwing damage
 					38% increased throwing critical strike chance

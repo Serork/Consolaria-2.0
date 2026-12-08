@@ -41,26 +41,26 @@ public sealed class OldSirenHelmet : ThoriumItem_BardBase {
     }
 
     public override void BardModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenHelmet>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<OldSirenHelmet>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            SirenHelmet.ApplyEquipEffects_Legendary(player);
+            SirenHelmet.ApplyEquipEffects_Zenith(player);
         }
         else {
             SirenHelmet.ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenHelmet>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenHelmet>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenHelmet>(Item);
     }
 
     public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -196,26 +196,26 @@ public sealed class OldSirenChestplate : ThoriumItem_BardBase {
     }
 
     public override void BardModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenChestplate>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<OldSirenChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            SirenChestplate.ApplyEquipEffects_Legendary(player);
+            SirenChestplate.ApplyEquipEffects_Zenith(player);
         }
         else {
             SirenChestplate.ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenChestplate>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenChestplate>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenChestplate>(Item);
     }
 }
 
@@ -246,26 +246,26 @@ public sealed class OldSirenLegs : ThoriumItem_BardBase {
     }
 
     public override void BardModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenLegs>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<OldSirenLegs>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            SirenLegs.ApplyEquipEffects_Legendary(player);
+            SirenLegs.ApplyEquipEffects_Zenith(player);
         }
         else {
             SirenLegs.ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenLegs>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenLegs>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<OldSirenLegs>(Item);
     }
 }
 

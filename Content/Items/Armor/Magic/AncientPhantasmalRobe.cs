@@ -47,7 +47,7 @@ namespace Consolaria.Content.Items.Armor.Magic {
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            Helper.ReplaceWithLegendaryOcramTooltip<AncientPhantasmalRobe>(tooltips);
+            Helper.ReplaceWithZenithOcramTooltip<AncientPhantasmalRobe>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
@@ -64,15 +64,15 @@ namespace Consolaria.Content.Items.Armor.Magic {
                 player.GetDamage(DamageClass.Magic) += 0.15f;
             }
 
-            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalRobe>(Item);
+            Helper.ReplaceWithZenithOcramVariant<AncientPhantasmalRobe>(Item);
         }
 
         public override void UpdateVanity(Player player) {
-            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalRobe>(Item);
+            Helper.ReplaceWithZenithOcramVariant<AncientPhantasmalRobe>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            Helper.ReplaceWithLegendaryOcramVariant<AncientPhantasmalRobe>(Item);
+            Helper.ReplaceWithZenithOcramVariant<AncientPhantasmalRobe>(Item);
         }
     }
 }

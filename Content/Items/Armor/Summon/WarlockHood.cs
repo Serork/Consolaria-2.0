@@ -80,7 +80,7 @@ namespace Consolaria.Content.Items.Armor.Summon {
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            Helper.ReplaceWithLegendaryOcramTooltip<WarlockHood>(tooltips);
+            Helper.ReplaceWithZenithOcramTooltip<WarlockHood>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
@@ -94,15 +94,15 @@ namespace Consolaria.Content.Items.Armor.Summon {
                 player.GetDamage(DamageClass.Summon) += 0.2f;
             }
 
-            Helper.ReplaceWithLegendaryOcramVariant<WarlockHood>(Item);
+            Helper.ReplaceWithZenithOcramVariant<WarlockHood>(Item);
         }
 
         public override void UpdateVanity(Player player) {
-            Helper.ReplaceWithLegendaryOcramVariant<WarlockHood>(Item);
+            Helper.ReplaceWithZenithOcramVariant<WarlockHood>(Item);
         }
 
         public override void UpdateInventory(Player player) {
-            Helper.ReplaceWithLegendaryOcramVariant<WarlockHood>(Item);
+            Helper.ReplaceWithZenithOcramVariant<WarlockHood>(Item);
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)

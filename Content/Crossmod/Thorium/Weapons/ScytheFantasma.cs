@@ -40,7 +40,7 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<ScytheFantasma>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ScytheFantasma>(Item);
     }
 
     public override void SetScytheValues(ref int scytheSoulCharge) {

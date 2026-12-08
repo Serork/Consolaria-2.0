@@ -53,7 +53,7 @@ public static class Helper {
         return check == EquipLoader.GetEquipSlot(Consolaria.Instance, typeof(T).Name, equipType);
     }
 
-    public static void ReplaceWithLegendaryOcramVariant<T>(Item Item) where T : ModItem {
+    public static void ReplaceWithZenithOcramVariant<T>(Item Item) where T : ModItem {
         if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
             return;
         }
@@ -62,7 +62,7 @@ public static class Helper {
         //Helper.AfterItemSwap(type, Item.type);
     }
 
-    public static void ReplaceWithLegendaryOcramTooltip<T>(List<TooltipLine> tooltips) {
+    public static void ReplaceWithZenithOcramTooltip<T>(List<TooltipLine> tooltips) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             int firstTooltipIndex = tooltips.FindIndex(x => x.Name == "Tooltip0");
             List<TooltipLine> linesToHide = tooltips.FindAll(x => x.Name.Contains("Tooltip"));
@@ -72,7 +72,7 @@ public static class Helper {
             if (firstTooltipIndex == -1) {
                 return;
             }
-            tooltips.Insert(firstTooltipIndex + 1, new TooltipLine(Consolaria.Instance, "Tooltip_Legendary", Language.GetTextValue($"Mods.Consolaria.Items.{typeof(T).Name}.Tooltip_Legendary")));
+            tooltips.Insert(firstTooltipIndex + 1, new TooltipLine(Consolaria.Instance, "Tooltip_Zenith", Language.GetTextValue($"Mods.Consolaria.Items.{typeof(T).Name}.Tooltip_Zenith")));
         }
     }
 

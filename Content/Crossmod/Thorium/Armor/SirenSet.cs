@@ -191,26 +191,26 @@ public sealed class SirenHelmet : ThoriumItem_BardBase {
     }
 
     public override void BardModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<SirenHelmet>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<SirenHelmet>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<SirenHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenHelmet>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SirenHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenHelmet>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SirenHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenHelmet>(Item);
     }
 
     public static void ApplyEquipEffects(Player player) {
@@ -219,7 +219,7 @@ public sealed class SirenHelmet : ThoriumItem_BardBase {
         player.GetThoriumPlayer().inspirationRegenBonus += 0.2f;
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetAttackSpeed(ThoriumDamageBase<BardDamage>.Instance) += 0.12f;
         player.GetCritChance(ThoriumDamageBase<BardDamage>.Instance) += 6;
         player.GetThoriumPlayer().inspirationRegenBonus += 0.3f;
@@ -358,26 +358,26 @@ public sealed class SirenChestplate : ThoriumItem_BardBase {
     }
 
     public override void BardModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<SirenChestplate>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<SirenChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<SirenChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenChestplate>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SirenChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenChestplate>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SirenChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenChestplate>(Item);
     }
 
     public static void ApplyEquipEffects(Player player) {
@@ -386,7 +386,7 @@ public sealed class SirenChestplate : ThoriumItem_BardBase {
         player.GetThoriumPlayer().bardBuffDuration += 360;
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetDamage(ThoriumDamageBase<BardDamage>.Instance) += 0.15f;
         player.GetThoriumPlayer().bardResourceDropBoost += 0.15f;
         player.GetThoriumPlayer().bardBuffDuration += 540;
@@ -422,29 +422,29 @@ public sealed class SirenLegs : ThoriumItem_BardBase {
     }
 
     public override void BardModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<SirenLegs>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<SirenLegs>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<SirenLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenLegs>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SirenLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenLegs>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<SirenLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<SirenLegs>(Item);
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetDamage(ThoriumDamageBase<BardDamage>.Instance) += 0.15f;
         player.GetCritChance(ThoriumDamageBase<BardDamage>.Instance) += 9;
         player.moveSpeed += 0.23f;

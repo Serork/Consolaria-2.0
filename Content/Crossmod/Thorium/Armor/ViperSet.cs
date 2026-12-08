@@ -45,26 +45,26 @@ public sealed class ViperHelmet : ThoriumItem_ThrowerBase {
     }
 
     public override void ModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<ViperHelmet>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<ViperHelmet>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<ViperHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperHelmet>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<ViperHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperHelmet>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<ViperHelmet>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperHelmet>(Item);
     }
 
     public static void ApplyEquipEffects(Player player) {
@@ -73,7 +73,7 @@ public sealed class ViperHelmet : ThoriumItem_ThrowerBase {
         player.ThrownCost33 = true;
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetDamage(DamageClass.Throwing) += 0.3f;
         player.GetThoriumPlayer().techPointsMax += 4;
         player.ThrownCost50 = true;
@@ -251,26 +251,26 @@ public sealed class ViperChestplate : ThoriumItem_ThrowerBase {
     }
 
     public override void ModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<ViperChestplate>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<ViperChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<ViperChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperChestplate>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<ViperChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperChestplate>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<ViperChestplate>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperChestplate>(Item);
     }
 
     public static void ApplyEquipEffects(Player player) {
@@ -279,7 +279,7 @@ public sealed class ViperChestplate : ThoriumItem_ThrowerBase {
         player.GetAttackSpeed(DamageClass.Throwing) += 0.15f;
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetDamage(DamageClass.Throwing) += 0.15f;
         player.ThrownVelocity += 0.3f;
         player.GetAttackSpeed(DamageClass.Throwing) += 0.23f;
@@ -313,26 +313,26 @@ public sealed class ViperLegs : ThoriumItem_ThrowerBase {
     }
 
     public override void ModifyTooltips(List<TooltipLine> tooltips) {
-        Helper.ReplaceWithLegendaryOcramTooltip<ViperChestplate>(tooltips);
+        Helper.ReplaceWithZenithOcramTooltip<ViperChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
-            ApplyEquipEffects_Legendary(player);
+            ApplyEquipEffects_Zenith(player);
         }
         else {
             ApplyEquipEffects(player);
         }
 
-        Helper.ReplaceWithLegendaryOcramVariant<ViperLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperLegs>(Item);
     }
 
     public override void UpdateVanity(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<ViperLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperLegs>(Item);
     }
 
     public override void UpdateInventory(Player player) {
-        Helper.ReplaceWithLegendaryOcramVariant<ViperLegs>(Item);
+        Helper.ReplaceWithZenithOcramVariant<ViperLegs>(Item);
     }
 
     public static void ApplyEquipEffects(Player player) {
@@ -341,7 +341,7 @@ public sealed class ViperLegs : ThoriumItem_ThrowerBase {
         player.moveSpeed += 0.15f;
     }
 
-    public static void ApplyEquipEffects_Legendary(Player player) {
+    public static void ApplyEquipEffects_Zenith(Player player) {
         player.GetDamage(DamageClass.Throwing) += 0.3f;
         player.GetCritChance(DamageClass.Throwing) += 38f;
         player.moveSpeed += 0.23f;
