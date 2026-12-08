@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Items.Vanity.Developer;
 
 [AutoloadEquip(EquipType.Body)]
+[Autoload(false)]
 sealed class Has2rJacket : ModItem {
     public override void SetStaticDefaults() {
         ItemID.Sets.ItemsThatShouldNotBeInInventory[Item.type] = true;

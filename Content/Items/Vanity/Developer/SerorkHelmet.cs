@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Items.Vanity.Developer;
 
 [AutoloadEquip(EquipType.Head)]
+[Autoload(false)]
 sealed class SerorkHelmet : ModItem {
     public override void SetStaticDefaults() {
         ItemID.Sets.ItemsThatShouldNotBeInInventory[Item.type] = true;

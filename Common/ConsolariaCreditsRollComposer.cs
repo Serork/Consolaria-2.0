@@ -620,22 +620,31 @@ sealed class ConsolariaCreditsRollComposer {
                         _player.hair = 26;
                         //_player.GetModPlayer<EldritchRing.EldritchRingDrawLayer.EldritchRingHandler>().shouldDraw = true;
                         //PlayerLoader.PostUpdateEquips(_player);
-                        _player.armor[0].SetDefaults(ModContent.ItemType<Has2rMask>());
-                        _player.armor[1].SetDefaults(ModContent.ItemType<Has2rJacket>());
-                        _player.armor[2].SetDefaults(ModContent.ItemType<Has2rPants>());
-                        _player.armor[3].SetDefaults(ModContent.ItemType<EldritchRing>());
+                        //_player.armor[0].SetDefaults(ModContent.ItemType<Has2rMask>());
+                        //_player.armor[1].SetDefaults(ModContent.ItemType<Has2rJacket>());
+                        //_player.armor[2].SetDefaults(ModContent.ItemType<Has2rPants>());
+                        //_player.armor[3].SetDefaults(ModContent.ItemType<EldritchRing>());
+                        _player.head = DevEquipSlotLoader.Has2rMaskSlot;
+                        _player.body = DevEquipSlotLoader.Has2rJacketSlot;
+                        _player.legs = DevEquipSlotLoader.Has2rPantsSlot;
                         break;
                     case DevType.Serork:
-                        _player.armor[0].SetDefaults(ModContent.ItemType<SerorkMask>());
-                        _player.armor[1].SetDefaults(ModContent.ItemType<SerorkBreastplate>());
-                        _player.armor[2].SetDefaults(ModContent.ItemType<SerorkGreaves>());
+                        //_player.armor[0].SetDefaults(ModContent.ItemType<SerorkMask>());
+                        //_player.armor[1].SetDefaults(ModContent.ItemType<SerorkBreastplate>());
+                        //_player.armor[2].SetDefaults(ModContent.ItemType<SerorkGreaves>());
+                        _player.head = DevEquipSlotLoader.SerorkMaskSlot;
+                        _player.body = DevEquipSlotLoader.SerorkBreasplateSlot;
+                        _player.legs = DevEquipSlotLoader.SerorkGreavesSlot;
                         break;
                     case DevType.PeegeOn:
-                        _player.back = EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(PeegeonCape), EquipType.Back);
-                        _player.armor[0].SetDefaults(ModContent.ItemType<PeegeonHood>());
-                        _player.armor[1].SetDefaults(ModContent.ItemType<PeegeonChestguard>());
-                        _player.armor[2].SetDefaults(ModContent.ItemType<PeegeonGreaves>());
-                        _player.armor[3].SetDefaults(ModContent.ItemType<PeegeonCape>());
+                        _player.head = DevEquipSlotLoader.PeegeOnHoodSlot;
+                        _player.body = DevEquipSlotLoader.PeegeOnChestguardSlot;
+                        _player.legs = DevEquipSlotLoader.PeegeOnGreavesSlot;
+                        _player.back = DevEquipSlotLoader.PeegeOnCapeSlot;
+                        //_player.armor[0].SetDefaults(ModContent.ItemType<PeegeonHood>());
+                        //_player.armor[1].SetDefaults(ModContent.ItemType<PeegeonChestguard>());
+                        //_player.armor[2].SetDefaults(ModContent.ItemType<PeegeonGreaves>());
+                        //_player.armor[3].SetDefaults(ModContent.ItemType<PeegeonCape>());
                         break;
                 }
 

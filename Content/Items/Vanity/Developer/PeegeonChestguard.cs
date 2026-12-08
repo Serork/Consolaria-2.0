@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Items.Vanity.Developer;
 
 [AutoloadEquip(EquipType.Body)]
+[Autoload(false)]
 sealed class PeegeonChestguard : ModItem {
     public override void SetStaticDefaults() {
         ItemID.Sets.ItemsThatShouldNotBeInInventory[Item.type] = true;

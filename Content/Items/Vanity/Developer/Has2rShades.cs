@@ -10,6 +10,7 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Items.Vanity.Developer;
 
 [AutoloadEquip(EquipType.Head)]
+[Autoload(false)]
 sealed class Has2rShades : ModItem {
     public static Lazy<Asset<Texture2D>> helmetGlowmask;
 

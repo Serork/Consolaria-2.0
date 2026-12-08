@@ -11,7 +11,120 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Items.Vanity.Developer;
 
+public class EyeTrail : PlayerDrawLayer {
+    private class EyeTrailInfo : ModPlayer {
+        public Vector2[] trailPos = new Vector2[10];
+        public Vector2[] oldPos = new Vector2[10];
+        public float idleCount;
+    }
+
+    private static Asset<Texture2D> _eyeTrailTexture = null!, _eyeTrailGlowTexture = null!;
+
+    public override void Load() {
+        On_PlayerDrawLayers.DrawPlayer_31_ProjectileOverArm += On_PlayerDrawLayers_DrawPlayer_31_ProjectileOverArm;
+
+        if (Main.dedServ) {
+            return;
+        }
+
+        _eyeTrailTexture = _eyeTrailGlowTexture = ModContent.Request<Texture2D>("Consolaria/Content/Items/Vanity/Developer/" + "PeegeonHood_Glow");
+    }
+
+    private void On_PlayerDrawLayers_DrawPlayer_31_ProjectileOverArm(On_PlayerDrawLayers.orig_DrawPlayer_31_ProjectileOverArm orig, ref PlayerDrawSet drawinfo) {
+        orig(ref drawinfo);
+
+        DrawPeegeonEye(ref drawinfo);
+    }
+
+    public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
+        => true;
+
+    public override Position GetDefaultPosition()
+        => new AfterParent(PlayerDrawLayers.FaceAcc);
+
+    protected override void Draw(ref PlayerDrawSet drawInfo) {
+        //DrawPeegeonEye(ref drawInfo);
+    }
+
+    public static void DrawPeegeonEye(ref PlayerDrawSet drawInfo) {
+        if (drawInfo.hideEntirePlayer) {
+            return;
+        }
+
+        if ((drawInfo.shadow != 0f && drawInfo.drawPlayer.opacityForAnimation == 1f) || drawInfo.drawPlayer.dead)
+            return;
+
+        var handler = drawInfo.drawPlayer.GetModPlayer<EyeTrailInfo>();
+
+        if (drawInfo.drawPlayer.face > 0) {
+            return;
+        }
+
+        if (drawInfo.drawPlayer.head != EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(PeegeonHood), EquipType.Head)) {
+            if (handler.trailPos != new Vector2[10]) {
+                handler.trailPos = new Vector2[10];
+                handler.oldPos = new Vector2[10];
+                return;
+            }
+        }
+
+        Player player = drawInfo.drawPlayer;
+        Texture2D texture = _eyeTrailTexture.Value;
+        Texture2D glow_texture = _eyeTrailGlowTexture.Value;
+        Rectangle bodyFrame = player.bodyFrame;
+        SpriteEffects effect = player.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+
+        if (!Main.gamePaused && Main.instance.IsActive) {
+            for (int i = handler.trailPos.Length - 1; i > 0; i--) {
+                handler.trailPos[i] = player.MountedCenter + (handler.oldPos[3] - player.MountedCenter) * (i) / handler.trailPos.Length;
+                handler.trailPos[i].Y -= handler.idleCount * i * player.gravDir;
+                handler.trailPos[i] += new Vector2(0, handler.idleCount * i / 3).RotatedByRandom(360);
+            }
+
+            for (int i = handler.oldPos.Length - 1; i > 0; i--) {
+                handler.oldPos[i] = handler.oldPos[i - 1];
+            }
+            if ((handler.oldPos[0].X != player.MountedCenter.X || handler.oldPos[0].Y != player.MountedCenter.Y) && handler.idleCount > 0f) handler.idleCount -= 0.1f;
+            else if (handler.idleCount < 1f) handler.idleCount += 0.025f;
+            if (handler.idleCount < 0f) handler.idleCount = 0f;
+
+            handler.oldPos[0] = handler.trailPos[0] = player.MountedCenter;
+        }
+
+        int offset = 0;
+        int height = texture.Height / 20;
+        int rate = 1;
+
+        for (int i = 0; i < handler.trailPos.Length; i += rate) {
+
+            float x = (int)(handler.trailPos[i].X);
+            float y = (int)(handler.trailPos[i].Y - (float)(3 + offset));
+
+            if (player.gravDir == -1f) {
+                y += player.height / 2 - 4;
+            }
+
+
+            float alpha = 15f;
+            Color color = Lighting.GetColor((int)(x / 16f), (int)(y / 16f));
+            color *= (handler.trailPos.Length - i) / alpha;
+
+            Color color2 = player.socialIgnoreLight ? new Color(0, 219, 201) : Color.White;
+            color2 *= (handler.trailPos.Length - i) / alpha;
+            DrawData drawData = new DrawData(texture, new Vector2((float)x - Main.screenPosition.X, (float)y - Main.screenPosition.Y) + new Vector2(0f, player.gfxOffY), new Rectangle?(bodyFrame), color2 * player.opacityForAnimation, 0f, new Vector2((float)texture.Width / 2f, (float)height / 2f), 1f, effect, 0);
+            drawInfo.DrawDataCache.Add(drawData);
+
+            color = player.underShirtColor;
+            color *= (handler.trailPos.Length - i) / alpha;
+            DrawData drawDataGlow = new DrawData(glow_texture, new Vector2((float)x - Main.screenPosition.X, (float)y - Main.screenPosition.Y) + new Vector2(0f, player.gfxOffY), new Rectangle?(bodyFrame), color * player.opacityForAnimation, 0f, new Vector2((float)texture.Width / 2f, (float)height / 2f), 1f, effect, 0);
+            drawInfo.DrawDataCache.Add(drawDataGlow);
+        }
+    }
+}
+
 [AutoloadEquip(EquipType.Head)]
+[Autoload(false)]
 sealed class PeegeonHood : ModItem {
     public override void SetStaticDefaults() {
         ItemID.Sets.ItemsThatShouldNotBeInInventory[Item.type] = true;
@@ -129,115 +242,4 @@ sealed class PeegeonHood : ModItem {
             obj.shader = GameShaders.Armor.GetSecondaryShader(player.cHead > 0 ? player.cHead : GameShaders.Armor.GetShaderIdFromItemId(1065), player);
         }
     }*/
-    public class EyeTrail : PlayerDrawLayer {
-        private class EyeTrailInfo : ModPlayer {
-            public Vector2[] trailPos = new Vector2[10];
-            public Vector2[] oldPos = new Vector2[10];
-            public float idleCount;
-        }
-
-        private static Asset<Texture2D> _eyeTrailTexture = null!, _eyeTrailGlowTexture = null!;
-
-        public override void Load() {
-            On_PlayerDrawLayers.DrawPlayer_31_ProjectileOverArm += On_PlayerDrawLayers_DrawPlayer_31_ProjectileOverArm;
-
-            if (Main.dedServ) {
-                return;
-            }
-
-            _eyeTrailTexture = _eyeTrailGlowTexture = ModContent.Request<Texture2D>("Consolaria/Content/Items/Vanity/Developer/" + "PeegeonHood_Glow");
-        }
-
-        private void On_PlayerDrawLayers_DrawPlayer_31_ProjectileOverArm(On_PlayerDrawLayers.orig_DrawPlayer_31_ProjectileOverArm orig, ref PlayerDrawSet drawinfo) {
-            orig(ref drawinfo);
-
-            DrawPeegeonEye(ref drawinfo);
-        }
-
-        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
-            => true;
-
-        public override Position GetDefaultPosition()
-            => new AfterParent(PlayerDrawLayers.FaceAcc);
-
-        protected override void Draw(ref PlayerDrawSet drawInfo) {
-            //DrawPeegeonEye(ref drawInfo);
-        }
-
-        public static void DrawPeegeonEye(ref PlayerDrawSet drawInfo) {
-            if (drawInfo.hideEntirePlayer) {
-                return;
-            }
-
-            if ((drawInfo.shadow != 0f && drawInfo.drawPlayer.opacityForAnimation == 1f) || drawInfo.drawPlayer.dead)
-                return;
-
-            var handler = drawInfo.drawPlayer.GetModPlayer<EyeTrailInfo>();
-
-            if (drawInfo.drawPlayer.face > 0) {
-                return;
-            }
-
-            if (drawInfo.drawPlayer.head != EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(PeegeonHood), EquipType.Head)) {
-                if (handler.trailPos != new Vector2[10]) {
-                    handler.trailPos = new Vector2[10];
-                    handler.oldPos = new Vector2[10];
-                    return;
-                }
-            }
-
-            Player player = drawInfo.drawPlayer;
-            Texture2D texture = _eyeTrailTexture.Value;
-            Texture2D glow_texture = _eyeTrailGlowTexture.Value;
-            Rectangle bodyFrame = player.bodyFrame;
-            SpriteEffects effect = player.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
-
-            if (!Main.gamePaused && Main.instance.IsActive) {
-                for (int i = handler.trailPos.Length - 1; i > 0; i--) {
-                    handler.trailPos[i] = player.MountedCenter + (handler.oldPos[3] - player.MountedCenter) * (i) / handler.trailPos.Length;
-                    handler.trailPos[i].Y -= handler.idleCount * i * player.gravDir;
-                    handler.trailPos[i] += new Vector2(0, handler.idleCount * i / 3).RotatedByRandom(360);
-                }
-
-                for (int i = handler.oldPos.Length - 1; i > 0; i--) {
-                    handler.oldPos[i] = handler.oldPos[i - 1];
-                }
-                if ((handler.oldPos[0].X != player.MountedCenter.X || handler.oldPos[0].Y != player.MountedCenter.Y) && handler.idleCount > 0f) handler.idleCount -= 0.1f;
-                else if (handler.idleCount < 1f) handler.idleCount += 0.025f;
-                if (handler.idleCount < 0f) handler.idleCount = 0f;
-
-                handler.oldPos[0] = handler.trailPos[0] = player.MountedCenter;
-            }
-
-            int offset = 0;
-            int height = texture.Height / 20;
-            int rate = 1;
-
-            for (int i = 0; i < handler.trailPos.Length; i += rate) {
-
-                float x = (int)(handler.trailPos[i].X);
-                float y = (int)(handler.trailPos[i].Y - (float)(3 + offset));
-
-                if (player.gravDir == -1f) {
-                    y += player.height / 2 - 4;
-                }
-
-
-                float alpha = 15f;
-                Color color = Lighting.GetColor((int)(x / 16f), (int)(y / 16f));
-                color *= (handler.trailPos.Length - i) / alpha;
-
-                Color color2 = player.socialIgnoreLight ? new Color(0, 219, 201) : Color.White;
-                color2 *= (handler.trailPos.Length - i) / alpha;
-                DrawData drawData = new DrawData(texture, new Vector2((float)x - Main.screenPosition.X, (float)y - Main.screenPosition.Y) + new Vector2(0f, player.gfxOffY), new Rectangle?(bodyFrame), color2 * player.opacityForAnimation, 0f, new Vector2((float)texture.Width / 2f, (float)height / 2f), 1f, effect, 0);
-                drawInfo.DrawDataCache.Add(drawData);
-
-                color = player.underShirtColor;
-                color *= (handler.trailPos.Length - i) / alpha;
-                DrawData drawDataGlow = new DrawData(glow_texture, new Vector2((float)x - Main.screenPosition.X, (float)y - Main.screenPosition.Y) + new Vector2(0f, player.gfxOffY), new Rectangle?(bodyFrame), color * player.opacityForAnimation, 0f, new Vector2((float)texture.Width / 2f, (float)height / 2f), 1f, effect, 0);
-                drawInfo.DrawDataCache.Add(drawDataGlow);
-            }
-        }
-    }
 }
