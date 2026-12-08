@@ -20,6 +20,10 @@ using ThoriumMod.Empowerments;
 namespace Consolaria.Content.NPCs.Bosses.EternalHorror;
 
 sealed class EternalServant : ModNPC {
+    public static LocalizedText BestiaryText {
+        get; private set;
+    }
+
     private static Asset<Texture2D> _eyeTexture = null,
                                     _glowTexture = null;
 
@@ -60,6 +64,8 @@ sealed class EternalServant : ModNPC {
             PortraitPositionYOverride = 0f
         };
         NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
+
+        BestiaryText = this.GetLocalization("Bestiary");
     }
 
     public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
@@ -68,7 +74,7 @@ sealed class EternalServant : ModNPC {
 
         bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
-                new FlavorTextBestiaryInfoElement(ServantofOcram.BestiaryText.ToString())
+                new FlavorTextBestiaryInfoElement(BestiaryText.ToString())
             });
     }
 

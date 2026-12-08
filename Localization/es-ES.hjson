@@ -1943,7 +1943,10 @@ Mods: {
 				}
 			}
 
-			// EternalServant.DisplayName: Dark Servant
+			EternalServant: {
+				// DisplayName: Dark Servant
+				// Bestiary: Evil creatures manifested from Emperor of Darkness, brought forth to protect their master by any means necessary.
+			}
 		}
 
 		Projectiles: {
