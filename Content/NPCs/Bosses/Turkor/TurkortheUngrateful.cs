@@ -168,6 +168,8 @@ namespace Consolaria.Content.NPCs.Bosses.Turkor {
 
         private readonly int turkorHead = ModContent.NPCType<TurkortheUngratefulHead>();
 
+        private static int MaxHeadIterations => Main.getGoodWorld ? 5 : 3;
+
         private float colo = 0f;
 
         //head related
@@ -361,7 +363,7 @@ namespace Consolaria.Content.NPCs.Bosses.Turkor {
                         int proj = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Velocity, ModContent.ProjectileType<Pointer>(), 0, 1, Main.myPlayer, 0, 0);
                         NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, proj);
 
-                        if (headNumber == 3) {
+                        if (headNumber == MaxHeadIterations) {
                             int proj2 = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Velocity.RotatedBy(spreadAngle), ModContent.ProjectileType<Pointer>(), 0, 1, Main.myPlayer, 0, 0);
                             NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, proj2);
                             int proj3 = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Velocity.RotatedBy(-spreadAngle), ModContent.ProjectileType<Pointer>(), 0, 1, Main.myPlayer, 0, 0);
@@ -382,7 +384,7 @@ namespace Consolaria.Content.NPCs.Bosses.Turkor {
                             Main.projectile[proj4].velocity.Y = (float)(Math.Sin(rotation0) * 18) * -1 + Main.rand.Next(-3, 3);
                             NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, proj4);
 
-                            if (headNumber == 3) {
+                            if (headNumber == MaxHeadIterations) {
                                 int proj5 = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center.X, NPC.Center.Y, 0, 0, ModContent.ProjectileType<TurkorFeather>(), damage, 1, Main.myPlayer, 0, 0);
                                 Main.projectile[proj5].aiStyle = -1;
                                 Main.projectile[proj5].velocity.X = (float)(Math.Cos(rotation0) * 18) * -1 + Main.rand.Next(-3, 3);
@@ -424,7 +426,7 @@ namespace Consolaria.Content.NPCs.Bosses.Turkor {
                 }
 
                 //preventing melee cheese
-                if (NPC.ai[1] != 40 && timer2 < jumpTimer && (NPC.life <= (int)(NPC.lifeMax * 0.75f) && headNumber < 2 || NPC.life <= (int)(NPC.lifeMax * 0.4f) && headNumber < 3)) {
+                if (NPC.ai[1] != 40 && timer2 < jumpTimer && (NPC.life <= (int)(NPC.lifeMax * 0.75f) && headNumber < MaxHeadIterations - 1 || NPC.life <= (int)(NPC.lifeMax * 0.4f) && headNumber < MaxHeadIterations)) {
                     if (isNotMpClient) {
                         timer2 = jumpTimer - 100;
                         NPC.ai[1] = 40;
@@ -467,7 +469,7 @@ namespace Consolaria.Content.NPCs.Bosses.Turkor {
                                 NPC.alpha = 0;
                                 NPC.rotation = 0;
                                 ground_ = false;
-                                if (headNumber < 3) headNumber += 1;
+                                if (headNumber < MaxHeadIterations) headNumber += 1;
                                 headSpawned = false;
                                 NPC.noGravity = false;
                                 NPC.ai[1] = 0;
