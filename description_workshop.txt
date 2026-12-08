@@ -5,6 +5,7 @@ Tons of exclusive mobile & old-gen console features were removed with the releas
 [b]This includes:[/b]
 [list]
 [*][b]Lepus, Turkor & Ocram[/b] - all with brand new AI, Treasure Bags, Master Mode drops & music themes
+[*][b]Emperor of Darkness[/b] - Ocram's true form battle for Legendary worlds
 [*][b]New & improved loot[/b] - including weapons, armors and more
 [*][b]In-game events[/b] - Chinese New Year, Valentine's Day, St. Patrick's Day & Oktoberfest
 [*][b]Heart Shrine[/b], [b]Jungle Sanctum[/b] and [b]Second Pyramid Room[/b] structures
