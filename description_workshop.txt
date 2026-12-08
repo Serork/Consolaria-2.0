@@ -5,7 +5,6 @@ Tons of exclusive mobile & old-gen console features were removed with the releas
 [b]This includes:[/b]
 [list]
 [*][b]Lepus, Turkor & Ocram[/b] - all with brand new AI, Treasure Bags, Master Mode drops & music themes
-[*][b]Emperor of Darkness[/b] - Ocram's true form battle for Legendary worlds
 [*][b]New & improved loot[/b] - including weapons, armors and more
 [*][b]In-game events[/b] - Chinese New Year, Valentine's Day, St. Patrick's Day & Oktoberfest
 [*][b]Heart Shrine[/b], [b]Jungle Sanctum[/b] and [b]Second Pyramid Room[/b] structures
@@ -14,6 +13,7 @@ Tons of exclusive mobile & old-gen console features were removed with the releas
 [*][b]A variety of ported pets[/b], complete with extra animations
 [*][b]Mc MoneyPants NPC[/b]
 [*][b]Cross-mod content for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium Mod[/url]'s Bard, Healer and Thrower classes
+[*][b]Emperor of Darkness[/b] - an optional endgame revamp of the Ocram fight
 [*][b]Support for[/b] [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2669644269]Boss Checklist[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url][/b], [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2985966860]Music Display[/url][/b] and [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3310041861]Munchies[/url][/b]
 [*][b]Holy Hand Grenade![/b]
 [/list]
