@@ -52,6 +52,13 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 cycle = (Projectile.identity % 3) * 26;
             }
 
+            bool flag = player.statMana < player.statManaMax2 * 0.75f;
+            Projectile.localAI[1] = Helper.Approach(Projectile.localAI[1], flag.ToInt(), 0.125f);
+            if (!flag && Projectile.localAI[1] <= 0f) {
+                Projectile.Kill();
+                return;
+            }
+
             if (!player.GetModPlayer<SpectralPlayer>().spectralGuard) {
                 Projectile.Kill();
                 return;
@@ -108,15 +115,32 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void OnKill(int timeLeft) {
-            if (Main.netMode != NetmodeID.Server) {
-                for (int dustCount = 16; dustCount > 0; --dustCount) {
-                    Vector2 velocity = Projectile.velocity;
-                    if (Main.rand.NextBool(2)) {
-                        int dust = Dust.NewDust(Projectile.position, 2, 2, DustID.GoldFlame, 0.0f, 0.0f, 75, default, 2.5f);
-                        Main.dust[dust].velocity = velocity.RotatedBy(15 * (dustCount + 5), new Vector2());
-                        Main.dust[dust].noGravity = true;
-                        Main.dust[dust].noLightEmittence = true;
-                    }
+            Player player = Projectile.GetOwnerAsPlayer();
+
+            int length = (int)(20 * DistanceFactor());
+            for (int j = 0; j < length; j++) {
+                Vector2 drawPos = player.GetPlayerCorePoint() + new Vector2(Projectile.width, Projectile.height) / 2f;
+
+                float distance2 = player.GetModPlayer<SpectralPlayer>().absorptionRadius;
+                distance2 *= DistanceFactor2();
+
+                Vector2 drawPosNew = drawPos + new Vector2(0, distance2).RotatedBy(rot + Math.PI * 2 / 3 * Projectile.ai[0] - j * 0.025f);
+                Vector2 drawPosOld = drawPos + new Vector2(0, distance2).RotatedBy(rot + Math.PI * 2 / 3 * Projectile.ai[0] - (j - 1) * 0.025f);
+
+                int count = (int)(1);
+                for (int k = 0; k < count; k++) {
+                    //if (!Main.rand.NextBool(5)) {
+                    //    continue;
+                    //}
+                    Dust dust22 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<GemDiamond>(), 0f, 0f, 100, new Color(240 - cycle * 2, 225 - cycle * 2, cycle * 3, 50),
+                        (0.625f + 0.5f * Main.rand.NextFloat()) * (1f - j / (float)length));
+                    dust22.position = Vector2.Lerp(drawPosNew, drawPosOld, Main.rand.NextFloat()) + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 0.5f;
+                    dust22.noGravity = true;
+                    dust22.velocity = Vector2.Zero;
+                    //dust22.position = Projectile.Center;
+                    //dust22.customData = player;
+                    dust22.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+                    dust22.scale *= DistanceFactor2();
                 }
             }
         }

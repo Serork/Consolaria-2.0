@@ -119,6 +119,7 @@ namespace Consolaria.Content.Items.Accessories {
 
                     if (_hitCooldown <= 0) {
                         Rectangle rectangle = new Rectangle((int)((double)Player.position.X + (double)Player.velocity.X * 0.5 - 4.0), (int)((double)Player.position.Y + (double)Player.velocity.Y * 0.5 - 4.0), Player.width + 8, Player.height + 8);
+                        rectangle.Inflate(8 * 3, 8 * 3);
                         for (int i = 0; i < 200; i++) {
                             NPC nPC = Main.npc[i];
                             if (!nPC.active || nPC.dontTakeDamage || nPC.friendly || (nPC.aiStyle == 112 && !(nPC.ai[2] <= 1f)) || !Player.CanNPCBeHitByPlayerOrPlayerProjectile(nPC))

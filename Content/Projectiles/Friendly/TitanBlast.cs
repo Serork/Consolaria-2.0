@@ -167,11 +167,16 @@ namespace Consolaria.Content.Projectiles.Friendly {
         public override bool PreDraw(ref Color lightColor) {
             Color color = Projectile.GetAlpha(lightColor) * Projectile.Opacity;
 
+            float scale = Projectile.scale;
+            Projectile.scale = 1f;
+
             Projectile.QuickDrawAnimated(color);
             //if (EternalHorror.CanEternalHorrorExistInAWorld)
             {
                 Projectile.QuickDrawAnimated(color, scale: Vector2.One * Projectile.scale * 0.75f);
             }
+
+            Projectile.scale = scale;
 
             return false;
         }

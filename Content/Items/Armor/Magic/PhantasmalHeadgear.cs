@@ -236,7 +236,7 @@ namespace Consolaria.Content.Items.Armor.Magic {
                 spectralAura = true;
             else spectralAura = false;
 
-            //if (Player.statMana < Player.statManaMax2 * 0.75f)
+            if (Player.statMana < Player.statManaMax2 * 0.75f)
             {
                 if (!spectralAura && Player.whoAmI == Main.myPlayer) {
                     int randomPosition = Main.rand.Next(-20, 21);

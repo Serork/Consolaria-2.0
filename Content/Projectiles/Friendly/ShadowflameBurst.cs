@@ -64,12 +64,12 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             float num3 = 0f;
             float num2 = 0.125f;
-            DelegateMethods.v3_1 = new Color(100, 85, 255).ToVector3() * 1.75f * scal * Projectile.Opacity / 3f;
+            DelegateMethods.v3_1 = new Color(100, 85, 255).ToVector3() * 1.75f * scal * Projectile.Opacity / 2f;
             Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2() * 400f * num3, Projectile.Center + Projectile.rotation.ToRotationVector2() * 400f * num2, 16f, DelegateMethods.CastLight);
             //Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(0.19634954631328583) * 400f * num3, Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(0.19634954631328583) * 400f * num2, 16f, DelegateMethods.CastLight);
             //Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(-0.19634954631328583) * 400f * num3, Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(-0.19634954631328583) * 400f * num2, 16f, DelegateMethods.CastLight);
 
-            float to = 3f;
+            float to = 2f;
             for (int i = 0; i < (EternalHorror.CanEternalHorrorExistInAWorld ? 1 : 2); i++) {
                 Projectile.frameCounter++;
                 if (Projectile.frameCounter > 10) {
@@ -160,7 +160,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void ModifyDamageHitbox(ref Rectangle hitbox) {
-            hitbox = Utils.CenteredRectangle(Projectile.Center, Vector2.One * (Projectile.width * scal * Projectile.Opacity / 3f));
+            hitbox = Utils.CenteredRectangle(Projectile.Center, Vector2.One * (Projectile.width * scal * Projectile.Opacity / 2f));
         }
 
         public override bool PreDraw(ref Color lightColor) {

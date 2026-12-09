@@ -274,6 +274,8 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             effects = Projectile.spriteDirection.ToSpriteEffects();
 
+            effects = SpriteEffects.None;
+
             Color color2 = new Color(175, 85, 255, 0);
             //color2 *= 1f + Projectile.localAI[2];
             Vector2 pulseOffset = new Vector2(3, 0).RotatedBy(Math.PI * 2f * (Projectile.localAI[0] * 0.25f / 16 / 2 + 0.5) * Projectile.spriteDirection) * (1f + Projectile.localAI[2] * 1f);
