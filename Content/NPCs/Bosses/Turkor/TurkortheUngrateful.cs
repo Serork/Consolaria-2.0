@@ -168,7 +168,7 @@ namespace Consolaria.Content.NPCs.Bosses.Turkor {
 
         private readonly int turkorHead = ModContent.NPCType<TurkortheUngratefulHead>();
 
-        private static int MaxHeadIterations => EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld ? 5 : 3;
+        private static int MaxHeadIterations => Main.getGoodWorld ? 5 : 3;
 
         private float colo = 0f;
 
