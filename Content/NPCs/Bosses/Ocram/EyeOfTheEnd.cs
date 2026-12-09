@@ -54,9 +54,7 @@ sealed class EyeOfTheEnd : ModNPC {
         }
 
         NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers() {
-            Position = new Vector2(0f, 0f),
-            PortraitPositionXOverride = 0f,
-            PortraitPositionYOverride = 0f
+            Hide = true
         };
         NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
 
