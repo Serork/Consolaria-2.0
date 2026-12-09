@@ -102,7 +102,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             //player.heldProj = Projectile.whoAmI;
 
-            Projectile.Center = player.GetPlayerCorePoint() + Projectile.velocity * 100f * Projectile.scale + new Vector2(0f, -4f);
+            Projectile.Center = player.GetPlayerCorePoint() + Projectile.velocity * 100f/* * Projectile.scale*/ + new Vector2(0f, -4f);
 
             Projectile.rotation = Utils.ToRotation(Projectile.velocity) + 1.57f;
             Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
