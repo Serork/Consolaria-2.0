@@ -773,6 +773,7 @@ Mods: {
 
 			OcramBag: {
 				DisplayName: Bolsa del Tesoro (Ocram)
+				// DisplayName_Legendary: Treasure Bag (Emperor of Darkness)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -1938,7 +1939,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					// EntryName: Emperor of Darkness
-					// SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at night
+					// SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at any time
 					// DespawnMessage: "{0} disappears back into the abyss!"
 				}
 			}

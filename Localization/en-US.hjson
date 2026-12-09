@@ -717,6 +717,7 @@ Mods: {
 
 			OcramBag: {
 				DisplayName: Treasure Bag (Ocram)
+				DisplayName_Legendary: Treasure Bag (Emperor of Darkness)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
