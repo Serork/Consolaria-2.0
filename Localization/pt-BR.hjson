@@ -2037,6 +2037,7 @@ Mods: {
 			// ConfettiGun_UI_Shot.DisplayName: Confetti Gun
 			// EternalLaser_Remade.DisplayName: Eternal Laser_ Remade
 			// FlamethrowerShotCopy.DisplayName: Flamethrower Shot Copy
+			// EternalScythe_Remade.DisplayName: Eternal Scythe_ Remade
 		}
 
 		Tiles: {

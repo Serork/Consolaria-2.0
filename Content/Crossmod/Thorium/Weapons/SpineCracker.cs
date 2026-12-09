@@ -240,6 +240,9 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
             return false;
         }
 
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) 
+            => target.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
+
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
             => target.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
     }

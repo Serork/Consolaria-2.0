@@ -33,9 +33,17 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Projectile.alpha = 255;
 
             Projectile.timeLeft = 240;
-            Projectile.penetrate = -1;
 
-            Projectile.tileCollide = false;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.penetrate = 1;
+            }
+            else {
+                Projectile.penetrate = -1;
+            }
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.tileCollide = false;
+            }
 
             Projectile.light = 0.1f;
 
@@ -48,13 +56,15 @@ namespace Consolaria.Content.Projectiles.Friendly {
         public override void AI() {
             Lighting.AddLight(Projectile.Center, new Vector3(0.4f, 0.1f, 0.5f) * 1f);
 
-            if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                Projectile.SetTrail(0, 32);
-                Projectile.ApplyTrailingMode2();
-            }
-            else {
-                Projectile.SetTrail(2, 8);
-            }
+            //if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            //    Projectile.SetTrail(0, 32);
+            //    Projectile.ApplyTrailingMode2();
+            //}
+            //else {
+            //    Projectile.SetTrail(2, 8);
+            //}
+            Projectile.SetTrail(0, 32);
+            Projectile.ApplyTrailingMode2();
 
             //if (Projectile.timeLeft <= 870) Projectile.alpha = 0;
             //if (Main.netMode != NetmodeID.Server) {

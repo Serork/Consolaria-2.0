@@ -92,17 +92,21 @@ namespace Consolaria.Content.Projectiles.Friendly {
             _shootGlow = Helper.Approach(_shootGlow, 0f, 1 / 60f * 1f);
             Projectile.localAI[2] = Helper.Approach(Projectile.localAI[2], _shootGlow, 0.125f);
 
-            Projectile.spriteDirection = -1;
-
             if (Projectile.velocity.X != 0f) {
                 Projectile.spriteDirection = Projectile.direction = MathF.Sign(Projectile.velocity.X);
             }
 
             Lighting.AddLight(Projectile.Center, new Color(100, 85, 200).ToVector3() * (0.5f + Projectile.localAI[2] * 0.375f));
             Player owner = Main.player[Projectile.owner];
-            if (!CheckActive(owner)) return;
+            if (!CheckActive(owner)) {
+                Projectile.spriteDirection = -1;
+
+                return;
+            }
 
             Shoot();
+
+            Projectile.spriteDirection = -1;
 
             if (Projectile.numUpdates == 1 || !EternalHorror.CanEternalHorrorExistInAWorld) {
                 glowRotation += 0.05f * Projectile.spriteDirection;
@@ -192,14 +196,16 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (!scytheAttack && !laserAttack && Projectile.localAI[0] % 90 == 0) {
                 Velocity = Helper.VelocityToPoint(new Vector2(Projectile.Center.X, Projectile.Center.Y + 12), targetCenter, shootSpeed);
                 if (Projectile.IsOwnerLocal()) {
-                    if (EternalHorror.CanEternalHorrorExistInAWorld) {
-                        //else laserAttack = true;
-                        laserAttack = true;
-                    }
-                    else {
-                        if (Main.rand.NextBool(4)) scytheAttack = true;
-                        else laserAttack = true;
-                    }
+                    if (Main.rand.NextBool(4)) scytheAttack = true;
+                    else laserAttack = true;
+                    //if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    //    //else laserAttack = true;
+                    //    laserAttack = true;
+                    //}
+                    //else {
+                    //    if (Main.rand.NextBool(4)) scytheAttack = true;
+                    //    else laserAttack = true;
+                    //}
                     Projectile.netUpdate = true;
                 }
 
@@ -211,7 +217,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
                 if (Projectile.IsOwnerLocal()) {
                     for (int i = 0; i < 5; i++)
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f, (ushort)ModContent.ProjectileType<EternalScythe>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f,
+                            (ushort)ModContent.ProjectileType<EternalScythe_Remade>(), Projectile.damage * 2, Projectile.knockBack * 2, Projectile.owner, Projectile.rotation, MathF.Sign(Velocity.X));
+                    //for (int i = 0; i < 5; i++)
+                    //    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f, 
+                    //        true ? (ushort)ModContent.ProjectileType<EternalScythe_Remade>() : (ushort)ModContent.ProjectileType<EternalScythe>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                 }
                 SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
                 Projectile.velocity -= Velocity * 0.5f;
@@ -223,7 +233,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
                     if (Projectile.IsOwnerLocal()) {
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity, Velocity.RotatedByRandom(Math.PI * 0.05f),
-                            EternalHorror.CanEternalHorrorExistInAWorld ? (ushort)ModContent.ProjectileType<EternalLaser_Remade>() : (ushort)ModContent.ProjectileType<EternalLaser>(), (int)(Projectile.damage * 1.3f), Projectile.knockBack * 0.25f, Projectile.owner);
+                            (ushort)ModContent.ProjectileType<EternalLaser_Remade>(), (int)(Projectile.damage * 1f), Projectile.knockBack * 1f, Projectile.owner);
                     }
                     SoundEngine.PlaySound(SoundID.Item33 with { Volume = 0.2f, Pitch = 0.5f }, Projectile.Center);
                     if (++laserCount >= 3) {
