@@ -26,14 +26,19 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.friendly = true;
 
-            Projectile.penetrate = 3;
-            Projectile.tileCollide = true;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.penetrate = -1;
+            }
+            else {
+                Projectile.penetrate = 3;
+            }
+            Projectile.tileCollide = EternalHorror.CanEternalHorrorExistInAWorld ? false : true;
 
             Projectile.light = 0.25f;
             Projectile.scale = 0.6f;
 
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = EternalHorror.CanEternalHorrorExistInAWorld ? 5 : 10;
+            Projectile.localNPCHitCooldown = /*EternalHorror.CanEternalHorrorExistInAWorld ? 5 : */10;
 
             Projectile.Opacity = 0.6f;
 
