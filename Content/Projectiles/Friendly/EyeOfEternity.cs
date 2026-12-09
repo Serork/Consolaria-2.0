@@ -218,7 +218,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 if (Projectile.IsOwnerLocal()) {
                     for (int i = 0; i < 5; i++)
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f,
-                            (ushort)ModContent.ProjectileType<EternalScythe_Remade>(), Projectile.damage * 2, Projectile.knockBack * 2, Projectile.owner, Projectile.rotation, MathF.Sign(Velocity.X));
+                            (ushort)ModContent.ProjectileType<EternalScythe_Remade>(), Projectile.damage * 1, Projectile.knockBack * 2f, Projectile.owner, Projectile.rotation, MathF.Sign(Velocity.X));
                     //for (int i = 0; i < 5; i++)
                     //    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity + new Vector2(0, -16).RotatedBy(Math.PI * 2f * (4 - i) / 4), Velocity * 0.5f, 
                     //        true ? (ushort)ModContent.ProjectileType<EternalScythe_Remade>() : (ushort)ModContent.ProjectileType<EternalScythe>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
@@ -233,7 +233,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
                     if (Projectile.IsOwnerLocal()) {
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Velocity, Velocity.RotatedByRandom(Math.PI * 0.05f),
-                            (ushort)ModContent.ProjectileType<EternalLaser_Remade>(), (int)(Projectile.damage * 1f), Projectile.knockBack * 1f, Projectile.owner);
+                            (ushort)ModContent.ProjectileType<EternalLaser_Remade>(), (int)(Projectile.damage * 1.3f), Projectile.knockBack * 1f, Projectile.owner);
                     }
                     SoundEngine.PlaySound(SoundID.Item33 with { Volume = 0.2f, Pitch = 0.5f }, Projectile.Center);
                     if (++laserCount >= 3) {
