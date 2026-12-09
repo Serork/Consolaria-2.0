@@ -79,14 +79,14 @@ public static class Helper {
     public static void ReplaceWithLegendaryOcramName<T>(List<TooltipLine> tooltips) {
         if (EternalHorror.CanEternalHorrorExistInAWorld) {
             int firstTooltipIndex = tooltips.FindIndex(x => x.Name == "ItemName");
-            List<TooltipLine> linesToHide = tooltips.FindAll(x => x.Name.Contains("ItemName"));
-            foreach (TooltipLine lineToHide in linesToHide) {
-                lineToHide.Hide();
-            }
+            //List<TooltipLine> linesToHide = tooltips.FindAll(x => x.Name.Contains("ItemName"));
+            //foreach (TooltipLine lineToHide in linesToHide) {
+            //    lineToHide.Hide();
+            //}
             if (firstTooltipIndex == -1) {
                 return;
             }
-            tooltips.Insert(firstTooltipIndex + 1, new TooltipLine(Consolaria.Instance, "ItemName_Legendary", Language.GetTextValue($"Mods.Consolaria.Items.{typeof(T).Name}.DisplayName_Legendary")));
+            tooltips[firstTooltipIndex].Text = Language.GetTextValue($"Mods.Consolaria.Items.{typeof(T).Name}.DisplayName_Legendary");
         }
     }
 

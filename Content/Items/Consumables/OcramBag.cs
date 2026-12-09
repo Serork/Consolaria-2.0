@@ -40,7 +40,7 @@ namespace Consolaria.Content.Items.Consumables {
             => true;
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) {
-            Helper.ReplaceWithLegendaryOcramTooltip<OcramBag>(tooltips);
+            Helper.ReplaceWithLegendaryOcramName<OcramBag>(tooltips);
         }
 
         public override void ModifyItemLoot(ItemLoot itemLoot) {
