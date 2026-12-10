@@ -261,8 +261,9 @@ namespace Consolaria.Content.NPCs {
             DrunkWorldCondition drunkWorldCondition = new DrunkWorldCondition();
             npcLoot.Add(ItemDropRule.ByCondition(drunkWorldCondition, ItemID.ShadowKey, 4, 1, 1, 3));
 
-            if (ModContent.GetInstance<ConsolariaConfig>().archWyvernKiteVanillaDropruleEnabled) {
-                npcLoot.Add(ItemDropRule.ByCondition(new Conditions.WindyEnoughForKiteDrops(), ModContent.ItemType<ArchWyvernKite>(), 25, 1, 1));
+            //if (ModContent.GetInstance<ConsolariaConfig>().archWyvernKiteVanillaDropruleEnabled)
+            {
+                npcLoot.Add(ItemDropRule.ByCondition(new Conditions.WindyEnoughForKiteDrops(), ModContent.ItemType<ArchWyvernKite>(), 8, 1, 1));
             }
         }
 

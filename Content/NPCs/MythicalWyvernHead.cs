@@ -247,9 +247,9 @@ namespace Consolaria.Content.NPCs {
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<GoldenLantern>(), 20));
             npcLoot.Add(ItemDropRule.Common(ItemID.SoulofFlight, 1, 5, 20));
 
-            if (ModContent.GetInstance<ConsolariaConfig>().mythicalWyvernKiteVanillaDropruleEnabled) {
-                npcLoot.Add(ItemDropRule.ByCondition(new Conditions.WindyEnoughForKiteDrops(), ModContent.ItemType<MythicalWyvernKite>(), 25, 1, 1));
-            }
+            //if (ModContent.GetInstance<ConsolariaConfig>().mythicalWyvernKiteVanillaDropruleEnabled) {
+                npcLoot.Add(ItemDropRule.ByCondition(new Conditions.WindyEnoughForKiteDrops(), ModContent.ItemType<MythicalWyvernKite>(), 8, 1, 1));
+            //}
         }
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo) {

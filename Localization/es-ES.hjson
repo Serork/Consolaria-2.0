@@ -2167,11 +2167,6 @@ Mods: {
 					// Label: Ocram's True Form
 					// Tooltip: Ocram's true form will be active in all worlds
 				}
-
-				archWyvernKiteVanillaDropruleEnabled: {
-					// Label: Arch Wyvern Kite vanilla droprule
-					// Tooltip: If enabled, Arch Wyvern Kite will have a 4% chance to be dropped from Arch Wyvern during the Windy Days instead of being obtained from Red Envelope
-				}
 			}
 		}
 

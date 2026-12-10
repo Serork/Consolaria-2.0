@@ -13,7 +13,7 @@ public sealed class ArchWyvernKiteProjectile : BaseKiteProjectile {
             BodyXPositionOffset = -12,
             HeadYPositionOffset = -6,
             LengthBetweenTailSegments = 10,
-            TailLength = 8,
+            TailLength = 14,
             WindResistance = 12
         };
 
