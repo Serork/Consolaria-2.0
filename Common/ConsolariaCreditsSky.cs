@@ -383,35 +383,35 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         orig();
         UpdateTime();
 
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad1)) {
-        //    //ConsolariaCreditsSky.Reset_Internal();
-        //    CreditsRollEvent.Reset();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad2)) {
-        //    //CreditsRollEvent.Reset();
-        //    EnsureSegmentsAreMade();
-        //    ConsolariaCreditsSky.TryStartingCreditsRoll();
-        //    //CreditsRollEvent.TryStartingCreditsRoll();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad3)) {
-        //    ConsolariaCreditsSky.Reset_Internal();
-        //    CreditsRollEvent.Reset();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad4)) {
-        //    ConsolariaCreditsSky.TryStartingCreditsRoll();
-        //    ConsolariaCreditsSky.ForcedStart();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad5)) {
-        //    ConsolariaCreditsSky.Reset_Internal();
-        //    CreditsRollEvent.Reset();
-        //    ConsolariaCreditsSky.ForcedEnd();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad6)) {
-        //    CreditsRollEvent.Reset();
-        //    //EnsureSegmentsAreMade();
-        //    //ConsolariaCreditsSky.TryStartingCreditsRoll();
-        //    CreditsRollEvent.TryStartingCreditsRoll();
-        //}
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad1)) {
+            //ConsolariaCreditsSky.Reset_Internal();
+            CreditsRollEvent.Reset();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad2)) {
+            //CreditsRollEvent.Reset();
+            EnsureSegmentsAreMade();
+            ConsolariaCreditsSky.TryStartingCreditsRoll();
+            //CreditsRollEvent.TryStartingCreditsRoll();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad3)) {
+            ConsolariaCreditsSky.Reset_Internal();
+            CreditsRollEvent.Reset();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad4)) {
+            ConsolariaCreditsSky.TryStartingCreditsRoll();
+            ConsolariaCreditsSky.ForcedStart();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad5)) {
+            ConsolariaCreditsSky.Reset_Internal();
+            CreditsRollEvent.Reset();
+            ConsolariaCreditsSky.ForcedEnd();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad6)) {
+            CreditsRollEvent.Reset();
+            //EnsureSegmentsAreMade();
+            //ConsolariaCreditsSky.TryStartingCreditsRoll();
+            CreditsRollEvent.TryStartingCreditsRoll();
+        }
     }
 
     private void On_CreditsRollEvent_Reset(On_CreditsRollEvent.orig_Reset orig) {
@@ -592,7 +592,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         lerp = 1f - lerp;
         lerp = Ease.SineInOut(lerp);
 
-        lerp = Utils.Remap(lerp, 0f, 1f, 0f, 1f, true);
+        //lerp = Utils.Remap(lerp, 0f, 1f, 0f, 1f, true);
 
         //lerp = 1f;
 
@@ -967,7 +967,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         if (!CanPlayCreditsRoll())
             flag = false;
 
-        if (_currentTime >= _endTime)
+        if (_currentTime >= _endTime - 100)
             flag = false;
 
         if (!flag)

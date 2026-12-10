@@ -1669,6 +1669,11 @@ Mods: {
 				DisplayName: CREDITS
 				Tooltip: ""
 			}
+
+			ArchWyvernKite: {
+				DisplayName: Arch Wyvern Kite
+				Tooltip: ""
+			}
 		}
 
 		NPCs: {
@@ -1996,9 +2001,10 @@ Mods: {
 			EternalHorrorLaser_Big.DisplayName: Lethal Laser
 			EternalHorrorLaser_Holdout.DisplayName: ""
 			ConfettiGun_UI_Shot.DisplayName: Confetti Gun
-			EternalLaser_Remade.DisplayName: Eternal Laser_ Remade
+			EternalLaser_Remade.DisplayName: Eternal Laser
 			FlamethrowerShotCopy.DisplayName: Flamethrower Shot Copy
-			EternalScythe_Remade.DisplayName: Eternal Scythe_ Remade
+			EternalScythe_Remade.DisplayName: Eternal Scythe
+			ArchWyvernKiteProjectile.DisplayName: Arch Wyvern Kite
 		}
 
 		Tiles: {
@@ -2104,6 +2110,11 @@ Mods: {
 				Ocram: {
 					Label: Ocram's True Form
 					Tooltip: Ocram's true form will be active in all worlds
+				}
+
+				archWyvernKiteVanillaDropruleEnabled: {
+					Label: Arch Wyvern Kite vanilla droprule
+					Tooltip: If enabled, Arch Wyvern Kite will have a 4% chance to be dropped from Arch Wyvern during the Windy Days instead of being obtained from Red Envelope
 				}
 			}
 		}

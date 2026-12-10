@@ -1,12 +1,11 @@
 using Consolaria.Common;
+using Consolaria.Content.Items.Kites.Custom;
+using Consolaria.Content.Items.Pets;
 using Consolaria.Content.Items.Vanity;
 using Consolaria.Content.Projectiles.Enemies;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-
 using System;
-
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -261,6 +260,10 @@ namespace Consolaria.Content.NPCs {
 
             DrunkWorldCondition drunkWorldCondition = new DrunkWorldCondition();
             npcLoot.Add(ItemDropRule.ByCondition(drunkWorldCondition, ItemID.ShadowKey, 4, 1, 1, 3));
+
+            if (ModContent.GetInstance<ConsolariaConfig>().archWyvernKiteVanillaDropruleEnabled) {
+                npcLoot.Add(ItemDropRule.ByCondition(new Conditions.WindyEnoughForKiteDrops(), ModContent.ItemType<ArchWyvernKite>(), 25, 1, 1));
+            }
         }
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)

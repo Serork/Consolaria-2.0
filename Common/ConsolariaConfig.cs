@@ -52,6 +52,10 @@ namespace Consolaria.Common {
         [ReloadRequired]
         public bool mythicalWyvernKiteVanillaDropruleEnabled;
 
+        [DefaultValue(false)]
+        [ReloadRequired]
+        public bool archWyvernKiteVanillaDropruleEnabled;
+
         [DefaultValue(true)]
         [ReloadRequired]
         public bool tizonaZenithIntegrationEnabled;
