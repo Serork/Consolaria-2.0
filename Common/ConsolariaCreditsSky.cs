@@ -331,29 +331,29 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         orig();
         UpdateTime();
 
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad1)) {
-        //    //ConsolariaCreditsSky.Reset_Internal();
-        //    CreditsRollEvent.Reset();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad2)) {
-        //    //CreditsRollEvent.Reset();
-        //    EnsureSegmentsAreMade();
-        //    ConsolariaCreditsSky.TryStartingCreditsRoll();
-        //    //CreditsRollEvent.TryStartingCreditsRoll();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad3)) {
-        //    ConsolariaCreditsSky.Reset_Internal();
-        //    CreditsRollEvent.Reset();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad4)) {
-        //    ConsolariaCreditsSky.TryStartingCreditsRoll();
-        //    ConsolariaCreditsSky.ForcedStart();
-        //}
-        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad5)) {
-        //    ConsolariaCreditsSky.Reset_Internal();
-        //    CreditsRollEvent.Reset();
-        //    ConsolariaCreditsSky.ForcedEnd();
-        //}
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad1)) {
+            //ConsolariaCreditsSky.Reset_Internal();
+            CreditsRollEvent.Reset();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad2)) {
+            //CreditsRollEvent.Reset();
+            EnsureSegmentsAreMade();
+            ConsolariaCreditsSky.TryStartingCreditsRoll();
+            //CreditsRollEvent.TryStartingCreditsRoll();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad3)) {
+            ConsolariaCreditsSky.Reset_Internal();
+            CreditsRollEvent.Reset();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad4)) {
+            ConsolariaCreditsSky.TryStartingCreditsRoll();
+            ConsolariaCreditsSky.ForcedStart();
+        }
+        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad5)) {
+            ConsolariaCreditsSky.Reset_Internal();
+            CreditsRollEvent.Reset();
+            ConsolariaCreditsSky.ForcedEnd();
+        }
     }
 
     private void On_CreditsRollEvent_Reset(On_CreditsRollEvent.orig_Reset orig) {
@@ -709,6 +709,14 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
             if (_isActive && !CreditsRollEvent.IsEventOngoing) {
                 CreditsRollEvent.TryStartingCreditsRoll();
             }
+            //_isActive = false;
+            //return;
+        }
+
+        if (_opacity <= 0f && _opacity2 <= 0f && !_wantsToBeSeen) {
+            //if (_isActive && !CreditsRollEvent.IsEventOngoing) {
+            //    CreditsRollEvent.TryStartingCreditsRoll();
+            //}
             _isActive = false;
             return;
         }
