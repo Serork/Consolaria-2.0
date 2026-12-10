@@ -1,4 +1,5 @@
-﻿using Consolaria.Common.ModSystems;
+﻿using Consolaria.Common;
+using Consolaria.Common.ModSystems;
 using Consolaria.Common.Particles;
 using Microsoft.Xna.Framework;
 using System;
@@ -11,6 +12,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Events;
 using Terraria.Graphics.Renderers;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Consolaria.Content.NPCs.Bosses.EternalHorror;
@@ -279,6 +281,14 @@ sealed partial class EternalHorror : ModNPC {
             return;
         }
 
+        if (!Main.dedServ) {
+            bool drank = !Main.swapMusic == Main.drunkWorld && !Main.remixWorld;
+            Music = ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
+                (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
+                : bloodMoon ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") :
+                (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyOcram") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
+        }
+
         NPC.boss = true;
 
         OnSpawn();
@@ -295,8 +305,6 @@ sealed partial class EternalHorror : ModNPC {
         if (!Init) {
             return;
         }
-
-        SetMusic();
 
         if (NPC.HasValidTarget) {
             NPCAimedTarget targetData10 = NPC.GetTargetData();

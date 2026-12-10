@@ -242,7 +242,7 @@ sealed partial class EternalHorror : ModNPC {
 
         NPC.SpawnWithHigherTime(timeMult: 30);
 
-        SetMusic();
+        //SetMusic();
 
         NPC.BossBar = ModContent.GetInstance<EternalHorrorBossBar>();
 
@@ -256,9 +256,9 @@ sealed partial class EternalHorror : ModNPC {
         NPC.rarity = 5;
     }
 
-    private void SetMusic() {
-        Music = EternalHorror.bloodMoon ? MusicLoader.GetMusicSlot(Mod, ETERNALHORROR_NORMALTHEME) : MusicLoader.GetMusicSlot(Mod, ETERNALHORROR_BLOODMOONTHEME);
-    }
+    //private void SetMusic() {
+    //    Music = MusicLoader.GetMusicSlot(Mod, ETERNALHORROR_NORMALTHEME);
+    //}
 
     public override void BossLoot(ref int potionType) {
         potionType = ItemID.SuperHealingPotion;
