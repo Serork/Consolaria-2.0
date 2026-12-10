@@ -25,7 +25,7 @@ public sealed class ArchWyvernKiteProjectile : BaseKiteProjectile {
 
     protected override Color SetLineColor() {
         float f = (float)((double)Main.GlobalTimeWrappedHourly * 5.0 % 5.0);
-        return Color.Lerp(new Color(255, 145, 0), Color.Lerp(new Color(184, 43, 43), new Color(255, 238, 0), 0.5f), f <= 0.5f ? f / 0.5f : (1f - (f - 0.5f) / 0.5f));
+        return Color.Lerp(new Color(255, 145, 0), Color.Lerp(new Color(184, 43, 43), new Color(255, 238, 0), 0.25f), f <= 0.5f ? f / 0.5f : (1f - (f - 0.5f) / 0.5f));
     }
 }
 
