@@ -705,7 +705,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         if (_currentTime > _preparationTime || !_wantsToBeSeen) {
             _opacity2 = MathHelper.Clamp(_opacity2 + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
         }
-        if (_opacity <= 0.5f && _opacity2 <= 0.5f && !_wantsToBeSeen) {
+        if (_opacity < 0.75f && _opacity2 < 0.75f && !_wantsToBeSeen) {
             if (_isActive && !CreditsRollEvent.IsEventOngoing) {
                 CreditsRollEvent.TryStartingCreditsRoll();
             }
