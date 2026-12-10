@@ -196,22 +196,6 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         }
     }
 
-    private void On_Main_UpdateAudio_DecideOnNewMusic(On_Main.orig_UpdateAudio_DecideOnNewMusic orig, Main self) {
-        orig(self);
-
-        if (_canPlayMusic && !Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() /*|| (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
-            Main.newMusic = MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
-        }
-    }
-
-    private void On_Main_UpdateAudio_DecideOnTOWMusic(On_Main.orig_UpdateAudio_DecideOnTOWMusic orig, Main self) {
-        orig(self);
-
-        if (_canPlayMusic && !Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive()/* || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
-            Main.newMusic = MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
-        }
-    }
-
     void ILoadable.Unload() { }
 
     public override void OnLoad() { }
@@ -383,35 +367,35 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         orig();
         UpdateTime();
 
-        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad1)) {
-            //ConsolariaCreditsSky.Reset_Internal();
-            CreditsRollEvent.Reset();
-        }
-        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad2)) {
-            //CreditsRollEvent.Reset();
-            EnsureSegmentsAreMade();
-            ConsolariaCreditsSky.TryStartingCreditsRoll();
-            //CreditsRollEvent.TryStartingCreditsRoll();
-        }
-        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad3)) {
-            ConsolariaCreditsSky.Reset_Internal();
-            CreditsRollEvent.Reset();
-        }
-        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad4)) {
-            ConsolariaCreditsSky.TryStartingCreditsRoll();
-            ConsolariaCreditsSky.ForcedStart();
-        }
-        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad5)) {
-            ConsolariaCreditsSky.Reset_Internal();
-            CreditsRollEvent.Reset();
-            ConsolariaCreditsSky.ForcedEnd();
-        }
-        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad6)) {
-            CreditsRollEvent.Reset();
-            //EnsureSegmentsAreMade();
-            //ConsolariaCreditsSky.TryStartingCreditsRoll();
-            CreditsRollEvent.TryStartingCreditsRoll();
-        }
+        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad1)) {
+        //    //ConsolariaCreditsSky.Reset_Internal();
+        //    CreditsRollEvent.Reset();
+        //}
+        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad2)) {
+        //    //CreditsRollEvent.Reset();
+        //    EnsureSegmentsAreMade();
+        //    ConsolariaCreditsSky.TryStartingCreditsRoll();
+        //    //CreditsRollEvent.TryStartingCreditsRoll();
+        //}
+        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad3)) {
+        //    ConsolariaCreditsSky.Reset_Internal();
+        //    CreditsRollEvent.Reset();
+        //}
+        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad4)) {
+        //    ConsolariaCreditsSky.TryStartingCreditsRoll();
+        //    ConsolariaCreditsSky.ForcedStart();
+        //}
+        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad5)) {
+        //    ConsolariaCreditsSky.Reset_Internal();
+        //    CreditsRollEvent.Reset();
+        //    ConsolariaCreditsSky.ForcedEnd();
+        //}
+        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad6)) {
+        //    CreditsRollEvent.Reset();
+        //    //EnsureSegmentsAreMade();
+        //    //ConsolariaCreditsSky.TryStartingCreditsRoll();
+        //    CreditsRollEvent.TryStartingCreditsRoll();
+        //}
     }
 
     private void On_CreditsRollEvent_Reset(On_CreditsRollEvent.orig_Reset orig) {
@@ -618,7 +602,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         float offsetY = MathHelper.Lerp(150f, 162.5f, 0.5f);
         anchorPositionOnScreen2.Y = offsetY - 50;
         anchorPositionOnScreen2.Y = MathHelper.Lerp(anchorPositionOnScreen2.Y, lastPosY - 145f, lerp);
-        anchorPositionOnScreen2.Y += MathF.Sin(Main.GlobalTimeWrappedHourly * 1.25f) * 5f * GetScale() * GetOpacity_Vanilla();
+        anchorPositionOnScreen2.Y += MathF.Sin(Main.GlobalTimeWrappedHourly * 1.25f) * 5f * GetScale_Vanilla() * GetOpacity_Vanilla();
 
         DrawIcons_Vanilla(spriteBatch, anchorPositionOnScreen2 + Vector2.UnitY * 40f);
     }
@@ -967,10 +951,35 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         if (!CanPlayCreditsRoll())
             flag = false;
 
-        if (_currentTime >= _endTime - 100)
+        if (_currentTime >= _endTime - 160) {
             flag = false;
+        }
 
-        if (!flag)
+        if (_currentTime >= _endTime + 280) {
+            Main.musicFade[MUSICSLOT] = 0f;
+            _canPlayMusic = false;
+        }
+
+        if (!flag) {
             SkyManager.Instance.Deactivate("ConsolariaCreditsRoll");
+        }
+    }
+
+    private static int MUSICSLOT => MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
+
+    private void On_Main_UpdateAudio_DecideOnNewMusic(On_Main.orig_UpdateAudio_DecideOnNewMusic orig, Main self) {
+        orig(self);
+
+        if (_canPlayMusic && !Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() /*|| (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
+            Main.newMusic = MUSICSLOT;
+        }
+    }
+
+    private void On_Main_UpdateAudio_DecideOnTOWMusic(On_Main.orig_UpdateAudio_DecideOnTOWMusic orig, Main self) {
+        orig(self);
+
+        if (_canPlayMusic && !Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive()/* || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
+            Main.newMusic = MUSICSLOT;
+        }
     }
 }
