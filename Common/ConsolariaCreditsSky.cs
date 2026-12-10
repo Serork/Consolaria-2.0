@@ -671,7 +671,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         float opacity = GetOpacity_Vanilla();
         float scale = GetScale_Vanilla();
 
-        opacity *= 1f - Utils.GetLerpValue(695, 880, _vanillaLogoTime, true);
+        opacity *= 1f - Utils.GetLerpValue(690, 880, _vanillaLogoTime, true);
 
         //scale = 1f;
 
