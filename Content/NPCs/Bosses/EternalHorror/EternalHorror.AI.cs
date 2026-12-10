@@ -9,6 +9,7 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.Enums;
 using Terraria.GameContent;
 using Terraria.GameContent.Events;
 using Terraria.Graphics.Renderers;
@@ -521,6 +522,9 @@ sealed partial class EternalHorror : ModNPC {
 
     private partial void InitializeStates();
 
+    internal static double _time;
+    internal static bool _dayTime;
+
     public static void MakeMidnight(float speedFactor = 1f, bool secondPhase = false) {
         float expFactor = 0.025f * speedFactor;
 
@@ -543,16 +547,30 @@ sealed partial class EternalHorror : ModNPC {
         //    return;
         //}
 
+        //if (Math.Abs(_time - Main.time) > 10) {
+        //    _time = Main.time;
+        //}
+
         if (Main.dayTime) {
             expFactor *= 4;
             float to = (float)Main.dayLength;
             float lerpValue = 1f - MathF.Exp(-expFactor);
-            Main.time = MathHelper.Lerp((float)Main.time, to, lerpValue);
+            _time = MathHelper.Lerp((float)_time, to, lerpValue);
+
+            if (_time >= Main.dayLength) {
+                _time = 0.0;
+                _dayTime = false;
+            }
         }
         else {
             float to = (float)Main.nightLength / 2;
             float lerpValue = 1f - MathF.Exp(-expFactor);
-            Main.time = MathHelper.Lerp((float)Main.time, to, lerpValue);
+            _time = MathHelper.Lerp((float)_time, to, lerpValue);
+
+            if (_time >= Main.nightLength) {
+                _time = 0.0;
+                _dayTime = true;
+            }
         }
 
         //Main.raining = true;

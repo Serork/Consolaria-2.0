@@ -114,6 +114,8 @@ sealed class EternalHorrorSummonHandler : ModSystem {
             return;
         }
 
+        EternalHorror._time = Main.time;
+
         _spawnSoundSlotID = SoundEngine.PlaySound(EternalHorror.RitualSound(), Main.LocalPlayer.Center);
 
         EternalHorrorSummonStarted = true;
@@ -177,7 +179,12 @@ sealed class EternalHorrorSummonHandler : ModSystem {
     private static float _activeForTime;
 
     public override void PostUpdateEverything() {
+        bool bossAlive = NPC.AnyNPCs(EternalHorror.SelfType);
 
+        if (EternalHorrorSummonStarted || EternalHorrorSummonEnded) {
+            Main.time = EternalHorror._time;
+            Main.dayTime = EternalHorror._dayTime;
+        }
     }
 
     public override void PreUpdateTime() {
