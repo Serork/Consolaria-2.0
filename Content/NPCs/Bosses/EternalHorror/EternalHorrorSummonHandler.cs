@@ -176,6 +176,17 @@ sealed class EternalHorrorSummonHandler : ModSystem {
 
     private static float _activeForTime;
 
+    public override void PostUpdateEverything() {
+        bool bossAlive = NPC.AnyNPCs(EternalHorror.SelfType);
+
+        if (EternalHorrorSummonEnded && !bossAlive) {
+            EternalHorror.MakeMidnight(speedFactor: 1f);
+        }
+        if (EternalHorrorSummonStarted && !bossAlive && !EternalHorrorSummonEnded) {
+            EternalHorror.MakeMidnight(speedFactor: 0.125f);
+        }
+    }
+
     public override void PostUpdateNPCs() {
         if (_spawnSoundSlotID is not null && SoundEngine.TryGetActiveSound(_spawnSoundSlotID.Value, out ActiveSound result)) {
             result.Position = Main.LocalPlayer.Center;
@@ -300,13 +311,6 @@ sealed class EternalHorrorSummonHandler : ModSystem {
         //    _filterPosition = new Vector2(0f, 0f);
         //    _filterMoveFactor = 0f;
         //}
-
-        if (EternalHorrorSummonEnded && !bossAlive) {
-            EternalHorror.MakeMidnight(speedFactor: 1f);
-        }
-        if (EternalHorrorSummonStarted && !bossAlive && !EternalHorrorSummonEnded) {
-            EternalHorror.MakeMidnight(speedFactor: 0.125f);
-        }
 
         if (!bossAlive) {
             EternalHorror_SecondPhaseStarted = false;

@@ -296,6 +296,8 @@ sealed partial class EternalHorror : ModNPC {
             return;
         }
 
+        SetMusic();
+
         if (NPC.HasValidTarget) {
             NPCAimedTarget targetData10 = NPC.GetTargetData();
             Vector2 targetPosition = (targetData10.Invalid ? NPC.Center : targetData10.Center);
@@ -431,6 +433,10 @@ sealed partial class EternalHorror : ModNPC {
         int attempts = 30;
         while (attempts-- > 0 && result.Distance(targetCenter) < offsetFromBoss / 2f) {
             result += result.DirectionFrom(targetCenter) * 10f;
+        }
+        attempts = 30;
+        while (attempts-- > 0 && result.Distance(targetCenter) > offsetFromBoss) {
+            result -= result.DirectionFrom(targetCenter) * 10f;
         }
         return result;
     }

@@ -7,7 +7,7 @@ namespace Consolaria.Common.ScreenEffects;
 sealed class EternalHorrorSceneEffect : ModSceneEffect {
     public override SceneEffectPriority Priority => SceneEffectPriority.BossHigh;
 
-    public override int Music => MusicLoader.GetMusicSlot(Mod, EternalHorror.EERIEOCRAM_MUSICPATH);
+    public override int Music => MusicLoader.GetMusicSlot(Mod, EternalHorror.ETERNALHORROR_BLOODMOONTHEME);
 
     public override bool IsSceneEffectActive(Player player) => EternalHorrorSummonHandler.EternalHorrorSummonStarted;
 

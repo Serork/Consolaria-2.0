@@ -425,8 +425,18 @@ namespace Consolaria.Content.NPCs.Bosses.Turkor {
                     NPC.rotation = Vector2.UnitY.RotatedBy((double)(timer / 25f * 6.3f), default).Y * 0.2f;
                 }
 
+                bool shouldJump = (NPC.life <= (int)(NPC.lifeMax * 0.75f) && headNumber < 2 || NPC.life <= (int)(NPC.lifeMax * 0.4f) && headNumber < 3);
+
+                if (Main.getGoodWorld) {
+                    shouldJump = NPC.life <= (int)(NPC.lifeMax * 0.925f) && headNumber < 2
+                        || NPC.life <= (int)(NPC.lifeMax * 0.75f) && headNumber < 3 
+                        || NPC.life <= (int)(NPC.lifeMax * 0.575f) && headNumber < 4
+                        || NPC.life <= (int)(NPC.lifeMax * 0.4f) && headNumber < 5;
+                }
+
                 //preventing melee cheese
-                if (NPC.ai[1] != 40 && timer2 < jumpTimer && (NPC.life <= (int)(NPC.lifeMax * 0.75f) && headNumber < MaxHeadIterations - 1 || NPC.life <= (int)(NPC.lifeMax * 0.4f) && headNumber < MaxHeadIterations)) {
+                if (NPC.ai[1] != 40 && timer2 < jumpTimer &&
+                   shouldJump) {
                     if (isNotMpClient) {
                         timer2 = jumpTimer - 100;
                         NPC.ai[1] = 40;

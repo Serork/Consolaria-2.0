@@ -12,7 +12,8 @@ namespace Consolaria.Content.NPCs.Bosses.EternalHorror;
 
 [AutoloadBossHead]
 sealed partial class EternalHorror : ModNPC {
-    public static string EERIEOCRAM_MUSICPATH => "Assets/Music/EerieOcram";
+    public static string ETERNALHORROR_NORMALTHEME => "Assets/Music/Ocram";
+    public static string ETERNALHORROR_BLOODMOONTHEME => "Assets/Music/EerieOcram";
 
     private ushort[] _customImmunityFrames;
     private float _hitDirection;
@@ -256,7 +257,7 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     private void SetMusic() {
-        Music = MusicLoader.GetMusicSlot(Mod, EERIEOCRAM_MUSICPATH);
+        Music = EternalHorror.bloodMoon ? MusicLoader.GetMusicSlot(Mod, ETERNALHORROR_NORMALTHEME) : MusicLoader.GetMusicSlot(Mod, ETERNALHORROR_BLOODMOONTHEME);
     }
 
     public override void BossLoot(ref int potionType) {
