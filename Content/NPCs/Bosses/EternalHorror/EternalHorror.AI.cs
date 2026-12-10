@@ -281,13 +281,15 @@ sealed partial class EternalHorror : ModNPC {
             return;
         }
 
-        if (!Main.dedServ) {
-            bool drank = !Main.swapMusic == Main.drunkWorld && !Main.remixWorld;
-            Music = ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
-                (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
-                : bloodMoon ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") :
-                (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyOcram") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
-        }
+        //if (!Main.dedServ) {
+        //    bool drank = !Main.swapMusic == Main.drunkWorld && !Main.remixWorld;
+        //    Music = ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
+        //        (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
+        //        : bloodMoon ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") :
+        //        (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyOcram") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
+
+        //    Main.NewText(Music);
+        //}
 
         NPC.boss = true;
 
@@ -442,9 +444,9 @@ sealed partial class EternalHorror : ModNPC {
         while (attempts-- > 0 && result.Distance(targetCenter) < offsetFromBoss / 2f) {
             result += result.DirectionFrom(targetCenter) * 10f;
         }
-        attempts = 30;
-        while (attempts-- > 0 && result.Distance(targetCenter) > offsetFromBoss) {
-            result -= result.DirectionFrom(targetCenter) * 10f;
+        attempts = 300;
+        while (attempts-- > 0 && result.Distance(targetCenter) > offsetFromBoss * 0.75f) {
+            result -= result.DirectionFrom(targetCenter) * 1f;
         }
         return result;
     }

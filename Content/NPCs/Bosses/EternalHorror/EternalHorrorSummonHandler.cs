@@ -177,6 +177,10 @@ sealed class EternalHorrorSummonHandler : ModSystem {
     private static float _activeForTime;
 
     public override void PostUpdateEverything() {
+
+    }
+
+    public override void PreUpdateTime() {
         bool bossAlive = NPC.AnyNPCs(EternalHorror.SelfType);
 
         if (EternalHorrorSummonEnded && !bossAlive) {
