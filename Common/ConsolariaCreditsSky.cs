@@ -8,6 +8,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Animations;
 using Terraria.GameContent.Events;
+using Terraria.GameContent.Skies;
 using Terraria.GameContent.Skies.CreditsRoll;
 using Terraria.Graphics.Effects;
 using Terraria.Localization;
@@ -144,12 +145,15 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         On_Main.UpdateAudio_DecideOnTOWMusic += On_Main_UpdateAudio_DecideOnTOWMusic;
         On_Main.UpdateAudio_DecideOnNewMusic += On_Main_UpdateAudio_DecideOnNewMusic;
         On_Main.DrawPendingMouseText += On_Main_DrawPendingMouseText;
+
+        On_CreditsRollSky.Draw += On_CreditsRollSky_Draw;
+        On_CreditsRollSky.Update += On_CreditsRollSky_Update;
     }
 
     private void On_Main_UpdateAudio_DecideOnNewMusic(On_Main.orig_UpdateAudio_DecideOnNewMusic orig, Main self) {
         orig(self);
 
-        if (!Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld))) {
+        if (!Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() /*|| (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
             Main.newMusic = MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
         }
     }
@@ -157,7 +161,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     private void On_Main_UpdateAudio_DecideOnTOWMusic(On_Main.orig_UpdateAudio_DecideOnTOWMusic orig, Main self) {
         orig(self);
 
-        if (!Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld))) {
+        if (!Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive()/* || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
             Main.newMusic = MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
         }
     }
@@ -354,6 +358,12 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         //    CreditsRollEvent.Reset();
         //    ConsolariaCreditsSky.ForcedEnd();
         //}
+        //if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.NumPad6)) {
+        //    CreditsRollEvent.Reset();
+        //    //EnsureSegmentsAreMade();
+        //    //ConsolariaCreditsSky.TryStartingCreditsRoll();
+        //    CreditsRollEvent.TryStartingCreditsRoll();
+        //}
     }
 
     private void On_CreditsRollEvent_Reset(On_CreditsRollEvent.orig_Reset orig) {
@@ -508,6 +518,82 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         DrawIcons(spriteBatch, anchorPositionOnScreen2);
     }
 
+    private void On_CreditsRollSky_Update(On_CreditsRollSky.orig_Update orig, CreditsRollSky self, GameTime gameTime) {
+        orig(self, gameTime);
+    }
+
+    private static float _vanillaLogoOpacity, _vanillaLogoTime;
+    private static bool _wantsToBeSeen_Vanilla;
+
+    private void On_CreditsRollSky_Draw(On_CreditsRollSky.orig_Draw orig, CreditsRollSky self, SpriteBatch spriteBatch, float minDepth, float maxDepth) {
+        orig(self, spriteBatch, minDepth, maxDepth);
+
+        if (Main.gameMenu) {
+            return;
+        }
+
+        Vector2 position = Main.ScreenSize.ToVector2() / 2f;
+        position.Y = 200;
+
+        float lastPosY = Main.ScreenSize.Y / 2f - 100;
+
+        //double easeOutExpo(double t) => t >= 1.0 ? 1.0 : 1.0 - Math.Pow(2, -10 * t);
+
+        float lerp = Utils.GetLerpValue(400, 400 + Helper.SecondsToFrames(7.5f), _vanillaLogoTime, true);
+        //lerp = 1f - Ease.QuartOut(Ease.SineIn(lerp));
+        lerp = 1f - lerp;
+        lerp = Ease.SineInOut(lerp);
+
+        lerp = Utils.Remap(lerp, 0f, 1f, 0.25f, 1f, true);
+
+        //lerp = 1f;
+
+        //if (_currentTime > _preparationTime) {
+        //    lerp = 1f - Utils.GetLerpValue(0, 120 * 0.375f, _currentTime - _preparationTime, true);
+        //    lerp = Utils.Remap(lerp, 0f, 1f, 0f, 0.375f, true);
+        //    lerp = Ease.CubeInOut(lerp);
+        //}
+
+        position.Y = MathHelper.Lerp(position.Y, lastPosY - 50, lerp);
+
+        Vector2 size = new(0.7f);
+
+        float opacity = GetOpacity_Vanilla();
+        float scale = GetScale_Vanilla();
+
+        size *= scale;
+
+        position.X -= 11.5f * (1f - scale);
+        position.Y -= 127.5f * (1f - scale);
+
+        Vector2 anchorPositionOnScreen2 = Main.ScreenSize.ToVector2() / 2f;
+        float offsetY = MathHelper.Lerp(150f, 162.5f, 0.5f);
+        anchorPositionOnScreen2.Y = offsetY - 50;
+        anchorPositionOnScreen2.Y = MathHelper.Lerp(anchorPositionOnScreen2.Y, lastPosY - 145f, lerp);
+        anchorPositionOnScreen2.Y += MathF.Sin(Main.GlobalTimeWrappedHourly * 1.25f) * 5f * GetScale() * GetOpacity_Vanilla();
+
+        DrawIcons_Vanilla(spriteBatch, anchorPositionOnScreen2 + Vector2.UnitY * 40f);
+    }
+
+    private static float GetScale_Vanilla() {
+        float opacity = _vanillaLogoOpacity;
+        if (!_wantsToBeSeen_Vanilla) {
+            opacity = 1f;
+        }
+        opacity = Utils.GetLerpValue(0f, 0.5f, opacity, true);
+        opacity = Ease.CubeOut(opacity);
+        float scale = opacity;
+        return scale;
+    }
+
+    private static float GetOpacity_Vanilla() {
+        float opacity = _vanillaLogoOpacity;
+        opacity = Utils.GetLerpValue(0f, 1f, opacity, true);
+        opacity = Ease.CubeOut(opacity);
+        float scale = opacity;
+        return scale;
+    }
+
     private static float GetScale() {
         float opacity = _opacity2;
         if (!_wantsToBeSeen) {
@@ -525,6 +611,110 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         opacity = Ease.CubeOut(opacity);
         float scale = opacity;
         return scale;
+    }
+
+    private void DrawIcons_Vanilla(SpriteBatch spriteBatch, Vector2 position) {
+        int num = 2;
+        int num2 = num * 1;
+
+        var vanillaIcon = Main.Assets.Request<Texture2D>("Images/Logo");
+        var clip = vanillaIcon.Frame(1, 1);
+
+        float opacity = GetOpacity_Vanilla();
+        float scale = GetScale_Vanilla();
+
+        //scale = 1f;
+
+        Effect pixelShader = Main.pixelShader;
+
+        //spriteBatch.DrawWithSnapshot(() => {
+        //    pixelShader.CurrentTechnique.Passes["ColorOnly"].Apply();
+        //    int num = 2;
+        //    int num2 = num * 2;
+        //    for (int i = -num2; i <= num2; i += num) {
+        //        for (int j = -num2; j <= num2; j += num) {
+        //            if (Math.Abs(i) + Math.Abs(j) == num2) {
+        //                spriteBatch.Draw(vanillaIcon.Value, position + new Vector2((float)i, (float)j), clip, Color.Black * opacity, 0f, clip.Centered(), scale, default, 0f);
+        //            }
+        //        }
+        //    }
+        //    num2 = num;
+        //    for (int k = -num2; k <= num2; k += num) {
+        //        for (int l = -num2; l <= num2; l += num) {
+        //            if (Math.Abs(k) + Math.Abs(l) == num2) {
+        //                spriteBatch.Draw(vanillaIcon.Value, position + new Vector2((float)k, (float)l), clip, Color.White * opacity, 0f, clip.Centered(), scale, default, 0f);
+        //            }
+        //        }
+        //    }
+        //}, sortMode: SpriteSortMode.Immediate);
+        //spriteBatch.Draw(vanillaIcon.Value, position, clip, Color.White * opacity, 0f, clip.Centered(), scale, default, 0f);
+        var player = Main.LocalPlayer;
+        //// adapted vanilla
+        Microsoft.Xna.Framework.Rectangle mouseRectangle = new Microsoft.Xna.Framework.Rectangle((int)((float)Main.mouseX /*+ Main.screenPosition.X*/), (int)((float)Main.mouseY/* + Main.screenPosition.Y*/), 1, 1);
+        Microsoft.Xna.Framework.Rectangle value2 = new Microsoft.Xna.Framework.Rectangle((int)((double)position.X - clip.Width / 2/* + Main.screenPosition.X*/), (int)(position.Y - clip.Height / 2/* + Main.screenPosition.Y*/), (int)(clip.Width/* * Main.UIScale*/), (int)(clip.Height/* * Main.UIScale*/));
+
+        //if (!Main.mouseText && mouseRectangle.Intersects(value2)) {
+        //    player.cursorItemIconEnabled = false;
+
+        //    string text2 = "Terraria Titles";
+
+        //    _mouseText = text2;
+        //    //Main.instance.MouseTextHackZoom(text2);
+        //    Main.mouseText = true;
+        //    //WreathDrawing.JustDrawn = true;
+        //}
+        //else {
+        //    //WreathDrawing.JustDrawn = false;
+        //}
+
+        float num5 = Main.GlobalTimeWrappedHourly * 0.02f /** 10f*/ % 1f;
+        if (num5 < 0f)
+            num5 += 1f;
+
+        Color color = Main.hslToRgb(num5, 1f, 0.5f);
+
+        var consolariaIcon = Main.Assets.Request<Texture2D>("Images/Logo");
+        clip = consolariaIcon.Value.Bounds;
+        //position.X -= 370f + 20f;
+
+        scale *= 0.75f;
+
+        spriteBatch.DrawWithSnapshot(() => {
+            pixelShader.CurrentTechnique.Passes["ColorOnly"].Apply();
+            int num = 2;
+            int num2 = num * 2;
+            //for (int i = -num2; i <= num2; i += num) {
+            //    for (int j = -num2; j <= num2; j += num) {
+            //        if (Math.Abs(i) + Math.Abs(j) == num2) {
+            //            spriteBatch.Draw(consolariaIcon.Value, position + new Vector2((float)i, (float)j), clip, Color.Black * opacity, 0f, clip.Centered(), scale, default, 0f);
+            //        }
+            //    }
+            //}
+            num2 = num;
+            for (int k = -num2; k <= num2; k += num) {
+                for (int l = -num2; l <= num2; l += num) {
+                    if (Math.Abs(k) + Math.Abs(l) == num2) {
+                        spriteBatch.Draw(consolariaIcon.Value, position + new Vector2((float)k, (float)l), clip, color * opacity * 0.25f * MathHelper.Lerp(0.25f, 1f, 0.125f) * opacity * MathHelper.Lerp(1f, opacity, MathHelper.Lerp(0.125f, 0.25f, 0.25f)), 0f, clip.Centered(), scale, default, 0f);
+                    }
+                }
+            }
+        }, sortMode: SpriteSortMode.Immediate);
+        spriteBatch.Draw(consolariaIcon.Value, position, clip, Color.White * opacity, 0f, clip.Centered(), scale, default, 0f);
+        // adapted vanilla
+        value2 = new Microsoft.Xna.Framework.Rectangle((int)((double)position.X - clip.Width / 2/* + Main.screenPosition.X*/), (int)(position.Y - clip.Height / 2/* + Main.screenPosition.Y*/), (int)(clip.Width/* * Main.UIScale*/), (int)(clip.Height/* * Main.UIScale*/));
+        if (GetScale_Vanilla() * GetOpacity_Vanilla() > 0.5f && !Main.mouseText && mouseRectangle.Intersects(value2)) {
+            player.cursorItemIconEnabled = false;
+
+            string text2 = Language.GetTextValue("Mods.Consolaria.Credits_Terraria");
+
+            _mouseText = text2;
+            //Main.instance.MouseTextHackZoom(text2);
+            Main.mouseText = true;
+            //WreathDrawing.JustDrawn = true;
+        }
+        else {
+            //WreathDrawing.JustDrawn = false;
+        }
     }
 
     private void DrawIcons(SpriteBatch spriteBatch, Vector2 position) {
@@ -635,6 +825,47 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     private void On_Main_DrawPendingMouseText(On_Main.orig_DrawPendingMouseText orig) {
         orig();
 
+        if (!CreditsRollEvent.IsEventOngoing) {
+            _wantsToBeSeen_Vanilla = false;
+        }
+        else {
+            _wantsToBeSeen_Vanilla = true;
+        }
+
+        bool _wantsToBeSeen = _wantsToBeSeen_Vanilla;
+
+        if (_wantsToBeSeen) {
+            _vanillaLogoTime++;
+        }
+        //else {
+        //    _vanillaLogoTime--;
+        //}
+
+        float num = 1f / 120f;
+        if (Main.gameMenu)
+            num = 1f / 15f;
+
+        float num2 = num;
+        if (_wantsToBeSeen_Vanilla)
+        {
+            num2 *= 0.25f;
+        }
+
+        float consolariaLogoOpacity = GetOpacity();
+
+        if (_vanillaLogoTime >= 280) {
+            if (consolariaLogoOpacity > 0f) {
+                _vanillaLogoOpacity = Helper.Approach(_vanillaLogoOpacity, 1f - consolariaLogoOpacity, num2);
+            }
+            else {
+                _vanillaLogoOpacity = MathHelper.Clamp(_vanillaLogoOpacity + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
+            }
+        }
+
+        if (!_wantsToBeSeen_Vanilla && _vanillaLogoOpacity <= 0f) {
+            _vanillaLogoTime = 0;
+        }
+
         if (!Main.gameMenu) {
             if (_mouseText != string.Empty && Main.instance.mouseNPCType <= -1 && Main.HoverItem.type <= 0) {
                 float num5 = Main.GlobalTimeWrappedHourly * 0.02f /** 10f*/ % 1f;
@@ -705,7 +936,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         if (_currentTime > _preparationTime || !_wantsToBeSeen) {
             _opacity2 = MathHelper.Clamp(_opacity2 + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
         }
-        if (_opacity < 0.625f && _opacity2 < 0.625f && !_wantsToBeSeen) {
+        if (_opacity < 0.75f && _opacity2 < 0.75f && !_wantsToBeSeen) {
             if (_isActive && !CreditsRollEvent.IsEventOngoing) {
                 CreditsRollEvent.TryStartingCreditsRoll();
             }

@@ -137,12 +137,12 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Player player = Main.player[Projectile.owner];
             if (Projectile.timeLeft == 30) {
                 if (Projectile.IsOwnerLocal()) {
-                    if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                    //if (!EternalHorror.CanEternalHorrorExistInAWorld) {
                         direction = new Vector2(0, -5).RotatedByRandom(Math.PI * 0.5f);
-                    }
-                    else {
-                        direction = Projectile.Center.DirectionTo(player.GetViableMousePosition()) * 5f;
-                    }
+                    //}
+                    //else {
+                        //direction = Projectile.Center.DirectionTo(player.GetViableMousePosition()) * 5f;
+                    //}
                     Projectile.netUpdate = true;
                 }
             }

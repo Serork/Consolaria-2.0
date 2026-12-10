@@ -1,0 +1,38 @@
+- Added the Emperor of Darkness - a brand new, alternative Ocram fight available after Moon Lord in ‘For the worthy’ worlds (Remix will also be required from 1.4.5 onwards) or when the corresponding config option is enabled
+- Added unique behavior for Lepus and Turkor in ‘For the worthy’ worlds 
+- Added unique stats and behavior for Ocram items when obtained from the Emperor of Darkness
+- Added Suspicious Looking Sigil - a non-consumable summoning item for the Emperor of Darkness
+- Added a new icon frame for worlds where the Emperor of Darkness is defeated
+- Added a new achievement for defeating the Emperor of Darkness
+- Updated existing achievement sprites
+- Rebalanced health and damage scaling of all bosses and their minions
+- Improved the rendering of all enemies in the Bestiary
+- Boss and Wyvern health bars are now 1.5x larger and centered correctly
+- Improved Dragon armor set bonus visuals and increased its hitbox size
+- Improved Titan armor set bonus visuals and its damage application logic, increased its hitbox, and made its cooldown affect the glowmask brightness
+- Improved Phantasmal armor set bonus visuals and made its activation more reliable
+- Improved Warlock armor set bonus visuals
+- Improved how armor glowmasks interact with afterimage trails
+- Phantasmal and Warlock armors’ mana and health regeneration numbers no longer render twice in multiplayer
+- Improved Shadowbound Exoskeleton visuals, stability and stat scaling, increased its hitbox size and damage, and changed its damage type to classless
+- Improved the visuals of some Ocram weapons and their stability in multiplayer
+- Fixed Tonbogiri, Vulcan Repeater and Dragon Armor projectiles behaving erratically when paused
+- Eye of Eternity projectiles now correctly interact with tag effects
+- Some projectiles now correctly apply debuffs to the player when deflected by enemies
+- Worm pet now despawns when its buff is missing and plays its sound effects correctly
+- Worm tombstones now drop from NPCs if the pet’s owner is a Hardcore character
+- Fixed being able to break the tile that a Dragon Snatcher is attached to
+- Fixed some of the enemies not changing color when afflicted by debuffs
+- Fixed Lepus being unable to finish its Expert mode attack if the player is directly above it
+- Fixed Lepus occasionally dropping two Bunny Staves
+- Increased Bunny Staff hit cooldown from 10 to 15 ticks and changed its immunity frames to local
+- Ostara’s Gift now works correctly in multiplayer, and its activation chance is no longer affected by the source of damage
+- Ostara’s Gift now spawns the legendary Golden Eggs twice as often
+- Tree toppers now place and consume their items correctly
+- Removed the main menu announcement message
+- Boss Checklist’s status messages now appear correctly when bosses leave
+- Thorium mod crossover weapons no longer cost 5 platinum
+- Scythe Phantasma and its projectile now inflict Shadowflame on hit
+- Reduced Omunicodo damage from 85 to 75 and changed its immunity frames to static
+- Seraphim armor now correctly displays its damage bonuses
+- Siren armor no longer grants the Cyberpunk armor set bonus
