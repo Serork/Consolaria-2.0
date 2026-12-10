@@ -148,12 +148,58 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
 
         On_CreditsRollSky.Draw += On_CreditsRollSky_Draw;
         On_CreditsRollSky.Update += On_CreditsRollSky_Update;
+
+        On_Main.DoDraw += On_Main_DoDraw;
+    }
+
+    private void On_Main_DoDraw(On_Main.orig_DoDraw orig, Main self, GameTime gameTime) {
+        orig(self, gameTime);
+
+        if (!CreditsRollEvent.IsEventOngoing) {
+            _wantsToBeSeen_Vanilla = false;
+        }
+        else {
+            _wantsToBeSeen_Vanilla = true;
+        }
+
+        bool _wantsToBeSeen = _wantsToBeSeen_Vanilla;
+
+        if (_wantsToBeSeen) {
+            _vanillaLogoTime++;
+        }
+        //else {
+        //    _vanillaLogoTime--;
+        //}
+
+        float num = 1f / 120f;
+        if (Main.gameMenu)
+            num = 1f / 15f;
+
+        float num2 = num;
+        if (_wantsToBeSeen_Vanilla) {
+            num2 *= 0.25f;
+        }
+
+        float consolariaLogoOpacity = GetOpacity();
+
+        if (_vanillaLogoTime >= 280) {
+            if (consolariaLogoOpacity > 0f/* && IsEventOngoing*/) {
+                _vanillaLogoOpacity = Helper.Approach(_vanillaLogoOpacity, 1f - consolariaLogoOpacity, num2);
+            }
+            else {
+                _vanillaLogoOpacity = MathHelper.Clamp(_vanillaLogoOpacity + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
+            }
+        }
+
+        if (!_wantsToBeSeen_Vanilla && _vanillaLogoOpacity <= 0f) {
+            _vanillaLogoTime = 0;
+        }
     }
 
     private void On_Main_UpdateAudio_DecideOnNewMusic(On_Main.orig_UpdateAudio_DecideOnNewMusic orig, Main self) {
         orig(self);
 
-        if (!Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() /*|| (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
+        if (_canPlayMusic && !Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() /*|| (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
             Main.newMusic = MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
         }
     }
@@ -161,7 +207,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     private void On_Main_UpdateAudio_DecideOnTOWMusic(On_Main.orig_UpdateAudio_DecideOnTOWMusic orig, Main self) {
         orig(self);
 
-        if (!Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive()/* || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
+        if (_canPlayMusic && !Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive()/* || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld)*/)) {
             Main.newMusic = MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
         }
     }
@@ -330,6 +376,8 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
 
         return ConsolariaCreditsSky.IsEventOngoing/* && EternalHorror.CanEternalHorrorExistInAWorld*/;
     }
+
+    private static bool _canPlayMusic;
 
     private void On_CreditsRollEvent_UpdateTime(On_CreditsRollEvent.orig_UpdateTime orig) {
         orig();
@@ -544,7 +592,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         lerp = 1f - lerp;
         lerp = Ease.SineInOut(lerp);
 
-        lerp = Utils.Remap(lerp, 0f, 1f, 0.25f, 1f, true);
+        lerp = Utils.Remap(lerp, 0f, 1f, 0f, 1f, true);
 
         //lerp = 1f;
 
@@ -622,6 +670,8 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
 
         float opacity = GetOpacity_Vanilla();
         float scale = GetScale_Vanilla();
+
+        opacity *= 1f - Utils.GetLerpValue(695, 880, _vanillaLogoTime, true);
 
         //scale = 1f;
 
@@ -825,47 +875,6 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     private void On_Main_DrawPendingMouseText(On_Main.orig_DrawPendingMouseText orig) {
         orig();
 
-        if (!CreditsRollEvent.IsEventOngoing) {
-            _wantsToBeSeen_Vanilla = false;
-        }
-        else {
-            _wantsToBeSeen_Vanilla = true;
-        }
-
-        bool _wantsToBeSeen = _wantsToBeSeen_Vanilla;
-
-        if (_wantsToBeSeen) {
-            _vanillaLogoTime++;
-        }
-        //else {
-        //    _vanillaLogoTime--;
-        //}
-
-        float num = 1f / 120f;
-        if (Main.gameMenu)
-            num = 1f / 15f;
-
-        float num2 = num;
-        if (_wantsToBeSeen_Vanilla)
-        {
-            num2 *= 0.25f;
-        }
-
-        float consolariaLogoOpacity = GetOpacity();
-
-        if (_vanillaLogoTime >= 280) {
-            if (consolariaLogoOpacity > 0f) {
-                _vanillaLogoOpacity = Helper.Approach(_vanillaLogoOpacity, 1f - consolariaLogoOpacity, num2);
-            }
-            else {
-                _vanillaLogoOpacity = MathHelper.Clamp(_vanillaLogoOpacity + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
-            }
-        }
-
-        if (!_wantsToBeSeen_Vanilla && _vanillaLogoOpacity <= 0f) {
-            _vanillaLogoTime = 0;
-        }
-
         if (!Main.gameMenu) {
             if (_mouseText != string.Empty && Main.instance.mouseNPCType <= -1 && Main.HoverItem.type <= 0) {
                 float num5 = Main.GlobalTimeWrappedHourly * 0.02f /** 10f*/ % 1f;
@@ -931,6 +940,8 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         {
             num2 *= 0.25f;
         }
+
+        _canPlayMusic = _wantsToBeSeen || GetOpacity() >= 0.625f;
 
         _opacity = MathHelper.Clamp(_opacity + num * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
         if (_currentTime > _preparationTime || !_wantsToBeSeen) {
