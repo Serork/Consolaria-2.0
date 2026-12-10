@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
@@ -148,7 +149,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     private void On_Main_UpdateAudio_DecideOnNewMusic(On_Main.orig_UpdateAudio_DecideOnNewMusic orig, Main self) {
         orig(self);
 
-        if (!Main.gameMenu && SkyManager.Instance["ConsolariaCreditsRoll"].IsActive()) {
+        if (!Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld))) {
             Main.newMusic = MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
         }
     }
@@ -156,7 +157,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     private void On_Main_UpdateAudio_DecideOnTOWMusic(On_Main.orig_UpdateAudio_DecideOnTOWMusic orig, Main self) {
         orig(self);
 
-        if (!Main.gameMenu && SkyManager.Instance["ConsolariaCreditsRoll"].IsActive()) {
+        if (!Main.gameMenu && (SkyManager.Instance["ConsolariaCreditsRoll"].IsActive() || (Main.newMusic == 89 && EternalHorror.CanEternalHorrorExistInAWorld))) {
             Main.newMusic = MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
         }
     }
@@ -704,8 +705,8 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         if (_currentTime > _preparationTime || !_wantsToBeSeen) {
             _opacity2 = MathHelper.Clamp(_opacity2 + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
         }
-        if (_opacity == 0f && _opacity2 == 0f && !_wantsToBeSeen) {
-            if (_isActive) {
+        if (_opacity <= 0.5f && _opacity2 <= 0.5f && !_wantsToBeSeen) {
+            if (_isActive && !CreditsRollEvent.IsEventOngoing) {
                 CreditsRollEvent.TryStartingCreditsRoll();
             }
             _isActive = false;
