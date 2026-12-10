@@ -231,7 +231,7 @@ sealed partial class EternalHorror : ModNPC {
         NPC.SetDefaultsToEnemy(lifeMax: HP,
                                damage: DAMAGE_BODY, 
                                defense: DEFENSE, 
-                               spawnSlots: 20f
+                               spawnSlots: 40f
                                , boss: true);
 
         NPC.SetHitSounds(hitSound: HitSound(),

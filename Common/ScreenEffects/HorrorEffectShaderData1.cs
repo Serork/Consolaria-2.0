@@ -28,12 +28,12 @@ sealed class HorrorEffectShaderData1(Asset<Effect> effect, string pass) : Screen
         float time = Main.GlobalTimeWrappedHourly;
         Main.GlobalTimeWrappedHourly = time2;
 
-        Vector2 zoom = Main.GameViewMatrix.Zoom;
-        Main.GameViewMatrix.Zoom = Vector2.One;
+        //Vector2 zoom = Main.GameViewMatrix.Zoom;
+        //Main.GameViewMatrix.Zoom = Vector2.One;
 
         base.Apply();
 
         Main.GlobalTimeWrappedHourly = time;
-        Main.GameViewMatrix.Zoom = zoom;
+        //Main.GameViewMatrix.Zoom = zoom;
     }
 }
